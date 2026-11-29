@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Muñequito de bata · Ruth · Guía de taller v3</title>
+<style>
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin.woff2) format('woff2');font-weight:200 1000;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin-ext.woff2) format('woff2');font-weight:200 1000;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{--verde:#1d6a46;--verde2:#2c8558;--vc:#e4f2e9;--acento:#d9662a;--ac:#fdeee5;--ink:#17231d;--muted:#5b6b62;--line:#d6e2da;--fondo:#f5f8f5}
+@page{size:A4;margin:17mm 15mm 17mm 15mm;
+  @top-left{content:"Muñequito de bata · Guía de taller v3";font:600 8pt Nunito,sans-serif;color:#7a8a80}
+  @top-right{content:"Arcilla polimérica · 55 mm";font:600 8pt Nunito,sans-serif;color:#7a8a80}
+  @bottom-left{content:"Datos y precios orientativos · noviembre 2026";font:600 8pt Nunito,sans-serif;color:#7a8a80}
+  @bottom-right{content:"Página " counter(page);font:700 8pt Nunito,sans-serif;color:#7a8a80}}
+@page :first{margin:0;@top-left{content:none}@top-right{content:none}@bottom-left{content:none}@bottom-right{content:none}}
+*{box-sizing:border-box}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;font:9.6pt/1.42 Nunito,"DejaVu Sans",sans-serif;color:var(--ink)}
+h1,h2,h3{margin:0 0 3mm;line-height:1.12}
+h1{font-size:21pt;font-weight:900;color:var(--verde)}
+h2{font-size:13.5pt;font-weight:900;color:var(--verde2);margin-top:5mm}
+h3{font-size:11pt;font-weight:800}
+p{margin:0 0 2mm}
+b{font-weight:800}
+a{color:#1f5fae}
+.kick{font-size:8.5pt;font-weight:900;color:var(--acento);margin-bottom:1mm}
+.sec{break-before:page}
+.avoid{break-inside:avoid}
+.muted{color:var(--muted)}.small{font-size:8.6pt}.tiny{font-size:7.6pt}
+table{border-collapse:collapse;width:100%;font-size:8.6pt;margin:2mm 0 4mm}
+th{background:var(--verde2);color:#fff;text-align:left;font-weight:800;padding:1.6mm 2mm}
+td{padding:1.5mm 2mm;border-bottom:.3mm solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#f7faf8}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr{break-inside:avoid}
+table.compact td{padding:1mm 2mm}
+.nw{white-space:nowrap}
+.box{border-left:1.2mm solid var(--verde2);background:var(--vc);padding:2.6mm 3.4mm;margin:3mm 0;border-radius:0 2mm 2mm 0;break-inside:avoid}
+.box.o{border-color:var(--acento);background:var(--ac)}
+.box h3{font-size:10pt;margin:0 0 1mm;color:var(--verde2)}
+.box.o h3{color:var(--acento)}
+.box p:last-child{margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.card{border:.3mm solid var(--line);border-radius:2.5mm;padding:2.6mm 3mm;background:#fff;break-inside:avoid}
+.card h3{font-size:9.6pt;margin-bottom:1mm}
+.chip{display:inline-block;font-size:7.6pt;font-weight:800;background:var(--vc);color:var(--verde);border-radius:1.5mm;padding:.2mm 1.6mm;margin:.4mm 1mm .4mm 0;white-space:nowrap}
+.chip.t{background:var(--ac);color:#a54c16}
+.pasos{list-style:none;margin:2mm 0;padding:0}
+.pasos li{display:grid;grid-template-columns:8mm 1fr;gap:3mm;padding:1.6mm 0;border-top:.3mm solid var(--line);break-inside:avoid}
+.pasos .num{background:var(--verde2);color:#fff;font-weight:900;font-size:9pt;height:6.4mm;display:grid;place-items:center;border-radius:1mm}
+.pasos .num.op{background:#9aa9a0}
+.pasos h4{margin:0 0 .6mm;font-size:10pt;font-weight:800}
+.pasos p{margin:0 0 .8mm}
+.fig-row{display:flex;gap:6mm;align-items:flex-end;justify-content:center;background:var(--fondo);border:.3mm solid var(--line);border-radius:3mm;padding:3mm;margin:2.5mm 0;break-inside:avoid}
+.fig-row figure{margin:0;text-align:center;font-size:7.8pt;font-weight:800;color:var(--muted)}
+.cap{text-align:center;font-size:8pt;color:var(--muted);font-style:italic;margin:-1mm 0 3mm}
+.check{display:inline-block;width:3.6mm;height:3.6mm;border:.4mm solid var(--verde2);border-radius:.8mm;vertical-align:-.7mm;margin-right:2mm}
+.ctrl{border:.5mm dashed var(--verde2);border-radius:2.5mm;padding:2.6mm 3.4mm;margin:3mm 0;break-inside:avoid}
+.ctrl h3{color:var(--verde2);font-size:10pt;margin-bottom:1mm}
+.ctrl div{padding:.6mm 0}
+/* portada */
+.cover{width:210mm;height:297mm;background-color:#2a7350;background-image:linear-gradient(rgba(255,255,255,.15) .3mm,transparent .3mm),linear-gradient(90deg,rgba(255,255,255,.15) .3mm,transparent .3mm),linear-gradient(rgba(255,255,255,.06) .2mm,transparent .2mm),linear-gradient(90deg,rgba(255,255,255,.06) .2mm,transparent .2mm);background-size:15mm 15mm,15mm 15mm,3mm 3mm,3mm 3mm;color:#fff;padding:20mm 18mm;position:relative;overflow:hidden}
+.cover .k{font-weight:900;font-size:10pt;color:#f6c978}
+.cover h1{color:#fff;font-size:40pt;margin:2mm 0 1mm}
+.cover .sub{font-size:16pt;font-weight:700;margin-bottom:5mm}
+.cover .lead{font-size:10.5pt;max-width:80mm}
+.cover ul.hl{list-style:none;padding:0;margin:6mm 0 0;max-width:80mm;font-size:9.4pt;font-weight:700}
+.cover ul.hl li{padding:1.6mm 0 1.6mm 7mm;position:relative;border-top:.3mm solid rgba(255,255,255,.25)}
+.cover ul.hl li::before{content:'';position:absolute;left:0;top:2.6mm;width:3.4mm;height:3.4mm;border-radius:1mm;background:#f6c978}
+.cover .paper{position:absolute;right:16mm;top:76mm;background:#fff;border-radius:5mm;padding:7mm 8mm;display:flex;gap:4mm;align-items:flex-end;box-shadow:0 2mm 6mm rgba(0,0,0,.25)}
+.cover .stats{position:absolute;left:18mm;right:18mm;bottom:52mm;display:grid;grid-template-columns:repeat(4,1fr);gap:3mm}
+.cover .stat{background:rgba(255,255,255,.14);border:.3mm solid rgba(255,255,255,.3);border-radius:2.5mm;padding:3mm}
+.cover .stat b{display:block;font-size:17pt;font-weight:900;white-space:nowrap}
+.cover .stat span{font-size:8.5pt}
+.cover .inc{position:absolute;left:18mm;right:18mm;bottom:18mm;font-size:9pt;background:#fff;color:var(--ink);border-radius:3mm;padding:4mm 5mm}
+.cover .inc b{color:var(--verde)}
+.swatch{display:inline-block;width:9mm;height:6mm;border-radius:1mm;border:.3mm solid rgba(0,0,0,.2);vertical-align:middle}
+.desp{display:grid;grid-template-columns:repeat(5,1fr);gap:2.2mm}
+.desp .card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:1.6mm;min-height:38mm}
+.desp .card .pz{flex:1;display:flex;align-items:center;justify-content:center;min-height:22mm}
+.desp .card b{font-size:8.4pt}
+.desp .card span{font-size:7.2pt;color:var(--muted);line-height:1.3}
+.seg{font-size:8pt}
+.prog td{padding:1.1mm 1.6mm;font-size:8pt}
+.prog td.c{width:7mm;text-align:center}
+.prog td.f{width:24mm}
+.prog tr.fh td{background:var(--vc);font-weight:900;color:var(--verde)}
+.lines div{border-bottom:.3mm solid #c9d4cd;height:7mm}
+</style>
+</head>
+<body>
+<div id="doc"></div>
+<script src="data.js"></script>
+<script src="figura.js"></script>
+<script>
+(function () {
+  var D = window.GUIA, F = window.FIGURA, G = F.G;
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var num = function (n, d) { return Number(n).toLocaleString('es-ES', { maximumFractionDigits: d == null ? 2 : d }); };
+  var eur = function (n) { return num(n) + ' €'; };
+  var rango = function (a, b) { return a === b ? eur(a) : num(a) + '–' + eur(b); };
+  var COLOR = {}; D.colores.forEach(function (c) { COLOR[c.id] = c; });
+  var MAT = {}; D.materiales.forEach(function (m) { MAT[m.id] = m; });
+  var out = [];
+  var dens = D.resumen.densidad / 1000;
+
+  // ---------- utilidades de figura ----------
+  function fig(capas, altoMM, extra) {
+    // figura con viewBox -1.5 -1 27.2 57: alto en mm de papel
+    var w = altoMM * 27.2 / 57;
+    return F.svg(Object.assign({ capas: capas, fantasma: false, id: 'g' + Math.random().toString(36).slice(2, 6) }, extra || {})).replace('<svg ', '<svg style="width:' + w + 'mm;height:' + altoMM + 'mm" ');
+  }
+  function regla(altoMM) {
+    var s = '<svg viewBox="0 -1 9 57" style="height:' + altoMM + 'mm;width:' + (altoMM * 9 / 57) + 'mm"><rect x="0" y="-1" width="9" height="57" rx="1" fill="#fff4d6"/>';
+    for (var i = 0; i <= 55; i++) { var L = i % 10 === 0 ? 4.2 : i % 5 === 0 ? 3 : 1.8; s += '<line x1="0" x2="' + L + '" y1="' + (55 - i) + '" y2="' + (55 - i) + '" stroke="#6b5a35" stroke-width=".18"/>'; if (i % 10 === 0 || i === 55) s += '<text x="4.7" y="' + (55 - i) + '" font-size="2.2" dominant-baseline="central" fill="#6b5a35" font-weight="800" font-family="Nunito">' + i + '</text>'; }
+    return s + '</svg>';
+  }
+  var CUERPO = { bata: 1, piernas: 1, zapatos: 1 };
+  var DETALLES = Object.assign({}, CUERPO, { ranurasCuerpo: 1, camiseta: 1, cuello: 1, solapas: 1, cruz: 1, blister: 1, mano: 1 });
+  var CABEZA = Object.assign({}, DETALLES, { cabeza: 1, ranurasCabeza: 1, coleta: 1, lazo: 1 });
+  var PINTADA = Object.assign({}, CABEZA, { tinta: 1, canto: 1, ojos: 1, sonrisa: 1, nombre: 1 });
+  var FINAL = Object.assign({}, PINTADA, { brillo: 1 });
+
+  // pieza suelta a escala 1:1
+  function piezaSVG(contenido, bb, esc1) {
+    var k = esc1 || 1, w = bb[2] - bb[0] + 1.2, h = bb[3] - bb[1] + 1.2;
+    return '<svg viewBox="' + (bb[0] - .6) + ' ' + (bb[1] - .6) + ' ' + w + ' ' + h + '" style="width:' + w * k + 'mm;height:' + h * k + 'mm">' + contenido + '</svg>';
+  }
+  var ST = 'stroke="#1b120d" stroke-width=".3" stroke-linejoin="round"';
+  function p(d, fill, extra) { return '<path d="' + d + '" fill="' + fill + '" ' + ST + ' ' + (extra || '') + '/>'; }
+
+  // ---------- PORTADA ----------
+  var ess = D.materiales.filter(function (m) { return m.esencial; });
+  var cerMin = ess.reduce(function (a, m) { return a + m.min; }, 0), cerMax = ess.reduce(function (a, m) { return a + m.max; }, 0);
+  var consumibles = ['fimo-blanco', 'fimo-carne', 'fimo-girasol', 'fimo-tangerine', 'fimo-verde', 'barniz', 'rotulador', 'clip', 'epoxi'];
+  var conMin = consumibles.reduce(function (a, id) { return a + MAT[id].min; }, 0), conMax = consumibles.reduce(function (a, id) { return a + MAT[id].max; }, 0);
+  out.push('<section class="cover">');
+  out.push('<div class="k">Guía de proyecto · hecho a mano · versión 3</div><h1>Muñequito<br>de bata</h1><div class="sub">de Ruth, en miniatura para el bolsillo</div>');
+  out.push('<p class="lead">Arcilla polimérica · 55 mm de alto. Medidas calcadas de tu dibujo sobre cuadrícula milimetrada, plantillas a tamaño real, materiales con precios y enlaces, y 11 fases con su punto de control.</p>');
+  out.push('<ul class="hl"><li>Plantilla de corte calcada de tu dibujo, a tamaño real</li><li>Cada medida comprobada: ojos, coleta, silueta y pesos corregidos</li><li>Método nuevo: cabeza modelada sobre el cuerpo cocido</li><li>11 fases con punto de control y hoja de progreso</li><li>Web de seguimiento: pasos, temporizadores, fotos y presupuesto</li></ul>');
+  out.push('<div class="paper">' + regla(104) + fig(FINAL, 104) + '</div>');
+  out.push('<div class="stats"><div class="stat"><b>55 mm</b><span>de alto · 24 mm de ancho</span></div><div class="stat"><b>≈ 10 g</b><span>de arcilla (≈ 13 g con clip)</span></div><div class="stat"><b>8–10 h</b><span>activas, en 6 días</span></div><div class="stat"><b>' + Math.round(conMin) + '–' + Math.round(cerMax) + ' €</b><span>según lo que ya tengas</span></div></div>');
+  out.push('<div class="inc"><b>Qué incluye:</b> novedades de la v3 · plan en una página · despiece 1:1 · medidas y vista lateral · paleta con mezclas · materiales, precios y enlaces · preparación del taller y guías de grosor · calendario · 11 fases ilustradas · control de calidad · hoja de progreso imprimible · plantilla 1:1 con calibre de bolas y cara ampliada.<br><span class="muted">Acompaña a la web de seguimiento (index.html): marca pasos, temporizadores, modo taller, fotos y presupuesto.</span></div>');
+  out.push('</section>');
+
+  // ---------- NOVEDADES ----------
+  out.push('<section class="sec"><div class="kick">Versión 3</div><h1>Qué mejora esta versión</h1>');
+  out.push('<p>He medido tu dibujo sobre una cuadrícula de 1 mm a escala real y he revisado cada cifra de la guía anterior. Estos cambios afectan al parecido y a la resistencia de la figura:</p><div class="grid2">');
+  D.cambios.forEach(function (c, i) { out.push('<div class="card"><h3>' + (i + 1) + '. ' + esc(c.t) + '</h3><p class="small" style="margin:0">' + esc(c.d) + '</p></div>'); });
+  out.push('</div>');
+  out.push('<div class="box"><h3>Cómo usar la guía con la web</h3><p>Imprime de aquí la <b>plantilla 1:1</b> (Anexo A) y, si te gusta el papel, la <b>hoja de progreso</b>. Para trabajar, abre la web en el móvil: marcas cada paso, lanzas los temporizadores del horno y del barniz, haces fotos por fase y llevas el presupuesto al día. El <b>modo taller</b> enseña un paso cada vez, en grande, con la pantalla siempre encendida.</p></div>');
+  out.push('</section>');
+
+  // ---------- 1. PLAN ----------
+  out.push('<section class="sec"><div class="kick">Punto de partida</div><h1>1. El plan en una página</h1>');
+  out.push('<p><b>Objetivo:</b> convertir tu dibujo en una figurita real de <b>55 mm</b> con acabado de tienda, que se engancha al bolsillo de la bata sin estropear la tela. Método: <b>arcilla polimérica FIMO soft</b> en láminas de grosor calibrado, unidas como un mosaico, con contornos negros en ranuras, pintada con acrílico y barnizada.</p>');
+  out.push('<table><tr><th style="width:36%">Decisión</th><th>Por qué</th></tr>');
+  [['<b>Arcilla polimérica</b> (FIMO soft)', 'Detalles de menos de 1 mm, superficie lijable, color estable y dureza real tras hornear en casa a 110 °C.'],
+   ['<b>Cuerpo en mosaico</b> de 6,6 mm', 'Bata, pantalón y zapatos unidos a tope y cortados juntos con la plantilla: silueta exacta del dibujo, colores limpios también en el canto y una sola pieza resistente.'],
+   ['<b>Cabeza en mosaico</b> de 8,9 mm', 'Pelo arriba y piel abajo, unidos por la línea del flequillo: mandíbula y orejas son piel, como en el dibujo (en la v2 el pelo rodeaba la barbilla).'],
+   ['<b>Cabeza modelada sobre el cuerpo cocido</b>', 'El cuerpo hace de molde: el agujero del pasador sale exacto, las espaldas quedan coplanares y la coleta se hornea apoyada sobre el hombro, que es donde va.'],
+   ['<b>Dos piezas</b> cocidas por separado', 'La cara es lo más difícil: si sale mal, repites solo la cabeza (≈ 2 h).'],
+   ['<b>Contornos negros</b> con ranuras y canto', 'Ranuras de 0,4 mm rellenas de acrílico negro y canto exterior pintado: el trazo grueso del dibujo.'],
+   ['<b>Nombre «Ruth»</b> con rotulador de 0,25 mm', 'Letras de 2 mm, legibles a 30 cm. Alternativa: calcomanía al agua.'],
+   ['<b>Pinza de pelo tipo cocodrilo</b>', 'Pala plana pensada para pegar y dientes suaves: no agujerea la tela. Cruza por detrás la unión del cuello.'],
+   ['<b>Barniz al agua brillante</b>', 'Protege del roce y del sudor, resalta el color y se limpia con un paño húmedo.']
+  ].forEach(function (r) { out.push('<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'); });
+  out.push('</table>');
+  out.push('<div class="box o"><h3>Dato clave sobre el horno</h3><p>FIMO soft se endurece a <b>110 °C durante 30 minutos</b> (web oficial de Staedtler). Sigue siempre lo que ponga tu envase y nunca subas de lo indicado. Usa un <b>termómetro de horno</b>: los hornos domésticos se desvían 10–20 °C. Las piezas gruesas pueden estar más tiempo (la cabeza, 40 min) pero nunca a más temperatura.</p></div>');
+  out.push('<h2>Antes de empezar</h2><ul><li><b>Tiempo realista:</b> 8–10 horas activas repartidas en 6 días (hay esperas de horno, barniz y epoxi).</li><li><b>Haz primero una cara de prueba:</b> es la pieza que decide si queda profesional.</li><li><b>Superficie y manos limpias:</b> el blanco atrapa pelusa y color. Se trabaja primero el blanco.</li><li><b>Cada fase termina con un punto de control:</b> no pases a la siguiente hasta cumplirlo.</li><li><b>Colchón:</b> deja un día extra por si repites una pieza.</li></ul>');
+  out.push('</section>');
+
+  // ---------- 2. DESPIECE ----------
+  out.push('<section class="sec"><div class="kick">Qué hay que construir</div><h1>2. Análisis del diseño</h1>');
+  out.push('<p>Tu dibujo se descompone en <b>13 piezas</b>. Las tarjetas están a <b>tamaño real (1:1)</b>: imprime al 100 % y pon la arcilla encima para comparar. Pesos calculados con el área real, el grosor y la densidad de FIMO soft (' + num(D.resumen.densidad, 1) + ' g/cm³).</p><div class="desp">');
+  var BB = { bata: [0.05, 18.2, 24.32, 44.92], piernas: [2.75, 44.55, 21.25, 54.8], cabeza: [1.8, 0.1, 22.13, 18.5], coleta: [16.15, 12.9, 21.35, 27.98], lazo: [4.85, 2.6, 9.55, 6.35], camiseta: [8.9, 18.4, 15.32, 26.02], cuello: [9.4, 18.1, 14.85, 19.85], solapas: [6.15, 18.5, 18.09, 27.35], cruz: [4.7, 24.6, 8.7, 28.6], mano: [2.67, 30.8, 6.9, 35.13] };
+  var C = F.C;
+  var PELO_REG = 'M-2 -2H26V10.5L22.1 10.5L20.65 9.65C19.7 7.6 17.4 5.5 15.95 4.45C15.2 4.8 14 5.4 12.6 6.05C10.2 7.2 6.2 8.7 3.6 9.8L1.8 10.6L-2 10.6Z';
+  var dibujos = {
+    1: piezaSVG(p(G.bata, '#fff'), BB.bata),
+    2: piezaSVG(p(G.piernas, C.verde) + '<path d="' + G.zapatoI + G.zapatoD + '" fill="#fff" stroke="#9fb3a8" stroke-width=".2" stroke-dasharray=".6 .4"/>' + '<path d="' + G.lineaPiernas + '" stroke="#555" stroke-width=".2"/>', BB.piernas),
+    3: piezaSVG(p(G.zapatoI, '#fff') + p(G.zapatoD, '#fff'), [3.35, 51.35, 20.75, 54.8]),
+    4: piezaSVG('<clipPath id="cp4"><path d="' + G.contornoCabeza + '"/></clipPath><g clip-path="url(#cp4)"><rect x="0" y="0" width="25" height="20" fill="' + C.carne + '"/><path d="' + PELO_REG + '" fill="#fff"/></g><path d="' + G.contornoCabeza + '" fill="none" stroke="#1b120d" stroke-width=".3" clip-path="url(#cp4)"/><path d="' + G.contornoCabeza + '" fill="none" stroke="#9fb3a8" stroke-width=".2" stroke-dasharray=".6 .4"/><path d="M3.8 10.25C3.6 11.5 3.7 12.6 3.95 13.5M20.4 10.3C20.6 11.4 20.5 12.4 20.3 13.35" fill="none" stroke="#555" stroke-width=".2"/>', BB.cabeza),
+    5: piezaSVG('<clipPath id="cp5"><path d="' + G.contornoCabeza + '"/></clipPath><path d="' + G.contornoCabeza + '" fill="none" stroke="#9fb3a8" stroke-width=".2" stroke-dasharray=".6 .4"/><g clip-path="url(#cp5)"><path d="' + PELO_REG + '" fill="' + C.pelo + '" stroke="#1b120d" stroke-width=".3"/></g>', BB.cabeza),
+    6: piezaSVG(p(G.coleta, C.pelo), BB.coleta),
+    7: piezaSVG(p(G.lazoI, C.naranja) + p(G.lazoD, C.naranja) + '<circle cx="7.2" cy="4.5" r=".62" fill="#d97636" ' + ST + '/>', BB.lazo),
+    8: piezaSVG(p(G.camiseta, C.naranja), BB.camiseta),
+    9: piezaSVG(p(G.cuello, C.carne), BB.cuello),
+    10: piezaSVG(p(G.solapaI, '#fff') + p(G.solapaD, '#fff'), BB.solapas),
+    11: piezaSVG('<path d="' + G.cruz + '" fill="' + C.verde + '"/>', BB.cruz),
+    12: piezaSVG(p(G.mano, C.carne) + '<path d="' + G.dedos + '" stroke="#1b120d" stroke-width=".25" stroke-linecap="round"/>', BB.mano),
+    13: piezaSVG('<rect x="0" y="0" width="4.8" height="5.8" rx=".75" fill="' + C.blister + '" ' + ST + '/>' + [1.05, 2.9, 4.75].map(function (cy) { return [1.25, 3.55].map(function (cx) { return '<ellipse cx="' + cx + '" cy="' + cy + '" rx=".78" ry=".52" fill="#f7f2e6" stroke="#1b120d" stroke-width=".2"/>'; }).join(''); }).join(''), [0, 0, 4.8, 5.8])
+  };
+  var total = 0;
+  D.piezas.forEach(function (pz) {
+    var g = pz.area * pz.esp * dens; total += g;
+    var c = COLOR[pz.color];
+    out.push('<div class="card"><b>' + pz.n + '. ' + esc(pz.nombre) + '</b><div class="pz">' + dibujos[pz.n] + '</div><span>' + esc(c.fimo.replace(/ \+.*/, '')) + ' · ' + num(g, g < .1 ? 2 : 1) + ' g<br>' + esc(pz.medida) + ' · ' + esc(pz.grosor) + (pz.bola ? '<br>bola de Ø ' + num(pz.bola, 1) + ' mm' : '') + '</span></div>');
+  });
+  out.push('</div><p class="cap" style="margin-top:1.5mm">Despiece a tamaño real (1:1). Total ≈ ' + num(total, 1) + ' g de arcilla. En las piezas 4 y 5 la parte blanca es la que aporta el otro color.</p>');
+  out.push('<table class="avoid"><tr><th>Elemento</th><th>Color</th><th>Técnica</th><th>Dificultad</th></tr>');
+  [['Bata, pantalón y zapatos', 'Blanco / verde', 'Mosaico de 6,6 mm cortado con plantilla', 'Media'], ['Solapas, camiseta, cuello y cruz', 'Blanco / naranja / carne / verde', 'Láminas de 0,6 mm recortadas', 'Media'], ['Ranuras, bolsillos y botones', 'Negro (relleno)', 'Ranuras de 0,4 mm y hoyuelos', 'Media'], ['Cabeza', 'Girasol / carne', 'Mosaico de 8,9 mm sobre el cuerpo cocido', 'Media'], ['Coleta y lazo', 'Girasol / naranja', 'Gota apoyada en el hombro; alas de 0,8 mm', 'Media (muy pequeño)'], ['Mano y blíster', 'Carne / crema', 'Mini piezas con alveolos de 1 mm', 'Alta'], ['Ojos y sonrisa', 'Negro', 'Sello de punzón y pincel 000 (o grabado)', 'Alta'], ['Nombre «Ruth»', 'Negro', 'Rotulador 0,25 mm o calcomanía', 'Alta (2 mm de alto)']].forEach(function (r) { out.push('<tr><td>' + r.join('</td><td>') + '</td></tr>'); });
+  out.push('</table></section>');
+
+  // ---------- 3. MEDIDAS ----------
+  out.push('<section class="sec"><div class="kick">Todo con cota</div><h1>3. Medidas y proporciones</h1>');
+  out.push('<p>Las medidas salen de tu dibujo calcado a 55 mm de alto (7,56 px por mm en la imagen original). Así se conservan las proporciones exactas: cabeza grande, cuerpo corto y piernas cortas.</p>');
+  // vista frontal con cotas (escala 2:1)
+  var k2 = 2;
+  var cotas = '';
+  function cotaV(x, y1, y2, t, lado) { var tx = lado === 'i' ? x - 1.2 : x + 1.2; return '<path d="M' + x + ' ' + y1 + 'V' + y2 + 'M' + (x - .8) + ' ' + y1 + 'h1.6M' + (x - .8) + ' ' + y2 + 'h1.6" stroke="#2a6fd6" stroke-width=".2"/><text x="' + tx + '" y="' + (y1 + y2) / 2 + '" font-size="1.7" fill="#2a6fd6" font-weight="800" text-anchor="middle" transform="rotate(-90 ' + tx + ' ' + (y1 + y2) / 2 + ')" font-family="Nunito">' + t + '</text>'; }
+  function cotaH(y, x1, x2, t, abajo) { var ty = abajo ? y + 2.3 : y - .9; return '<path d="M' + x1 + ' ' + y + 'H' + x2 + 'M' + x1 + ' ' + (y - .8) + 'v1.6M' + x2 + ' ' + (y - .8) + 'v1.6" stroke="#2a6fd6" stroke-width=".2"/><text x="' + (x1 + x2) / 2 + '" y="' + ty + '" font-size="1.7" fill="#2a6fd6" font-weight="800" text-anchor="middle" font-family="Nunito">' + t + '</text>'; }
+  cotas += cotaV(-3, .1, 18.5, '18,4 cabeza', 'i') + cotaV(-3, 18.5, 44.9, '26,6 bata', 'i') + cotaV(-3, 44.9, 54.8, '≈ 10', 'i') + cotaV(27.5, .1, 54.8, '55 mm de alto total', 'd');
+  cotas += cotaH(57.5, .05, 24.3, '24,3 mm (codos)', true) + cotaH(61.5, 2.75, 21.25, '18,5 mm (bajo)', true) + cotaH(-1.2, 1.8, 22.1, '20,3 (cabeza)');
+  cotas += cotaH(9.2, 9.65, 14.55, '4,9');
+  var frontal = '<svg viewBox="-7 -4 38 69" style="width:' + 38 * k2 * .6 + 'mm;height:' + 69 * k2 * .6 + 'mm">' + F.svg({ capas: FINAL, fantasma: false, soloContenido: true }) + cotas + '</svg>';
+  // vista lateral (profundidad en x, desde la espalda)
+  var lat = '<svg viewBox="-9 -4 42 69" style="width:' + 42 * k2 * .6 + 'mm;height:' + 69 * k2 * .6 + 'mm">';
+  lat += '<rect x="0" y="18.2" width="6.5" height="36.6" fill="#fff" stroke="#1b120d" stroke-width=".3"/>';
+  lat += '<rect x="0" y="44.9" width="6.5" height="6.5" fill="' + C.verde + '" stroke="#1b120d" stroke-width=".3"/><rect x="0" y="51.4" width="6.6" height="3.4" fill="#fff" stroke="#1b120d" stroke-width=".3"/>';
+  lat += '<rect x="6.5" y="18.6" width="1.2" height="8.6" fill="#fff" stroke="#1b120d" stroke-width=".2"/>';
+  lat += '<rect x="6.5" y="30.4" width="1.8" height="7.3" rx=".4" fill="' + C.blister + '" stroke="#1b120d" stroke-width=".2"/>';
+  lat += '<rect x="0" y=".1" width="8.9" height="18.4" rx="1.6" fill="' + C.pelo + '" stroke="#1b120d" stroke-width=".3"/><path d="M0 7.5H8.9V17.2Q8.9 18.5 7.3 18.5H1.6Q0 18.5 0 17Z" fill="' + C.carne + '" stroke="#1b120d" stroke-width=".3"/>';
+  lat += '<path d="M6.6 13.2C9.2 13 9.9 15 9.7 18C9.6 21 9.9 25 8.2 28L6.6 27.5Z" fill="' + C.pelo + '" stroke="#1b120d" stroke-width=".3"/>';
+  lat += '<line x1="3.5" x2="3.5" y1="13.5" y2="23.5" stroke="#7a7a7a" stroke-width=".7"/>';
+  lat += '<line x1="0" x2="0" y1="-2" y2="58" stroke="#d0342c" stroke-width=".35"/><text x="-1.2" y="40" font-size="1.7" fill="#d0342c" font-weight="800" transform="rotate(-90 -1.2 40)" text-anchor="middle" font-family="Nunito">ESPALDA PLANA</text>';
+  lat += cotaH(-1.6, 0, 8.9, '8,9') + cotaH(57.5, 0, 6.5, '6,5', true);
+  lat += '<path d="M3.5 23.5L12 31" stroke="#555" stroke-width=".15"/><text x="12.3" y="31.5" font-size="1.6" font-family="Nunito" font-weight="700" fill="#333">pasador 1 × 10 mm</text>';
+  lat += '<path d="M9.4 22L13 24" stroke="#555" stroke-width=".15"/><text x="13.3" y="24.5" font-size="1.6" font-family="Nunito" font-weight="700" fill="#333">coleta sobre la bata</text>';
+  lat += '<path d="M7.7 34L12.5 37.5" stroke="#555" stroke-width=".15"/><text x="12.8" y="38" font-size="1.6" font-family="Nunito" font-weight="700" fill="#333">mano y blíster</text>';
+  lat += '<path d="M7.7 22L12.5 18.5" stroke="#555" stroke-width=".15"/><text x="12.8" y="18.6" font-size="1.6" font-family="Nunito" font-weight="700" fill="#333">solapas 0,6 mm</text>';
+  lat += '</svg>';
+  out.push('<div class="fig-row"><figure>' + frontal + '<br>Vista frontal (escala 1,2:1)</figure><figure>' + lat + '<br>Vista lateral (esquema)</figure></div><p class="cap">Cotas en milímetros reales.</p>');
+  out.push('<table class="compact"><tr><th style="width:24%">Medida</th><th>Valor</th></tr>' + D.cotas.map(function (c) { return '<tr><td><b>' + esc(c[0]) + '</b></td><td>' + esc(c[1]) + '</td></tr>'; }).join('') + '</table>');
+  out.push('<div class="box"><h3>Por qué 6,5 mm en el cuerpo y 9 mm en la cabeza</h3><p>Menos de 6 mm hace el cuerpo frágil; más de 8 mm lo hace pesado y tira del bolsillo. La cabeza va más gruesa porque da el «volumen de muñeco» al dibujo plano y porque la coleta tiene que apoyarse <b>por delante</b> de la bata (6,5 mm) sin dejar de nacer en la cabeza.</p></div>');
+  out.push('</section>');
+
+  // ---------- 4. PALETA ----------
+  out.push('<section class="sec"><div class="kick">FIMO soft 57 g</div><h1>4. Paleta de color y mezclas</h1>');
+  out.push('<p>Los números son de la gama FIMO soft. El color apenas cambia al hornear, pero <b>la pantalla engaña</b>: haz fichas de prueba (fase 1) y compáralas con tu dibujo impreso a luz natural.</p>');
+  out.push('<table><tr><th style="width:15mm"></th><th>Color en el dibujo</th><th>FIMO soft</th><th>Receta / punto de partida</th><th>Necesario</th><th>Prepara</th></tr>');
+  D.colores.forEach(function (c) { out.push('<tr><td><span class="swatch" style="background:' + c.hex + '"></span></td><td><b>' + esc(c.nombre) + '</b><div class="tiny muted">' + esc(c.usos) + '</div></td><td>' + esc(c.fimo) + '</td><td>' + esc(c.receta) + '</td><td class="n">≈ ' + num(c.necesario, 2) + ' g</td><td>' + esc(c.preparar) + '</td></tr>'); });
+  out.push('</table>');
+  out.push('<p>Además: <b>acrílico negro mate</b> para ranuras, canto, ojos y sonrisa (no hace falta arcilla negra) y <b>rotulador Pigma Micron 01 (0,25 mm)</b> para el nombre. Un segmento de bloque (1/8) pesa ≈ 7 g.</p>');
+  out.push('<div class="box"><h3>Cómo evitar que el blanco se ensucie</h3><p>Limpia la baldosa y las herramientas con toallitas sin perfume antes de tocar el blanco, no lo dejes cerca del verde ni del naranja y guarda cada color por separado en papel de horno.</p></div>');
+  out.push('<h2>Colores del dibujo (muestreados)</h2><div class="grid3">');
+  D.colores.forEach(function (c) { out.push('<div class="card" style="display:flex;gap:3mm;align-items:center"><span class="swatch" style="background:' + c.hex + ';width:12mm;height:12mm"></span><div><b>' + esc(c.nombre) + '</b><div class="tiny muted">' + c.hex.toUpperCase() + ' · ' + esc(c.fimo) + '</div></div></div>'); });
+  out.push('</div></section>');
+
+  // ---------- 5. MATERIALES ----------
+  out.push('<section class="sec"><div class="kick">Lista de la compra</div><h1>5. Materiales, herramientas y presupuesto</h1>');
+  out.push('<p>Precios en euros con IVA, <b>orientativos</b>. Los enlaces son búsquedas ya preparadas para comparar precio y opiniones. <b>Op.</b> = opcional.</p>');
+  D.categorias.forEach(function (cat) {
+    var it = D.materiales.filter(function (m) { return m.cat === cat.id; });
+    var a = it.filter(function (m) { return m.esencial; }).reduce(function (s, m) { return s + m.min; }, 0), b = it.filter(function (m) { return m.esencial; }).reduce(function (s, m) { return s + m.max; }, 0);
+    out.push('<table><tr><th style="width:30%">' + esc(cat.nombre) + '</th><th style="width:11%">Cant.</th><th>Qué buscar</th><th style="width:12%">Precio</th><th style="width:15%">Enlaces</th></tr>');
+    it.forEach(function (m) { out.push('<tr><td><b>' + esc(m.nombre) + '</b>' + (m.esencial ? '' : ' <span class="chip t">op.</span>') + '</td><td>' + esc(m.cant) + '</td><td>' + esc(m.buscar) + '</td><td class="n">' + (m.max ? rango(m.min, m.max) : 'en casa') + '</td><td>' + (m.links.length ? m.links.map(function (l) { return '<a href="' + esc(l.u) + '">' + esc(l.t.replace('Ficha oficial FIMO soft', 'Ficha')) + '</a>'; }).join(' · ') : (m.enCasa ? 'en casa' : '—')) + '</td></tr>'); });
+    out.push('<tr><td><b>Subtotal imprescindible</b></td><td></td><td></td><td class="n"><b>' + rango(a, b) + '</b></td><td></td></tr></table>');
+  });
+  out.push('<table class="avoid"><tr><th>Presupuesto total</th><th>Imprescindible</th><th>Con opcionales</th></tr>');
+  var all = D.materiales.reduce(function (s, m) { return [s[0] + m.min, s[1] + m.max]; }, [0, 0]);
+  out.push('<tr><td>Empezando desde cero</td><td class="n">' + rango(cerMin, cerMax) + '</td><td class="n">' + rango(all[0], all[1]) + '</td></tr>');
+  out.push('<tr><td>Si ya tienes herramientas, pinturas, pinceles y lija (solo arcilla, barniz, rotulador, clip y epoxi)</td><td class="n">' + rango(conMin, conMax) + '</td><td class="n">—</td></tr></table>');
+  out.push('<div class="box"><h3>Dónde comprar</h3><p>FIMO se vende en tiendas de manualidades y bellas artes, papelerías grandes, Amazon.es y eBay.es. En tienda física eliges bloques blandos, sin grietas. Si estás fuera de España, los rangos cambian pero la lista es la misma.</p></div>');
+  out.push('</section>');
+
+  // ---------- 6. TALLER ----------
+  out.push('<section class="sec"><div class="kick">Antes de tocar la arcilla</div><h1>6. Preparación del taller</h1>');
+  out.push('<p>Un buen resultado depende más de la limpieza y de la luz que de la habilidad. Prepara esto antes de cada sesión:</p>');
+  ['<b>Mesa despejada</b> con baldosa lisa y limpia (o cristal) y papel de horno. Se trabaja y se hornea encima, sin mover las piezas.', '<b>Luz fuerte</b> frontal y otra lateral (los relieves se ven con luz rasante). Descansa la vista cada 45 min.', '<b>Manos lavadas</b> y secas; toallitas sin perfume a mano. Uñas cortas.', '<b>Plantilla 1:1</b> impresa (Anexo A) y tu dibujo original a la vista.', '<b>Guías de grosor</b>: dos pilas iguales por grosor, una a cada lado del rodillo (tabla).', '<b>Cinta de carrocero</b> y un trozo de cartón para proteger la mesa al pintar.'].forEach(function (t) { out.push('<div style="padding:.8mm 0"><span class="check"></span>' + t + '</div>'); });
+  out.push('<div class="grid2" style="margin-top:3mm"><div><h2>Guías de grosor</h2><table><tr><th>Grosor</th><th>Para</th><th>Guía (por pila)</th></tr>' + D.grosores.map(function (g) { return '<tr><td class="nw"><b>' + esc(g.mm) + ' mm</b></td><td>' + esc(g.para) + '</td><td>' + esc(g.guia) + (g.alt ? '<div class="tiny muted">o ' + esc(g.alt) + '</div>' : '') + '</td></tr>'; }).join('') + '</table></div>');
+  out.push('<div><h2>Grosor de las monedas</h2><table><tr><th>Moneda</th><th>Grosor</th></tr>' + D.monedas.map(function (m) { return '<tr><td>' + esc(m.m) + '</td><td class="n">' + num(m.g) + ' mm</td></tr>'; }).join('') + '</table><p class="tiny muted">Folio de 80 g ≈ 0,10 mm. Mide la pila con el calibre si lo tienes.</p></div></div>');
+  out.push('<h2>Reglas de oro</h2><ul><li><b>Blancos primero.</b> Termina el blanco antes de pasar a colores, o limpia todo entre medias.</li><li><b>Acondiciona</b> cada color 2–3 min hasta que doble sin agrietarse.</li><li><b>Crudo con crudo.</b> Las piezas crudas se unen con presión lateral, sin pegamento. La epoxi, solo con piezas cocidas.</li><li><b>Corta, no arranques.</b> Cuchilla vertical y hoja nueva; retira el sobrante sin levantar la pieza.</li><li><b>Alisa antes de cocer</b> con pincel y una gota de alcohol: lo que no alises ahora se lija después.</li><li><b>Guarda la arcilla</b> en papel de horno o su envoltorio, no en plástico blando.</li><li><b>Fotografía cada fase</b> (la web las guarda por fase).</li></ul>');
+  out.push('<div class="box"><h3>Si falla algo</h3><p>Nada es irreversible hasta la cocción. Si una pieza no te gusta, aplástala, vuelve a amasar y empieza esa pieza: se pierden unos gramos y nada más.</p></div>');
+  out.push('</section>');
+
+  // ---------- 7. MAPA ----------
+  out.push('<section class="sec"><div class="kick">Vista general</div><h1>7. Mapa del proceso y calendario</h1>');
+  out.push('<div class="fig-row">');
+  [[CUERPO, 'A1 · Mosaico del cuerpo'], [DETALLES, 'A2 · Detalles y ranuras'], [Object.assign({}, CABEZA, {}), 'B · Cabeza sobre el cuerpo'], [PINTADA, 'C · Pintura y nombre'], [FINAL, 'D · Barniz y montaje']].forEach(function (s) { out.push('<figure>' + fig(s[0], 52, { fantasma: true }) + '<br>' + s[1] + '</figure>'); });
+  out.push('</div><p class="cap">Cinco etapas: el cuerpo (A1–A2), la cabeza (B) y el acabado (C–D). Lo que aún falta aparece en discontinuo.</p>');
+  out.push('<table><tr><th style="width:14mm">Día</th><th>Tarea</th><th style="width:34mm">Tiempo</th></tr>' + D.calendario.map(function (c) { return '<tr><td><b>Día ' + c.dia + '</b></td><td>' + esc(c.tarea) + '</td><td>' + esc(c.tiempo) + '</td></tr>'; }).join('') + '<tr><td>Colchón</td><td>Un día extra por si repites la cabeza o una pieza pequeña.</td><td>—</td></tr></table>');
+  out.push('<h2>Resumen de fases</h2><table><tr><th style="width:36mm">Fase</th><th>Qué se hace</th><th style="width:62mm">Punto de control</th></tr>');
+  D.fases.forEach(function (f) { out.push('<tr><td><b>' + f.num + '. ' + esc(f.titulo) + '</b><div class="tiny muted">' + esc(f.tiempo) + '</div></td><td>' + f.pasos.map(function (x) { return esc(x.t); }).join(' · ') + '</td><td>' + esc(f.control.join(' · ')) + '</td></tr>'); });
+  out.push('</table></section>');
+
+  // ---------- ILUSTRACIONES DE FASE ----------
+  function ilustracion(f) {
+    if (f.id === 'f2') {
+      var mos = '<svg viewBox="-2 15 28 42" style="width:46mm;height:69mm"><rect x="-1.2" y="16.2" width="26.4" height="29" fill="#fff" stroke="#bbb" stroke-width=".2"/><path d="M-1.2 44.75C6 45.05 18.2 45.05 25.2 44.75V55.3H-1.2Z" fill="' + C.verde + '"/><path d="M2 55.3C2 52.4 4.6 51.35 7.7 51.35S12.05 52.7 12.05 55.3ZM12.2 55.3C12.2 52.75 14.15 51.45 16.5 51.45S21.2 52.4 21.2 55.3Z" fill="#fff" stroke="#bbb" stroke-width=".15"/>' + F.plantillaCuerpo().replace(/stroke="#d0342c" stroke-width=".25"/g, 'stroke="#d0342c" stroke-width=".3" stroke-dasharray=".8 .5"') + '</svg>';
+      return '<div class="fig-row"><figure>' + mos + '<br>1 · Mosaico de 6,6 mm + plantilla</figure><figure>' + fig(CUERPO, 69, { fantasma: true }) + '<br>2 · Silueta cortada</figure><figure>' + fig(DETALLES, 69, { fantasma: true }) + '<br>3 · Detalles y ranuras</figure></div><p class="cap">El cuerpo se lamina como una sola pieza de tres colores y se corta con la plantilla.</p>';
+    }
+    if (f.id === 'f3' || f.id === 'f5') {
+      var horno = '<svg viewBox="0 0 90 40" style="width:120mm;height:53mm"><rect x="5" y="30" width="60" height="3" rx="1" fill="#d7dcd9" stroke="#888" stroke-width=".3"/><rect x="7" y="29.4" width="56" height=".6" fill="#f2e7cf"/>';
+      horno += '<rect x="14" y="22.9" width="36.6" height="6.5" fill="#fff" stroke="#1b120d" stroke-width=".3"/>' + (f.id === 'f5' ? '<rect x="50.6" y="20.5" width="18.4" height="8.9" rx="1.5" fill="' + C.pelo + '" stroke="#1b120d" stroke-width=".3"/>' : '');
+      horno += '<path d="M8 29.4L35 6L62' + (f.id === 'f5' ? '' : '') + ' 29.4" fill="none" stroke="#888" stroke-width=".35" stroke-dasharray="1.2 .8"/><text x="35" y="4.5" font-size="2.4" text-anchor="middle" font-family="Nunito" font-weight="800" fill="#555">tienda de aluminio (sin tocar las piezas)</text>';
+      horno += '<circle cx="78" cy="18" r="7" fill="#fff" stroke="#1b120d" stroke-width=".4"/><line x1="78" y1="18" x2="81.5" y2="13.5" stroke="#d0342c" stroke-width=".6"/><text x="78" y="23" font-size="2.4" text-anchor="middle" font-family="Nunito" font-weight="900">110 °C</text><text x="78" y="29" font-size="2.2" text-anchor="middle" font-family="Nunito" font-weight="700" fill="#555">termómetro</text>';
+      horno += '<text x="35" y="37.5" font-size="2.3" text-anchor="middle" font-family="Nunito" font-weight="800" fill="#555">baldosa + papel de horno · piezas espalda abajo' + (f.id === 'f5' ? ' · cabeza montada en el cuerpo' : '') + '</text></svg>';
+      return '<div class="fig-row">' + horno + '<div class="small" style="align-self:center;min-width:42mm"><b style="color:var(--verde2)">Parámetros</b><br>110 °C<br>' + (f.id === 'f3' ? 'Cuerpo: 30–35 min' : 'Cabeza (con el cuerpo): 40 min') + '<br>Enfriar con la puerta entreabierta 30 min</div></div>';
+    }
+    if (f.id === 'f4') {
+      var papel = '<rect x="15.3" y="18.3" width="7" height="11" rx=".6" fill="#7fb2ea" fill-opacity=".35" stroke="#2a6fd6" stroke-width=".25" stroke-dasharray=".8 .5"/>';
+      var frente = '<svg viewBox="-1.5 -1 27.2 57" style="width:' + 27.2 * 1.25 + 'mm;height:' + 57 * 1.25 + 'mm">' + F.svg({ capas: Object.assign({}, DETALLES, { cabeza: 1, ranurasCabeza: 1, coleta: 1, lazo: 1 }), fantasma: false, soloContenido: true }) + papel + '<text x="23" y="31.5" font-size="1.7" fill="#2a6fd6" font-family="Nunito" font-weight="800" text-anchor="end">papel</text></svg>';
+      var lado = '<svg viewBox="-3 -2 36 43" style="width:' + 36 * 1.7 + 'mm;height:' + 43 * 1.7 + 'mm"><rect x="0" y="18.35" width="6.5" height="19" fill="#fff" stroke="#1b120d" stroke-width=".3"/><rect x="0" y=".1" width="8.9" height="18.2" rx="1.6" fill="' + C.pelo + '" stroke="#1b120d" stroke-width=".3"/><path d="M0 7.5H8.9V17Q8.9 18.3 7.3 18.3H1.6Q0 18.3 0 17Z" fill="' + C.carne + '" stroke="#1b120d" stroke-width=".3"/>';
+      lado += '<path d="M0 18.35H6.6V29" fill="none" stroke="#2a6fd6" stroke-width=".45"/><path d="M6.7 13.2C9.2 13 9.9 15 9.7 18C9.6 21 9.9 25 8.2 28L6.75 27.5Z" fill="' + C.pelo + '" stroke="#1b120d" stroke-width=".3"/><line x1="3.5" x2="3.5" y1="13.5" y2="23.5" stroke="#7a7a7a" stroke-width=".7"/>';
+      lado += '<line x1="-1.5" x2="22" y1="37.6" y2="37.6" stroke="#999" stroke-width=".3"/><text x="10" y="39.6" font-size="1.6" text-anchor="middle" font-family="Nunito" font-weight="700" fill="#666">baldosa</text>';
+      lado += '<path d="M6.6 26L13 30" stroke="#2a6fd6" stroke-width=".15"/><text x="13.3" y="30.5" font-size="1.6" font-family="Nunito" font-weight="800" fill="#2a6fd6">papel de horno en L</text><path d="M3.5 21L13 24.5" stroke="#555" stroke-width=".15"/><text x="13.3" y="25" font-size="1.6" font-family="Nunito" font-weight="700" fill="#333">pasador (ya cocido)</text><path d="M9.5 16L13 15.5" stroke="#555" stroke-width=".15"/><text x="13.3" y="16" font-size="1.6" font-family="Nunito" font-weight="700" fill="#333">coleta cruda</text><path d="M8.9 6L13 6" stroke="#555" stroke-width=".15"/><text x="13.3" y="6.5" font-size="1.6" font-family="Nunito" font-weight="700" fill="#333">cabeza cruda 8,9 mm</text><path d="M6.5 33L13 34" stroke="#555" stroke-width=".15"/><text x="13.3" y="34.5" font-size="1.6" font-family="Nunito" font-weight="700" fill="#333">cuerpo cocido 6,5 mm</text></svg>';
+      var losa = '<svg viewBox="-1.5 -1.5 27 25" style="width:46mm;height:42.5mm"><rect x="-1" y="-1" width="26" height="21" fill="' + C.carne + '"/><path d="' + PELO_REG.replace('M-2 -2H26', 'M-1 -1H25').replace('V10.5L22.1', 'V10.5L22.1').replace('L-2 10.6Z', 'L-1 10.6Z') + '" fill="' + C.pelo + '" stroke="#2a6fd6" stroke-width=".25" stroke-dasharray=".8 .5"/><path d="' + G.contornoCabeza + '" fill="none" stroke="#d0342c" stroke-width=".35" stroke-dasharray=".8 .5"/></svg>';
+      return '<div class="fig-row"><figure>' + losa + '<br>1 · Lámina bicolor 8,9 mm<br><span style="font-weight:600">azul: junta · rojo: corte</span></figure><figure>' + frente + '<br>2 · Cabeza encajada (papel en azul)</figure><figure>' + lado + '<br>3 · Corte lateral del «molde»</figure></div><p class="cap">La junta entre amarillo y piel sigue la línea del flequillo; después se corta el contorno de la cabeza (rojo).</p>';
+    }
+    if (f.id === 'f7') {
+      return '<div class="fig-row"><svg viewBox="0 0 86 82" style="width:86mm;height:82mm">' + F.caraAmpliada(4) + '</svg><div class="small" style="align-self:center;max-width:62mm"><b style="color:var(--verde2)">Cara ampliada ×4</b><br>Cada cuadro = 1 mm real.<br><br><b>Ojos:</b> óvalos de 1,6 × 2,3 mm; centros a 4,9 mm entre sí y a 7,1 mm por encima de la barbilla.<br><br><b>Sonrisa:</b> 9,2 mm de ancho, 2,5 mm de flecha; comisuras 2,6 mm por debajo de los ojos, con una rayita de 1,2 mm.<br><br><b>Sin nariz, cejas ni brillos:</b> el dibujo es plano y limpio.</div></div>';
+    }
+    if (f.id === 'f9') {
+      var y0 = 0; // lateral con clip
+      var s = '<svg viewBox="-16 -2 50 64" style="width:' + 50 * 1.2 + 'mm;height:' + 64 * 1.2 + 'mm">';
+      s += '<rect x="0" y="18.2" width="6.5" height="36.6" fill="#fff" stroke="#1b120d" stroke-width=".3"/><rect x="0" y="44.9" width="6.5" height="6.5" fill="' + C.verde + '" stroke="#1b120d" stroke-width=".3"/><rect x="0" y=".1" width="8.9" height="18.4" rx="1.6" fill="' + C.pelo + '" stroke="#1b120d" stroke-width=".3"/><path d="M0 7.5H8.9V17.2Q8.9 18.5 7.3 18.5H1.6Q0 18.5 0 17Z" fill="' + C.carne + '" stroke="#1b120d" stroke-width=".3"/><path d="M6.6 13.2C9.2 13 9.9 15 9.7 18C9.6 21 9.9 25 8.2 28L6.6 27.5Z" fill="' + C.pelo + '" stroke="#1b120d" stroke-width=".3"/>';
+      s += '<rect x="-.9" y="3.5" width=".9" height="33.3" fill="#9aa3a8" stroke="#555" stroke-width=".2"/>';
+      s += '<path d="M-1 9L-4 12L-4 34.5L-1.1 36.8" fill="none" stroke="#555" stroke-width=".6"/><circle cx="-1.6" cy="9.6" r=".7" fill="#777"/>';
+      s += '<path d="M-2.5 22.8V62" stroke="#3a7bd5" stroke-width=".6"/><path d="M-2.5 22.8C-2.5 21.8 -3.6 21.8 -3.6 22.8" fill="none" stroke="#3a7bd5" stroke-width=".3"/>';
+      s += '<line x1="-14" x2="12" y1="22.8" y2="22.8" stroke="#d0342c" stroke-width=".2" stroke-dasharray=".8 .5"/><text x="-14" y="21.9" font-size="1.7" font-family="Nunito" font-weight="800" fill="#d0342c">borde del bolsillo</text>';
+      s += '<line x1="-14" x2="14" y1="54.8" y2="54.8" stroke="#999" stroke-width=".2"/>';
+      s += '<path d="M14 54.8V36.8M13.2 36.8h1.6M13.2 54.8h1.6" stroke="#2a6fd6" stroke-width=".2"/><text x="15" y="46.5" font-size="1.7" font-family="Nunito" font-weight="800" fill="#2a6fd6">18 mm</text>';
+      s += '<path d="M19 54.8V22.8M18.2 22.8h1.6M18.2 54.8h1.6" stroke="#2a6fd6" stroke-width=".2"/><text x="20" y="40" font-size="1.7" font-family="Nunito" font-weight="800" fill="#2a6fd6">≈ 32 mm</text>';
+      s += '<text x="-15.5" y="30" font-size="1.6" font-family="Nunito" font-weight="700" fill="#333">tela del bolsillo</text><path d="M-6 30.3L-2.8 31" stroke="#555" stroke-width=".15"/>';
+      s += '<text x="-15.5" y="12" font-size="1.6" font-family="Nunito" font-weight="700" fill="#333">pinza (pala lisa</text><text x="-15.5" y="14" font-size="1.6" font-family="Nunito" font-weight="700" fill="#333">pegada con epoxi)</text><path d="M-5 13L-1 15" stroke="#555" stroke-width=".15"/>';
+      s += '<text x="10.5" y="10" font-size="1.6" font-family="Nunito" font-weight="700" fill="#333">la cabeza y los</text><text x="10.5" y="12" font-size="1.6" font-family="Nunito" font-weight="700" fill="#333">hombros asoman</text>';
+      s += '</svg>';
+      return '<div class="fig-row">' + s + '<div class="small" style="align-self:center;max-width:70mm"><b style="color:var(--verde2)">Vista lateral (esquema)</b><br>1 · Pinza de pelo tipo cocodrilo de 32–35 mm, <b>boca hacia abajo</b>, centrada.<br>2 · Epoxi entre la espalda lijada y la pala lisa.<br>3 · La pala sube por detrás de la cabeza y refuerza el cuello.<br>4 · Punta de la boca a 18 mm de los pies; el borde del bolsillo queda a ≈ 32 mm.<br>5 · El cuerpo cuelga por delante del bolsillo.</div></div>';
+    }
+    return '';
+  }
+
+  // ---------- FASES ----------
+  D.fases.forEach(function (f) {
+    out.push('<section class="sec"><div class="kick">' + esc(f.etiqueta) + '</div><h1>Fase ' + f.num + ' · ' + esc(f.titulo) + ' <span style="font-size:12pt;color:var(--muted)">(' + esc(f.tiempo) + ')</span></h1>');
+    out.push('<p>' + f.intro + '</p>');
+    out.push(ilustracion(f));
+    var mats = []; f.pasos.forEach(function (x) { (x.mats || []).forEach(function (m) { if (mats.indexOf(m) < 0 && MAT[m]) mats.push(m); }); });
+    if (mats.length) out.push('<p class="small"><b>Necesitas:</b> ' + mats.map(function (m) { return esc(MAT[m].nombre.replace(/ \(.*\)$/, '')); }).join(' · ') + '</p>');
+    out.push('<ol class="pasos">');
+    f.pasos.forEach(function (x, i) {
+      out.push('<li><div class="num' + (x.opcional ? ' op' : '') + '">' + (i + 1) + '</div><div><h4>' + esc(x.t) + (x.opcional ? ' <span class="chip t">opcional</span>' : '') + '</h4><p>' + x.d + '</p>' + (x.med ? x.med.map(function (m) { return '<span class="chip">' + esc(m) + '</span>'; }).join('') : '') + (x.timer ? '<span class="chip t">⏱ ' + (x.timer.min >= 60 ? num(x.timer.min / 60) + ' h' : x.timer.min + ' min') + ' · ' + esc(x.timer.label) + '</span>' : '') + '</div></li>');
+    });
+    out.push('</ol>');
+    out.push('<div class="ctrl"><h3>Punto de control</h3>' + f.control.map(function (c) { return '<div><span class="check"></span>' + esc(c) + '</div>'; }).join('') + '</div>');
+    if (f.falla.length) out.push('<div class="box o"><h3>Si algo falla</h3>' + f.falla.map(function (x) { return '<p><b>' + esc(x[0]) + ':</b> ' + esc(x[1]) + '</p>'; }).join('') + '</div>');
+    out.push('</section>');
+  });
+
+  // ---------- CONTROL + PROBLEMAS ----------
+  out.push('<section class="sec"><div class="kick">Revisión final</div><h1>Control de calidad</h1>');
+  ['<b>Medidas:</b> 55 ± 1 mm de alto y 24 ± 1 mm de ancho.', '<b>Color:</b> compárala con tu dibujo impreso a luz natural.', '<b>Cara:</b> ojos simétricos (4,9 mm entre centros) y sonrisa centrada.', '<b>Nombre:</b> «Ruth» legible a 30 cm.', '<b>Superficie:</b> sin huellas, pelusas ni burbujas; ningún borde araña la yema.', '<b>Cabeza:</b> firme; tirando suave no se mueve. La coleta, pegada al hombro.', '<b>Clip:</b> agarra la bata sin dejar marca y la figura cuelga vertical.', '<b>Peso:</b> menos de 20 g (≈ 13 g).', '<b>Limpieza:</b> se limpia con un paño húmedo sin perder color.'].forEach(function (t) { out.push('<div style="padding:.9mm 0"><span class="check"></span>' + t + '</div>'); });
+  out.push('<h2>Problemas frecuentes y soluciones</h2><table><tr><th>Problema</th><th>Causa probable</th><th>Solución</th></tr>' + D.problemas.map(function (p) { return '<tr><td><b>' + esc(p[0]) + '</b></td><td>' + esc(p[1]) + '</td><td>' + esc(p[2]) + '</td></tr>'; }).join('') + '</table>');
+  out.push('<div class="box"><h3>Presentación (opcional)</h3><p>Una cajita con papel de seda o algodón y una tarjeta con tu mensaje convierten la figura en un regalo redondo.</p></div></section>');
+
+  // ---------- HOJA DE PROGRESO ----------
+  out.push('<section class="sec"><div class="kick">Para imprimir</div><h1>Hoja de progreso</h1><p class="small">Marca cada paso y anota la fecha. Si usas la web, no hace falta: lleva lo mismo con temporizadores y fotos.</p>');
+  out.push('<p class="small"><b>Fecha de inicio (Día 1):</b> ____________ &nbsp; <b>Posición del dial para 110 °C:</b> ____________ &nbsp; <b>Mezcla de piel:</b> ____________</p>');
+  out.push('<table class="prog"><tr><th class="c">✓</th><th>Paso</th><th class="f">Fecha</th></tr>');
+  D.fases.forEach(function (f) {
+    out.push('<tr class="fh"><td class="c"></td><td>Fase ' + f.num + ' · ' + esc(f.titulo) + ' — ' + esc(f.tiempo) + '</td><td class="f"></td></tr>');
+    f.pasos.forEach(function (x, i) { out.push('<tr><td class="c"><span class="check" style="margin:0"></span></td><td>' + f.num + '.' + (i + 1) + ' ' + esc(x.t) + (x.opcional ? ' <span class="muted">(opcional)</span>' : '') + '</td><td class="f"></td></tr>'); });
+    out.push('<tr><td class="c"><span class="check" style="margin:0"></span></td><td><i>Punto de control: ' + esc(f.control.join(' · ')) + '</i></td><td class="f"></td></tr>');
+  });
+  out.push('</table><h2>Notas</h2><div class="lines">' + new Array(8).join('<div></div>') + '</div></section>');
+
+  // ---------- ANEXO A ----------
+  out.push('<section class="sec"><div class="kick">Imprime al 100 %</div><h1>Anexo A · Plantilla 1:1</h1><p class="small">Desactiva «ajustar a página». La regla debe medir <b>50 mm</b>; si no, corrige la escala (50 ÷ medida × 100). Recorta las piezas por la línea roja, plastifica con cinta adhesiva transparente para reutilizarlas y apóyalas sobre la lámina para cortar con la cuchilla.</p>');
+  out.push(F.plantilla({}));
+  out.push('</section>');
+
+  // ---------- ANEXO B ----------
+  out.push('<section class="sec"><h1>Anexo B · Seguridad, enlaces y fuentes</h1><h2>Seguridad</h2><ul>' + D.seguridad.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>');
+  out.push('<h2>Enlaces útiles</h2><table><tr><th>Qué</th><th>Enlace</th></tr>');
+  [['Ficha oficial FIMO soft (110 °C / 30 min)', D.fuentes[0].u], ['Ficha de seguridad FIMO soft (densidad 1,2–1,4 g/cm³)', D.fuentes[1].u], ['Pigma Micron 005 = 0,20 mm', D.fuentes[2].u], ['FIMO soft 57 g (búsqueda)', 'https://www.amazon.es/s?k=fimo+soft+57g'], ['Barniz FIMO brillante 8704 (búsqueda)', 'https://www.amazon.es/s?k=barniz+fimo+brillante+8704'], ['Termómetro de horno (búsqueda)', 'https://www.amazon.es/s?k=termometro+horno+acero+inoxidable'], ['Pinzas de pelo cocodrilo 32 mm (búsqueda)', 'https://www.amazon.es/s?k=pinzas+cocodrilo+pelo+metal+32mm+manualidades'], ['Epoxi de 5 minutos (búsqueda)', 'https://www.amazon.es/s?k=adhesivo+epoxi+5+minutos+transparente+jeringa']].forEach(function (r) { out.push('<tr><td>' + esc(r[0]) + '</td><td><a href="' + esc(r[1]) + '">' + esc(r[1].replace(/^https:\/\//, '').slice(0, 70)) + '</a></td></tr>'); });
+  out.push('</table><p class="small muted"><b>Nota sobre los datos:</b> temperatura y tiempo de cocción, de la web oficial de Staedtler; densidad, de la ficha de seguridad de FIMO soft; grosor de trazo del rotulador, de distribuidores. Secado del barniz (≈ 20 min al tacto, 24 h completo), de fichas de distribuidores. Precios: rangos orientativos. Medidas: calcadas de tu dibujo escalado a 55 mm de alto; pesos = área × grosor × densidad.</p></section>');
+
+  document.getElementById('doc').innerHTML = out.join('');
+  document.title = 'listo';
+})();
+</script>
+</body>
+</html>
