@@ -156,7 +156,17 @@ async function copiar(texto, ok) {
   try { await navigator.clipboard.writeText(texto); toast(ok || 'Copiado'); }
   catch (e) { modal('Copia este texto', '<textarea readonly style="min-height:220px">' + esc(texto) + '</textarea><p class="small muted">Tu navegador no deja copiar automáticamente: selecciónalo y cópialo.</p>'); }
 }
-function descargar(nombre, texto) {
+let descargas = null;
+(async () => {
+  for (let i = 0; i < 12 && !(window.claude && typeof window.claude.use === 'function'); i++) await new Promise(r => setTimeout(r, 250));
+  try { if (window.claude && typeof window.claude.use === 'function') descargas = await window.claude.use('downloads'); } catch (e) { descargas = null; }
+})();
+async function descargar(nombre, texto) {
+  if (descargas) {
+    try { await descargas.save({ filename: nombre, data: texto }); toast('Copia guardada: ' + nombre); }
+    catch (e) { if (!e || e.code !== 'declined') toast('No se pudo guardar el archivo: usa «Copiar progreso»'); }
+    return;
+  }
   try {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([texto], { type: 'application/json' }));
@@ -375,7 +385,7 @@ function vProgreso() {
   h += S.log.length ? '<ul class="log">' + S.log.slice(0, 60).map(l => { const d = new Date(l.ts); return '<li><span>' + esc(l.t) + '</span><time>' + fFecha(d) + ' ' + fHora(d) + '</time></li>'; }).join('') + '</ul>' : '<p class="muted small">Aún no hay actividad. Marca tu primer paso.</p>';
   h += '</div><div class="card"><h3>Fotos</h3><p class="small muted">Todas las fotos de las fases (solo en este dispositivo).</p><div class="photos" id="fotos-todas"></div></div></div>';
 
-  h += '<div class="card" style="margin-top:16px"><h3>Copia de seguridad</h3><p class="small muted">Exporta tu progreso (pasos, materiales, notas y tiempos; las fotos no) para guardarlo o pasarlo a otro dispositivo.</p><div class="chips"><button class="btn sec" data-act="exportar">Copiar / descargar progreso</button><button class="btn sec" data-act="importar">Importar progreso</button><button class="btn sec" data-act="reset" style="color:var(--warn)">Empezar de cero</button></div></div>';
+  h += '<div class="card" style="margin-top:16px"><h3>Copia de seguridad</h3><p class="small muted">Exporta tu progreso (pasos, materiales, notas y tiempos; las fotos no) para guardarlo o pasarlo a otro dispositivo.</p><div class="chips"><button class="btn sec" data-act="exportar">Copiar progreso</button><button class="btn sec" data-act="descargar">Descargar copia (.json)</button><button class="btn sec" data-act="importar">Importar progreso</button><button class="btn sec" data-act="reset" style="color:var(--warn)">Empezar de cero</button></div></div>';
   h += '</div></div>';
   return h;
 }
@@ -631,7 +641,8 @@ document.addEventListener('click', async e => {
     case 'sesion-iniciar': S.activa = Date.now(); anotar('▶ Sesión iniciada'); guardar(); rerender(); break;
     case 'sesion-parar': if (S.activa) { S.sesiones.push({ a: S.activa, b: Date.now() }); anotar('■ Sesión de ' + fDur(Date.now() - S.activa)); S.activa = null; guardar(); rerender(); } break;
     case 'sesion-borrar': modal('¿Borrar la última sesión?', '<p>Se quitará del tiempo total.</p>', [{ t: 'Cancelar' }, { t: 'Borrar', cls: 'acc', fn: () => { S.sesiones.pop(); guardar(); rerender(); } }]); break;
-    case 'exportar': { const txt = JSON.stringify(S, null, 1); copiar(txt, 'Progreso copiado al portapapeles'); descargar('progreso-ruth-' + hoyISO() + '.json', txt); break; }
+    case 'exportar': copiar(JSON.stringify(S, null, 1), 'Progreso copiado al portapapeles'); break;
+    case 'descargar': descargar('progreso-ruth-' + hoyISO() + '.json', JSON.stringify(S, null, 1)); break;
     case 'importar': modal('Importar progreso', '<p class="small">Pega aquí el texto exportado o elige el archivo .json.</p><textarea id="impTxt" style="min-height:160px"></textarea><p><input type="file" accept="application/json,.json" id="impFile"></p>', [{ t: 'Cancelar' }, { t: 'Importar', cls: '', fn: importar }]); break;
     case 'reset': modal('¿Empezar de cero?', '<p>Se borran pasos, materiales, notas, tiempos y temporizadores de este navegador' + (nube.ref ? ' y de tu cuenta' : '') + '. Las fotos se conservan. Exporta antes si quieres una copia.</p>', [{ t: 'Cancelar' }, { t: 'Borrar todo', cls: 'acc', fn: () => { S = def(); guardar(); renderTodo(); toast('Progreso reiniciado'); } }]); break;
     case 'imprimir': imprimir(); break;
