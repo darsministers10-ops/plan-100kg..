@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agente mamparas correderas</title>
+<meta name="claude:search" content="Agente instalador de mamparas de ducha correderas que ve por la cámara, escucha por voz y responde hablando. Haces fotos del hueco o de la mampara, dictas o escribes tu duda y te guía para medir, elegir modelo, taladrar, montar, ajustar rodamientos, sellar y arreglar fugas. Incluye un esquema interactivo de las piezas, ficha de medidas con cálculo del hueco, lista de pasos y lista de material. Parecido a un asistente de bricolaje o un manual de montaje con IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1518);--ink:light-dark(#0f1d22,#e8f0f1);--mut:light-dark(#4a5d63,#a3b6ba);
+--aq:light-dark(#d3edf0,#0f262b);--aq2:light-dark(#bfe3e8,#163840);--line:light-dark(#c2d8db,#24424b);
+--card:light-dark(#ffffff,#122429);--acc:light-dark(#d23a10,#ff6b3d);--ok:light-dark(#0e7a5a,#4fd1a5);
+--hd:#0f1d22;--wall:light-dark(#f1f7f8,#15292e);--wall2:light-dark(#dcebee,#102226);--grout:light-dark(#c7dbdf,#21404a);
+--floor:light-dark(#6f8287,#0a1316);--a1:light-dark(#8fa0a5,#6c7f85);--a2:light-dark(#eef3f4,#c9d5d8);
+--g1:light-dark(#8fd0da,#2e7783);--g2:light-dark(#e7f7f9,#163d45);--pt:light-dark(#ffffff,#dbe4e6);--pf:light-dark(#e2eaec,#93a6ab)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow:hidden}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,system-ui,sans-serif;line-height:1.05;margin:0}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+claude-header.top{display:flex;align-items:center;gap:10px;background:var(--hd);color:#fff;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));min-height:62px;flex:none}
+.brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto}
+.brand h1{font-size:26px;letter-spacing:.2px}
+.brand small{display:block;font-size:14px;color:#a9c3c8;line-height:1.2}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--acc);display:grid;place-items:center;flex:none}
+.hb{height:44px;min-width:44px;border-radius:10px;border:1px solid #2e4a52;background:#16292f;color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px}
+.hb[aria-pressed=false]{color:#8ea6ab}
+.hb.stop{background:var(--acc);border-color:var(--acc)}
+#voz{height:44px;border-radius:10px;border:1px solid #2e4a52;background:#16292f;color:#fff;padding:0 8px;font-size:16px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);min-height:0}
+.bench{background:var(--aq);overflow:auto;padding:18px max(16px,2vw) 24px}
+.chat{display:flex;flex-direction:column;min-height:0;border-inline-start:1px solid var(--line)}
+.dia{background:var(--card);border-radius:16px;padding:10px;box-shadow:0 1px 0 var(--line)}
+#dia{display:block;width:100%;height:auto;max-height:52vh}
+#dia .wall{fill:var(--wall)}#dia .wall2{fill:var(--wall2)}#dia .grout{stroke:var(--grout);stroke-width:1.5}
+#dia .floor{fill:var(--floor)}#dia .g1{stop-color:var(--g1)}#dia .g2{stop-color:var(--g2)}#dia .a1{stop-color:var(--a1)}#dia .a2{stop-color:var(--a2)}
+#dia .pt{fill:var(--pt)}#dia .pf{fill:var(--pf)}#dia .sh{fill:#000;opacity:.25}
+#dia .gls{stroke:light-dark(#5aa7b3,#5fb7c4);stroke-width:2;opacity:.82}
+#dia .front{opacity:.9;stroke:light-dark(#3d8f9c,#7fd0dc)}
+#dia .shine{fill:#fff;opacity:.45}
+#dia .alu{fill:url(#al);stroke:var(--a1);stroke-width:1}
+#dia .rd{fill:light-dark(#33464c,#cbd6d9)}#dia .rd2{fill:var(--a2)}
+#dia .jn{fill:light-dark(#53666c,#9fb3b8)}#dia .bu{fill:light-dark(#2a3a3f,#c3d0d3)}
+#dia .si{stroke:var(--acc);stroke-width:4;stroke-dasharray:10 6;fill:none}
+#dia .lb{font:600 22px Barlow,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+#dia .ld{stroke:var(--ink);stroke-width:1.5}
+#dia .dm{stroke:#fff;stroke-width:2}#dia .dt{font:700 22px "Barlow Condensed",Barlow,sans-serif;fill:#fff}
+#dia .pz{cursor:pointer;transition:opacity .2s}
+#dia.sel .pz{opacity:.35}#dia.sel .pz.on{opacity:1}
+#dia .pz.on rect,#dia .pz.on circle,#dia .pz.on path:not(.si){stroke:var(--acc);stroke-width:4}
+#dia .pz:focus,#dia .pz:focus-visible{outline:none}#dia .pz:focus-visible rect{stroke:var(--acc);stroke-width:4}
+.pc{margin:12px 0 0;background:var(--card);border-radius:14px;padding:14px 16px;display:grid;gap:6px}
+.pc h3{font-size:24px}.pc p{margin:0;color:var(--mut)}
+.pc .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 14px;display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.tabs{display:flex;gap:6px;margin:18px 0 12px;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:600}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.panel[hidden]{display:none}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.prog b{font:700 34px "Barlow Condensed",sans-serif}
+.bar{flex:1;height:12px;border-radius:99px;background:var(--aq2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{background:var(--card);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 10px;align-items:start}
+.ck{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;display:grid;place-items:center;font:700 18px "Barlow Condensed",sans-serif}
+.steps li[data-e=en_curso] .ck{border-color:var(--acc);color:var(--acc)}
+.steps li[data-e=hecho] .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+.steps li[data-e=hecho] h4{text-decoration:line-through;text-decoration-thickness:1px;color:var(--mut)}
+.steps h4{margin:2px 0 0;font-size:17px;line-height:1.3}
+.steps p{margin:0;color:var(--mut);font-size:15px;grid-column:2}
+.steps .nt{color:var(--acc);font-weight:600}
+.steps .ask{grid-column:2;justify-self:start;background:none;border:0;padding:6px 0;min-height:36px;color:var(--acc);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.fg label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mut)}
+.fg .w2{grid-column:1/-1}
+.fg input,.fg select,.fg textarea,.addm input{font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:8px 10px;width:100%}
+.fg textarea{min-height:80px;resize:vertical}
+fieldset{border:0;margin:0 0 14px;padding:0}
+legend{font:700 22px "Barlow Condensed",sans-serif;margin-bottom:8px;padding:0}
+.calc{background:var(--card);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+.calc .big{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+.calc .big div{display:grid}
+.calc .big b{font:700 34px "Barlow Condensed",sans-serif;line-height:1}
+.calc .big span{font-size:14px;color:var(--mut)}
+.calc ul{margin:6px 0 0;padding-inline-start:20px}
+.calc .v{font-weight:700}.calc .v.bad{color:var(--acc)}.calc .v.good{color:var(--ok)}
+.mat{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px}
+.mat li{background:var(--card);border-radius:10px;display:flex;align-items:center;gap:6px;padding:2px 4px 2px 10px}
+.mat label{flex:1;display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0}
+.mat input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.mat li.ok span{color:var(--mut);text-decoration:line-through}
+.mat em{font-style:normal;color:var(--mut);font-size:14px;display:block}
+.mat .x{width:44px;height:44px;border:0;background:none;color:var(--mut)}
+.addm{display:flex;gap:8px}
+.small{font-size:14px;color:var(--mut)}
+.log{flex:1;overflow:auto;padding:18px max(16px,2vw) 8px;display:flex;flex-direction:column;gap:14px;overscroll-behavior:contain}
+.msg{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;max-width:760px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center}
+.bub{background:var(--aq);border-radius:4px 16px 16px 16px;padding:12px 14px}
+.bub p{margin:0 0 8px}.bub p:last-child,.bub ol:last-child,.bub ul:last-child{margin-bottom:0}
+.bub ol,.bub ul{margin:0 0 8px;padding-inline-start:22px}.bub li{margin:3px 0}
+.bub h4{margin:10px 0 4px;font-size:17px}
+.bub code{background:var(--aq2);padding:0 4px;border-radius:4px}
+.u{align-self:flex-end;max-width:min(560px,88%);display:grid;justify-items:end;gap:6px}
+.u .bub{background:var(--ink);color:var(--bg);border-radius:16px 4px 16px 16px}
+.u .ph{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.u .ph img{width:84px;height:84px;object-fit:cover;border-radius:10px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--mut)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tools button{min-height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:4px 12px;font-size:14px;font-weight:600}
+.meta{display:flex;gap:6px;margin-top:6px}
+.meta button{min-height:36px;border:0;background:none;color:var(--mut);display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:4px 6px;border-radius:8px}
+.dots{display:inline-flex;gap:5px;padding:4px 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--mut);animation:b 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.hero{padding:6px 0 4px}
+.hero h2{font-size:clamp(32px,4.4vw,46px);max-width:15ch}
+.hero p{color:var(--mut);max-width:60ch;margin:10px 0 14px}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:640px}
+.big3 button{min-height:96px;border-radius:16px;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;gap:6px;padding:12px;font-weight:700;font-size:16px}
+.big3 button:first-child{background:var(--acc);color:#fff}
+.big3 svg.i{width:30px;height:30px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px max(16px,2vw) 8px;flex:none;scrollbar-width:none}
+.chips button{flex:none;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:6px 14px;font-weight:600;font-size:15px}
+.comp{flex:none;border-top:1px solid var(--line);padding:10px max(16px,2vw) max(10px,env(safe-area-inset-bottom));background:var(--bg)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}
+.thumbs:not(:empty){margin-bottom:8px}
+.th{position:relative}
+.th img{width:64px;height:64px;object-fit:cover;border-radius:10px;display:block}
+.th button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:2px solid var(--bg);background:var(--ink);color:var(--bg);display:grid;place-items:center;padding:0}
+.th button svg{width:14px;height:14px}
+.row{display:flex;align-items:flex-end;gap:8px}
+.ic{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:none}
+#q{flex:1;font-size:16px;min-height:48px;max-height:160px;resize:none;border-radius:14px;border:1px solid var(--line);background:var(--card);padding:12px 14px;line-height:1.4}
+.mic{width:56px;height:56px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none;position:relative}
+.mic.on{background:var(--acc);color:#fff}
+.mic.on::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--acc);animation:p 1.2s infinite}
+@keyframes p{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.send{width:48px;height:48px;border-radius:12px;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;flex:none}
+.hint{margin:6px 0 0;font-size:14px;color:var(--mut);min-height:1.2em}
+.drop{outline:3px dashed var(--acc);outline-offset:-8px}
+.mtabs{display:none}
+.sys{align-self:center;font-size:14px;color:var(--mut);text-align:center;max-width:52ch}
+@media(max-width:899px){
+ main{grid-template-columns:minmax(0,1fr)}
+ body[data-v=chat] .bench,body[data-v=taller] .chat{display:none}
+ .chat{border:0}
+ .mtabs{display:flex;flex:none;background:var(--hd);padding:6px 8px max(6px,env(safe-area-inset-bottom));gap:6px}
+ .mtabs button{flex:1;min-height:48px;border:0;border-radius:10px;background:transparent;color:#a9c3c8;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px}
+ .mtabs button[aria-selected=true]{background:#1d343b;color:#fff}
+ .comp{padding-bottom:10px}
+ .brand small{display:none}
+}
+@media(max-width:420px){.big3 button{min-height:84px;font-size:15px}#voz{max-width:96px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-v="chat">
+<claude-header class="top">
+ <div class="brand">
+  <div class="logo" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" style="color:#fff"><rect x="3" y="3" width="18" height="18" rx="1.5"/><path d="M12 3v18M3 6h18"/><circle cx="8" cy="5" r=".6"/><circle cx="16" cy="5" r=".6"/></svg></div>
+  <div><h1>Mampara Pro</h1><small>Agente instalador de correderas</small></div>
+ </div>
+ <select id="voz" aria-label="Voz del agente">
+  <option value="">Mi voz</option><option value="rounded">Voz cálida</option><option value="buttery">Voz suave</option><option value="airy">Voz clara</option><option value="glassy">Voz nítida</option>
+ </select>
+ <button class="hb" id="bVoz" aria-pressed="true" title="Leer respuestas en voz alta" hidden><svg class="i" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="wav" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+ <button class="hb stop" id="bCalla" hidden title="Parar voz"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>Callar</button>
+ <button class="hb" id="bNueva" title="Nueva conversación"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+</claude-header>
+
+<main>
+ <section class="bench" aria-label="Taller">
+  <div class="dia">
+   <svg id="dia" viewBox="0 0 600 540" role="group" aria-labelledby="diaT">
+    <title id="diaT">Esquema de una mampara corredera frontal: hoja fija y hoja corredera. Toca cada pieza.</title>
+    <defs>
+     <pattern id="tl" width="44" height="44" patternUnits="userSpaceOnUse"><rect class="wall" width="44" height="44"/><path class="grout" d="M44 0H0V44" fill="none"/></pattern>
+     <pattern id="tl2" width="44" height="44" patternUnits="userSpaceOnUse"><rect class="wall2" width="44" height="44"/><path class="grout" d="M44 0H0V44" fill="none"/></pattern>
+     <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="g1"/><stop offset="1" class="g2"/></linearGradient>
+     <linearGradient id="gl2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" class="g1"/><stop offset="1" class="g2"/></linearGradient>
+     <linearGradient id="al" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="a2"/><stop offset="1" class="a1"/></linearGradient>
+    </defs>
+    <rect width="600" height="490" fill="url(#tl)"/>
+    <rect y="490" width="600" height="50" class="floor"/>
+    <rect width="56" height="490" fill="url(#tl2)"/>
+    <rect x="544" width="56" height="490" fill="url(#tl2)"/>
+    <g class="pz" data-p="plato" tabindex="0" role="button" aria-label="Plato de ducha">
+     <path class="sh" d="M56 490h488l-10 9H66z"/>
+     <rect x="56" y="450" width="488" height="12" class="pt"/>
+     <rect x="56" y="462" width="488" height="28" class="pf"/>
+     <text x="66" y="484" class="lb">Plato</text>
+    </g>
+    <g class="pz" data-p="fija" tabindex="0" role="button" aria-label="Hoja fija">
+     <rect x="68" y="74" width="262" height="374" fill="url(#gl)" class="gls"/>
+     <path class="shine" d="M128 76h34L70 300v-64z"/><path class="shine" d="M186 76h12L70 380v-28z"/>
+     <text x="104" y="236" class="lb">Hoja fija</text>
+    </g>
+    <g class="pz" data-p="corredera" tabindex="0" role="button" aria-label="Hoja corredera">
+     <rect x="300" y="80" width="232" height="368" fill="url(#gl2)" class="gls front"/>
+     <path class="shine" d="M372 82h34L302 330v-70z"/><path class="shine" d="M428 82h12L302 412v-28z"/>
+     <text x="340" y="176" class="lb">Corredera</text>
+    </g>
+    <g class="pz" data-p="perfil" tabindex="0" role="button" aria-label="Perfiles de pared">
+     <rect x="56" y="68" width="12" height="382" class="alu"/>
+     <rect x="532" y="68" width="12" height="382" class="alu"/>
+     <text x="76" y="436" class="lb">Perfil</text>
+    </g>
+    <g class="pz" data-p="junta" tabindex="0" role="button" aria-label="Junta de cierre">
+     <rect x="525" y="82" width="7" height="364" class="jn"/>
+     <text x="518" y="122" class="lb" text-anchor="end">Junta</text>
+    </g>
+    <g class="pz" data-p="guia_sup" tabindex="0" role="button" aria-label="Guía superior">
+     <rect x="56" y="58" width="488" height="14" rx="3" class="alu"/>
+     <line x1="150" y1="44" x2="150" y2="58" class="ld"/>
+     <text x="70" y="38" class="lb">Guía superior</text>
+    </g>
+    <g class="pz" data-p="rodamientos" tabindex="0" role="button" aria-label="Rodamientos">
+     <rect x="318" y="62" width="16" height="26" rx="3" class="alu"/><circle cx="326" cy="58" r="9" class="rd"/><circle cx="326" cy="58" r="3" class="rd2"/>
+     <rect x="498" y="62" width="16" height="26" rx="3" class="alu"/><circle cx="506" cy="58" r="9" class="rd"/><circle cx="506" cy="58" r="3" class="rd2"/>
+     <line x1="494" y1="34" x2="503" y2="47" class="ld"/>
+     <text x="490" y="38" class="lb" text-anchor="end">Rodamiento</text>
+    </g>
+    <g class="pz" data-p="tirador" tabindex="0" role="button" aria-label="Tirador">
+     <rect x="497" y="214" width="11" height="150" rx="5.5" class="alu"/>
+     <text x="488" y="296" class="lb" text-anchor="end">Tirador</text>
+    </g>
+    <g class="pz" data-p="burlete" tabindex="0" role="button" aria-label="Burlete inferior">
+     <rect x="300" y="443" width="232" height="7" class="bu"/>
+     <text x="518" y="434" class="lb" text-anchor="end">Burlete</text>
+    </g>
+    <g class="pz" data-p="guia_inf" tabindex="0" role="button" aria-label="Guía inferior">
+     <rect x="304" y="438" width="22" height="14" rx="2" class="alu"/>
+     <text x="300" y="484" class="lb" text-anchor="middle">Guía inferior</text>
+    </g>
+    <g class="pz" data-p="silicona" tabindex="0" role="button" aria-label="Silicona exterior">
+     <path class="si" d="M56 452H544"/>
+     <text x="538" y="484" class="lb" text-anchor="end">Silicona fuera</text>
+    </g>
+    <line x1="64" y1="527" x2="536" y2="527" class="dm"/><path class="dm" d="M58 519v16M542 519v16"/>
+    <text id="dimA" x="300" y="514" class="dt" text-anchor="middle">Ancho del hueco: sin medir</text>
+    <line x1="30" y1="78" x2="30" y2="444" class="dm"/><path class="dm" d="M22 74h16M22 448h16"/>
+    <text id="dimH" transform="translate(23 261) rotate(-90)" class="dt" text-anchor="middle">Alto: sin medir</text>
+   </svg>
+  </div>
+  <div class="pc" id="pc" aria-live="polite">
+   <h3 id="pcT">Toca una pieza del esquema</h3>
+   <p id="pcD">Verás para qué sirve y qué fallos da. Las medidas que guardes aparecen en las cotas.</p>
+   <div class="row" id="pcR" hidden><button class="btn pri" id="pcAsk">Preguntar al agente</button></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Taller">
+   <button role="tab" id="t-pasos" aria-selected="true" aria-controls="pn-pasos">Pasos</button>
+   <button role="tab" id="t-obra" aria-selected="false" aria-controls="pn-obra">Medidas y obra</button>
+   <button role="tab" id="t-mat" aria-selected="false" aria-controls="pn-mat">Material</button>
+  </div>
+
+  <div class="panel" id="pn-pasos" role="tabpanel" aria-labelledby="t-pasos">
+   <div class="prog"><b id="pgN">0/12</b><div class="bar"><i id="pgB" style="width:0"></i></div></div>
+   <ol class="steps" id="steps"></ol>
+  </div>
+
+  <div class="panel" id="pn-obra" role="tabpanel" aria-labelledby="t-obra" hidden>
+   <div class="calc" id="calc"></div>
+   <fieldset><legend>Hueco</legend>
+    <div class="fg">
+     <label class="w2">Configuración<select id="f-config">
+      <option value="">Sin decidir</option><option>Frontal 1 fija + 1 corredera</option><option>Frontal 2 fijas + 2 correderas</option><option>Angular 2+2 (esquina)</option><option>Frontal + lateral fijo</option><option>Sobre bañera</option><option>Sin perfiles (barra superior)</option>
+     </select></label>
+     <label>Ancho arriba (cm)<input id="f-ancho_sup" type="number" inputmode="decimal" step="0.1"></label>
+     <label>Ancho medio (cm)<input id="f-ancho_med" type="number" inputmode="decimal" step="0.1"></label>
+     <label>Ancho abajo (cm)<input id="f-ancho_inf" type="number" inputmode="decimal" step="0.1"></label>
+     <label>Alto disponible (cm)<input id="f-alto" type="number" inputmode="decimal" step="0.1"></label>
+     <label>Desplome pared izq. (mm)<input id="f-desplome_izq" type="number" inputmode="decimal" step="1"></label>
+     <label>Desplome pared der. (mm)<input id="f-desplome_der" type="number" inputmode="decimal" step="1"></label>
+    </div>
+   </fieldset>
+   <fieldset><legend>Modelo elegido</legend>
+    <div class="fg">
+     <label>Ajuste mínimo (cm)<input id="f-rango_min" type="number" inputmode="decimal" step="0.1"></label>
+     <label>Ajuste máximo (cm)<input id="f-rango_max" type="number" inputmode="decimal" step="0.1"></label>
+     <label>Vidrio<select id="f-vidrio"><option value="">Sin decidir</option><option>6 mm templado</option><option>8 mm templado</option></select></label>
+     <label>Lado de la corredera<select id="f-lado"><option value="">Sin decidir</option><option>Izquierda</option><option>Derecha</option><option>Centro</option></select></label>
+    </div>
+   </fieldset>
+   <fieldset><legend>Soporte</legend>
+    <div class="fg">
+     <label>Pared<select id="f-pared"><option value="">Sin decidir</option><option>Azulejo cerámico</option><option>Porcelánico</option><option>Piedra natural</option><option>Microcemento</option><option>Pladur</option><option>Ladrillo / enlucido</option></select></label>
+     <label>Plato<select id="f-plato"><option value="">Sin decidir</option><option>Resina / carga mineral</option><option>Acrílico</option><option>Cerámico</option><option>De obra</option><option>Bañera</option></select></label>
+     <label class="w2">Notas<textarea id="f-notas" placeholder="Grifería a la izquierda, ventana a 190 cm…"></textarea></label>
+    </div>
+   </fieldset>
+   <div class="row" style="flex-wrap:wrap"><button class="btn" id="bCopy">Copiar resumen de la obra</button><button class="btn" id="bReset">Empezar obra nueva</button></div>
+   <p class="small" id="copyMsg"></p>
+  </div>
+
+  <div class="panel" id="pn-mat" role="tabpanel" aria-labelledby="t-mat" hidden>
+   <p class="small">Lista típica para una corredera con perfiles. El agente añade lo que haga falta en tu caso.</p>
+   <ul class="mat" id="mat"></ul>
+   <form class="addm" id="addm"><input id="mNew" placeholder="Añadir material…" aria-label="Añadir material"><button class="btn">Añadir</button></form>
+  </div>
+ </section>
+
+ <section class="chat" aria-label="Agente">
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="chips" id="chips"></div>
+  <div class="comp" id="comp">
+   <div class="thumbs" id="thumbs"></div>
+   <div class="row">
+    <button class="ic" id="bCam" aria-label="Hacer foto con la cámara" title="Cámara"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+    <button class="ic" id="bGal" aria-label="Subir fotos" title="Subir fotos"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></button>
+    <textarea id="q" rows="1" placeholder="Escribe o dicta…" aria-label="Mensaje para el agente"></textarea>
+    <button class="mic" id="bMic" aria-label="Hablar" hidden><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button class="send" id="bSend" aria-label="Enviar"><svg class="i" viewBox="0 0 24 24" id="sendIc"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   </div>
+   <p class="hint" id="hint"></p>
+   <input type="file" id="fCam" accept="image/*" capture="environment" hidden>
+   <input type="file" id="fGal" accept="image/*" multiple hidden>
+  </div>
+ </section>
+</main>
+
+<nav class="mtabs" aria-label="Vista">
+ <button id="m-chat" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Agente</button>
+ <button id="m-taller" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 3v18"/></svg>Taller</button>
+</nav>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICON={
+ ag:'<svg class="i" viewBox="0 0 24 24"><path d="M3 21h18M6 21V8l6-5 6 5v13"/><path d="M10 21v-6h4v6"/></svg>',
+ spk:'<svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg>',
+ cam:'<svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+ x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+ mic:'<svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ kb:'<svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/></svg>',
+ send:'<path d="M5 12h14M13 6l6 6-6 6"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="1.5"/>'
+};
+
+const PASOS=[
+ ['comprobar','Comprobar hueco y plato','Mide el ancho a 3 alturas, el plomo de las paredes y que el plato esté limpio, seco y nivelado.'],
+ ['desembalar','Desembalar y revisar piezas','Cantos de los vidrios sin desconchones, tornillería completa. Vidrios de canto sobre cartón, nunca de esquina.'],
+ ['replanteo','Presentar perfiles y marcar','Perfil sobre el plato a 2–3 cm del borde exterior, a plomo en las dos caras. Marca los taladros.'],
+ ['taladrar','Taladrar la pared','Cinta de carrocero, broca de porcelánico sin percutor en el azulejo. Ojo con tuberías y cables.'],
+ ['perfiles','Fijar perfiles de pared','Tacos y tornillos inox sin apretar de más. Vuelve a comprobar el plomo.'],
+ ['fija','Montar la hoja fija','Sobre calzos, encajada en el perfil, nivelada y bloqueada con los tornillos del fabricante.'],
+ ['guia_sup','Colocar la guía superior','Horizontal y recta. Si hay que cortar: sierra de diente fino y limar la rebaba.'],
+ ['corredera','Colgar la hoja corredera','Entre dos personas, rodamientos sobre la guía y tornillos anti-salto puestos.'],
+ ['ajuste','Ajustar rodamientos','Gira los excéntricos hasta que cierre paralela al perfil y corra sin rozar.'],
+ ['accesorios','Guía inferior, juntas y tirador','Guía inferior pegada o atornillada al fijo (nunca taladrar el plato), burletes, topes y tirador.'],
+ ['sellar','Sellar con silicona por fuera','Silicona neutra sanitaria solo por el exterior. No tapes los desagües del perfil inferior.'],
+ ['curar','Curado y prueba de agua','24 h sin usar la ducha (mira el envase). Luego prueba con el chorro hacia juntas y cierre.']
+];
+const PIEZAS={
+ plato:['Plato de ducha','La mampara apoya en la zona plana, a 2–3 cm hacia dentro del borde exterior. Comprueba nivel y pendiente hacia el desagüe. Nunca se taladra.'],
+ fija:['Hoja fija','Vidrio templado de 6 u 8 mm que va sujeto al perfil de pared. Se monta primero, nivelado y sobre calzos. No se puede cortar ni taladrar.'],
+ corredera:['Hoja corredera','Vidrio colgado de los rodamientos que se desliza por la guía superior. Se cuelga entre dos personas y se ajusta con los excéntricos.'],
+ perfil:['Perfil de pared','Perfil de aluminio atornillado a plomo. Absorbe desplomes y da el ajuste de ancho del modelo. Se sella solo por fuera.'],
+ junta:['Junta de cierre','Perfil magnético o burlete vertical donde cierra la corredera. Si deja una rendija en V, revisa el plomo y los excéntricos.'],
+ guia_sup:['Guía superior','Barra por la que ruedan los rodamientos. Debe quedar horizontal y recta; si se recorta, con sierra de diente fino y limando la rebaba.'],
+ rodamientos:['Rodamientos','Ruedas con eje excéntrico: al girarlas suben o bajan cada lado de la hoja para que cierre a escuadra. Llevan tornillo anti-salto.'],
+ tirador:['Tirador','Asa de la corredera, cerca del borde de cierre para no pillarse los dedos en el solape.'],
+ burlete:['Burlete inferior','Goma escurridora en la base de la corredera que devuelve el agua al plato. Si gotea por abajo, es lo primero que se revisa.'],
+ guia_inf:['Guía inferior','Pieza pequeña en la base que impide que la corredera bascule. Se pega o atornilla al fijo; nunca se taladra el plato.'],
+ silicona:['Silicona exterior','Silicona neutra sanitaria solo por fuera: unión perfil-pared y base exterior. Por dentro atrapa el agua y la saca fuera.']
+};
+const MAT0=['Taladro (con percutor desconectable)','Broca para porcelánico o azulejo Ø6 mm','Broca de hormigón Ø6 mm','Nivel de burbuja de 60 cm o más (o láser)','Metro y lápiz fino','Cinta de carrocero','Detector de tuberías y cables','Destornillador PZ2 y llaves Allen','Tacos y tornillos inox (suelen venir)','Silicona neutra sanitaria antimoho y pistola','Alcohol isopropílico y trapo','Calzos de plástico 2–5 mm','Ventosas para vidrio','Guantes anticorte y gafas','Sierra de metales de diente fino y lima','Aspiradora'];
+const CHIPS=[['Foto del hueco','cam','Analiza el hueco donde voy a instalar la mampara corredera. Dime qué ves, qué riesgos hay y qué medidas me faltan.'],['¿Cómo mido el hueco?'],['Guíame paso a paso'],['Mi mampara gotea'],['La puerta no cierra bien'],['¿Qué herramientas necesito?'],['Tengo pared de pladur'],['La corredera cuesta de correr']];
+const FIELDS=['config','ancho_sup','ancho_med','ancho_inf','alto','desplome_izq','desplome_der','rango_min','rango_max','vidrio','lado','pared','plato','notas'];
+const NUM=new Set(['ancho_sup','ancho_med','ancho_inf','alto','desplome_izq','desplome_der','rango_min','rango_max']);
+const FLAB={config:'Configuración',ancho_sup:'Ancho arriba',ancho_med:'Ancho medio',ancho_inf:'Ancho abajo',alto:'Alto disponible',desplome_izq:'Desplome izq.',desplome_der:'Desplome der.',rango_min:'Ajuste mín.',rango_max:'Ajuste máx.',vidrio:'Vidrio',lado:'Lado corredera',pared:'Pared',plato:'Plato',notas:'Notas'};
+
+const KB=`Eres "Mampara Pro", oficial instalador con más de 20 años montando mamparas de ducha, especialista en mamparas CORREDERAS. Trabajas como un agente: ves fotos de la cámara del usuario, le oyes (su voz llega transcrita, puede tener errores de dictado: interpreta con sentido común) y tu respuesta se lee en voz alta.
+
+FORMA DE RESPONDER
+- Español de España, cercano y directo, como un oficial que está al lado. Tutea.
+- Empieza SIEMPRE con la respuesta o la acción concreta en 1–3 frases cortas (es lo que se oye primero). Después, solo si hace falta, pasos numerados breves (máximo 8, una acción por paso). Sin tablas. Negritas solo para avisos críticos.
+- Unidades: cm para anchos y altos, mm para desplomes, holguras y brocas.
+- Pregunta como mucho una o dos cosas imprescindibles al final.
+- Con fotos: di en 1–2 frases lo que ves que importa (tipo de mampara o sistema, perfiles, pared, plato, juntas, silicona, rodamientos, daños, obstáculos), lo que está bien o mal y el siguiente paso. Si una foto no permite saber algo (por ejemplo, un plomo o una medida exacta), dilo y pide la comprobación con nivel o metro, o una foto concreta (de cerca, con el nivel apoyado, con el metro visible…).
+- Sé honesto: nada de marcas, precios o datos exactos inventados; si das cifras orientativas, márcalas como "aprox.". Si algo depende del fabricante, dilo y pide que mire la ficha o el manual.
+- Seguridad primero: si ves peligro (vidrio con desconchón, pared que no aguanta, cables o tuberías, alguien solo con un vidrio de 8 mm) dilo claramente y, si procede, recomienda un profesional.
+
+HERRAMIENTAS (úsalas sin pedir permiso, en silencio, y luego responde):
+- guardar_obra: cada vez que el usuario dé una medida o dato de su obra (o lo leas con claridad en una foto), guárdalo.
+- calcular_hueco: para comprobar medidas, desplomes y si un modelo cabe. No hagas las cuentas de cabeza.
+- marcar_paso: cuando diga que ha terminado un paso o que está en él.
+- anadir_material: cuando su caso necesite algo que no está en la lista típica (tacos de pladur, perfil compensador, broca de corona, etc.).
+- resaltar_pieza: cuando expliques una pieza concreta, resáltala en el esquema.
+
+CONOCIMIENTO TÉCNICO
+
+1. Tipos de corredera
+- Frontal entre paredes: 1 fija + 1 corredera (lo más común, aprox. 100–180 cm de hueco); 2 fijas + 2 correderas con apertura central (aprox. desde 140 cm, acceso más ancho).
+- Angular o de esquina: dos frontales en L, cada lado con fija + corredera, apertura en la esquina; o semicircular con hojas curvas.
+- Frontal + lateral fijo, cuando un lado del plato queda libre.
+- Sobre bañera: 2–3 hojas correderas, altura típica aprox. 140–150 cm, apoyadas en el borde plano de la bañera.
+- Con perfilería (perfiles de pared, guía superior y a veces inferior): más tolerante a desplomes y más estanca. Sin perfiles / barra superior a la vista: vidrio de 8 mm, rodamientos inox vistos, perfil en U o pinzas; más estética, pero exige paredes y plato más rectos y fijaciones muy firmes.
+- Vidrio templado de seguridad (EN 12150) de 6 mm (gama básica) u 8 mm (más rígido). Norma de producto de mamparas: UNE-EN 14428. Tratamiento antical recomendable. Alturas estándar aprox. 185–200 cm (195 muy habitual).
+- Peso del vidrio: 6 mm ≈ 15 kg/m², 8 mm ≈ 20 kg/m². Una hoja de 70×195 cm de 8 mm pesa unos 27 kg: dos personas y ventosas.
+
+2. Medir bien (lo más importante)
+- Ancho a 3 alturas: abajo (sobre el plato, donde apoyará el perfil), en medio (≈100 cm) y arriba (a la altura de la guía, ≈190–200 cm). Si hay zócalo, rodapié o grifería saliente en la línea del perfil, mide entre los puntos que tocarán los perfiles.
+- Las mamparas se venden por RANGO DE AJUSTE (extensibilidad). Un modelo "120" suele ajustar aprox. entre 117 y 121 cm; depende del fabricante (con perfiles suele haber 2–4 cm de ajuste total; sin perfiles 1–2 cm). El rango debe cubrir la medida más pequeña Y la más grande.
+- Desplome: nivel de 60 cm o más (mejor 1–2 m) o láser en cada pared. Hasta ≈5 mm se absorbe sin problema; 5–10 mm en el límite del perfil; más de 10 mm → perfil compensador o extensor, o mampara a medida.
+- Plato: la línea donde apoya la mampara debe estar nivelada a lo largo; el plato con pendiente hacia el desagüe. Si el borde vierte hacia fuera, no se arregla con silicona.
+- Posición: la mampara apoya en la zona plana del plato, normalmente a 2–3 cm hacia dentro del borde exterior, nunca sobre el canto redondeado ni sobre el pavimento.
+- Altura: comprueba techos inclinados, ventanas y hasta dónde llega el alicatado; la pared debe estar alicatada o impermeabilizada por encima de la mampara.
+- Obstáculos en el recorrido de la corredera: grifería, termostáticas, toalleros, repisas, ventanas.
+- Lado de la corredera: muchos la prefieren en el lado de la grifería para abrir el agua desde fuera; valóralo con el acceso al baño.
+
+3. Herramientas y fijaciones
+- Taladro con percutor desconectable; broca para porcelánico o azulejo (punta de widia o diamante) Ø6 mm para tacos de 6 mm; broca de hormigón para lo que hay detrás. En porcelánico duro, broca de corona diamantada refrigerada con agua y baja velocidad.
+- Nivel, metro, lápiz fino, cinta de carrocero, detector de tuberías y cables, destornillador PZ2, llaves Allen, sierra de metales de diente fino o ingletadora con disco de aluminio y lima, ventosas, guantes anticorte, gafas, aspiradora, alcohol isopropílico, silicona neutra sanitaria antimoho (transparente o del color del perfil), alisador, calzos de 2–5 mm.
+- Tacos: azulejo sobre ladrillo u hormigón → tacos de nylon del diámetro indicado y tornillo inox A2. Ladrillo hueco → tacos largos universales o anclaje químico. Pladur → tacos metálicos basculantes o de expansión, mejor aún refuerzo de madera o perfil tras la placa; nunca taco normal en pladur; las mamparas sin perfil sobre pladur exigen refuerzo. Microcemento → sellar el taladro para no dañar la impermeabilización. Tornillería siempre inoxidable.
+
+4. Montaje típico de corredera frontal con perfiles (1 fija + 1 corredera)
+1) Preparación: plato instalado y sellado contra la pared y curado, alicatado terminado, todo limpio y seco. Protege el plato con cartón.
+2) Desembalaje: revisa piezas con el manual. Revisa cantos y esquinas del vidrio: un desconchón en el canto puede hacerlo estallar después. Vidrios de canto sobre cartón o madera, nunca apoyados de esquina ni sobre suelo duro. Identifica arriba/abajo y cara interior (antical, serigrafía, taladros de rodamientos arriba).
+3) Replanteo: perfil de pared sobre el plato, a la distancia elegida del borde, a plomo en las dos caras; marca los agujeros. Igual en la otra pared. Comprueba que los dos perfiles quedan en el mismo plano (láser, hilo o regla).
+4) Taladrado: cinta de carrocero, marca ligera con punzón, azulejo SIN percutor y a baja velocidad; percutor solo al llegar al ladrillo u hormigón. No taladres a menos de 1–2 cm del canto de la baldosa (se parte) ni en la vertical de la grifería sin pasar el detector. En junta se puede, pero sujeta algo peor en algunos soportes. Profundidad = largo del taco + 5 mm. Aspira el polvo.
+5) Perfiles: tacos (una gota de silicona en el agujero mejora la estanqueidad), tornillos sin apretar de más para no deformar el aluminio. Recomprueba el plomo.
+6) Hoja fija: sobre calzos, encajada en el perfil, ajusta el ancho, nivela y bloquea con los tornillos o pasadores del fabricante.
+7) Guía superior: horizontal; en extensibles se ajusta; si hay que cortar, mide dos veces, corta con diente fino y lima. En angulares une las guías con la escuadra de esquina.
+8) Corredera: entre dos, cuelga los rodamientos sobre la guía y pon los tornillos o topes anti-salto (anti-descarrilamiento).
+9) Ajuste: gira los excéntricos (llave fija o Allen) hasta que la hoja cierre paralela al perfil de cierre, con holgura uniforme, y corra suave sin rozar.
+10) Accesorios: guía inferior (centradora) pegada o atornillada a la fija; NUNCA taladres el plato. Burlete inferior escurridor, juntas magnéticas o de solape, topes y tirador.
+11) Sellado: limpia con alcohol. Silicona SOLO POR FUERA: vertical por el exterior de cada perfil de pared y base exterior con el plato. NUNCA por dentro: el agua que entra en el perfil tiene que volver al plato por sus desagües o rebajes; no los tapes. Cinta de carrocero a los lados del cordón, alisa con alisador o agua jabonosa y retira la cinta enseguida.
+12) Curado: 24 h sin usar la ducha (algunas siliconas 48 h, mira el envase). Después prueba de agua dirigiendo la alcachofa a juntas y cierre y revisando por fuera.
+- Tiempos aprox.: frontal con perfiles 2–3 h con dos personas; angular 3–4 h; sin perfiles 3–5 h; más el curado.
+- Sin perfiles: perfil en U o pinzas para la fija, barra estabilizadora a pared, fijaciones a soporte macizo, comprobar plomo con mucha precisión.
+- Sobre bañera: borde plano y limpio; silicona por fuera; ajustar bien el burlete inferior.
+
+5. Diagnóstico de problemas
+- Gotea por abajo hacia fuera: silicona puesta por dentro (quítala), burlete inferior gastado o mal colocado, desagües del perfil tapados, mampara demasiado cerca del borde, plato con pendiente hacia fuera, chorro apuntando a la unión fija-corredera, junta de solape dañada.
+- Gotea por la pared: perfil sin sellar por fuera, taladros sin sellar, juntas de azulejo porosas o rotas.
+- La puerta se sale o cae: rodamientos flojos o rotos, falta el anti-salto, guía sucia o deformada.
+- Cuesta correr o hace ruido: cal en rodamientos (vinagre o ácido cítrico), rodamientos gastados (se cambian midiendo diámetro de rueda y eje), hoja descolgada rozando la guía inferior.
+- No cierra o deja rendija en V: pared o perfil fuera de plomo, excéntricos mal ajustados; si la V pasa de ≈5 mm, recolocar perfil o compensar.
+- Vidrio roto o con fisura: no se repara; con guantes y gafas, cinta adhesiva por toda la superficie antes de retirarlo; pedir pieza al fabricante (el templado no se corta ni se taladra).
+- Moho en la silicona: retirarla entera (cúter, quitasiliconas), limpiar con lejía diluida, secar 24 h y resellar con antimoho.
+- Cal en el vidrio: vinagre o limpiador específico, rasqueta después de cada ducha, nada de estropajos ni abrasivos sobre el antical.
+
+6. Seguridad
+- El templado aguanta mucho de cara pero es frágil en cantos y esquinas: no lo golpees con herramientas ni lo apoyes de esquina.
+- Pasa el detector antes de taladrar; corta la luz si hay cables o enchufes cerca. Gafas al taladrar azulejo.
+- Nunca cortes ni taladres un vidrio templado.
+
+7. Mantenimiento
+- Rasqueta tras cada ducha, ventilar, limpiar rodamientos y guías con vinagre cada pocos meses, revisar tornillería y silicona una vez al año.`;
+
+const S={ficha:{},pasos:{},mat:null,msgs:[]};
+let sample,sampleP,canImg=0,tts=null,dict=null,uid=null,db=null,dbReady=false,dirty=false,busy=false,ac=null,speaking=false,listening=false,base='',sel=null,pending=[],voiceOn=true,voice='',presend='',saving=false,again=false;
+const LS='mampara-pro-v1';
+
+/* ---------- persistencia ---------- */
+const pack=()=>({v:1,ficha:S.ficha,pasos:S.pasos,mat:S.mat,msgs:S.msgs.slice(-30).map(m=>({r:m.r,t:String(m.t||'').slice(0,5000),img:m.img||0,tools:(m.tools||[]).slice(0,12)}))});
+function apply(d){if(!d||typeof d!=='object')return;if(d.ficha&&typeof d.ficha==='object')S.ficha={...d.ficha};if(d.pasos&&typeof d.pasos==='object')S.pasos={...d.pasos};if(Array.isArray(d.mat))S.mat=d.mat.map(x=>({...x}));if(Array.isArray(d.msgs))S.msgs=d.msgs.map(x=>({...x,tools:[...(x.tools||[])]}))}
+try{apply(JSON.parse(localStorage.getItem(LS)||'null'))}catch(e){}
+let svT;
+function save(){dirty=true;clearTimeout(svT);svT=setTimeout(flush,700)}
+async function flush(){
+ const d=pack();
+ try{localStorage.setItem(LS,JSON.stringify(d))}catch(e){}
+ if(!(db&&uid&&dbReady))return;
+ if(saving){again=true;return}
+ saving=true;
+ try{await db.doc('data/users/'+uid+'/obra').set(d)}catch(e){}
+ saving=false;
+ if(again){again=false;flush()}
+}
+
+/* ---------- utilidades ---------- */
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:null};
+const fmt=n=>n==null?'—':(Math.round(n*10)/10).toString().replace('.',',');
+function md(t){
+ const L=esc(t).split('\n');let h='',ls=null;
+ const inl=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
+ const cl=()=>{if(ls){h+='</'+ls+'>';ls=null}};
+ for(const l of L){let m;
+  if(m=l.match(/^\s*(\d+)[.)]\s+(.*)/)){if(ls!=='ol'){cl();h+='<ol start="'+(+m[1])+'">';ls='ol'}h+='<li>'+inl(m[2])+'</li>'}
+  else if(m=l.match(/^\s*[-*•]\s+(.*)/)){if(ls!=='ul'){cl();h+='<ul>';ls='ul'}h+='<li>'+inl(m[1])+'</li>'}
+  else if(m=l.match(/^#{1,6}\s+(.*)/)){cl();h+='<h4>'+inl(m[1])+'</h4>'}
+  else if(!l.trim())cl();
+  else{cl();h+='<p>'+inl(l)+'</p>'}}
+ cl();return h;
+}
+const plain=t=>String(t||'').replace(/\*\*|__|`|^#+\s*/gm,'').replace(/^\s*[-*•]\s+/gm,'');
+function hint(t){$('#hint').textContent=t||''}
+
+/* ---------- cálculo del hueco ---------- */
+function calc(f){
+ const A=['ancho_sup','ancho_med','ancho_inf'].map(k=>num(f[k])).filter(x=>x>0);
+ const r={avisos:[]};
+ if(A.length){r.hueco_min_cm=Math.min(...A);r.hueco_max_cm=Math.max(...A);r.diferencia_mm=Math.round((r.hueco_max_cm-r.hueco_min_cm)*10)}
+ if(A.length&&A.length<3)r.avisos.push('Faltan medidas: mide el ancho arriba, en medio y abajo.');
+ if(!A.length)r.avisos.push('Sin medidas de ancho todavía.');
+ if(r.diferencia_mm>10)r.avisos.push('Las medidas difieren más de 1 cm: pared desplomada o irregular. Compruébalo con el nivel.');
+ const dl=Math.abs(num(f.desplome_izq)||0),dr=Math.abs(num(f.desplome_der)||0),dm=Math.max(dl,dr);
+ if(dm>10)r.avisos.push('Desplome de más de 10 mm: probablemente necesites perfil compensador o mampara a medida.');
+ else if(dm>5)r.avisos.push('Desplome de 5–10 mm: en el límite del perfil; coloca el perfil a plomo y apura el ajuste.');
+ const mn=num(f.rango_min),mx=num(f.rango_max);
+ if(A.length&&mn&&mx){
+  r.modelo_cabe=mn<=r.hueco_min_cm&&mx>=r.hueco_max_cm;
+  if(r.hueco_min_cm<mn)r.avisos.push('El punto más estrecho ('+fmt(r.hueco_min_cm)+' cm) es menor que el ajuste mínimo del modelo ('+fmt(mn)+' cm): no entra.');
+  if(r.hueco_max_cm>mx)r.avisos.push('El punto más ancho ('+fmt(r.hueco_max_cm)+' cm) supera el ajuste máximo del modelo ('+fmt(mx)+' cm): quedaría hueco.');
+ }
+ if(A.length){
+  const c=[];for(let n=70;n<=200;n+=10)if(n-3<=r.hueco_min_cm&&n+1>=r.hueco_max_cm)c.push(n);
+  r.medida_comercial_orientativa=c.length?c.join(' o ')+' cm (aprox., confirma el rango del fabricante)':'Ninguna medida estándar típica cubre el hueco: busca un modelo con más ajuste, perfil extensor o a medida.';
+  r.recomendacion='Elige un modelo cuyo rango de ajuste cubra de '+fmt(r.hueco_min_cm)+' a '+fmt(r.hueco_max_cm)+' cm.';
+ }
+ const al=num(f.alto);
+ if(al){r.alto_disponible_cm=al;if(al<185)r.avisos.push('Alto disponible menor de 185 cm: hará falta una mampara baja o a medida.');else if(al<197)r.avisos.push('Con '+fmt(al)+' cm de alto, busca un modelo de '+(al<192?'185':'190')+' cm o menos y deja margen para la guía.')}
+ return r;
+}
+function renderCalc(){
+ const r=calc(S.ficha),el=$('#calc');
+ const big=r.hueco_min_cm!=null?`<div><b>${fmt(r.hueco_min_cm)}</b><span>cm punto más estrecho</span></div><div><b>${fmt(r.hueco_max_cm)}</b><span>cm punto más ancho</span></div><div><b>${r.diferencia_mm}</b><span>mm de diferencia</span></div>`:'<div><b>—</b><span>Mide el ancho a 3 alturas</span></div>';
+ let v='';
+ if(r.modelo_cabe===true)v='<p class="v good">El modelo que has puesto cubre el hueco.</p>';
+ else if(r.modelo_cabe===false)v='<p class="v bad">El modelo que has puesto no cubre el hueco.</p>';
+ el.innerHTML=`<div class="big">${big}</div>${v}${r.recomendacion?`<p style="margin:4px 0">${esc(r.recomendacion)} Medida orientativa: ${esc(r.medida_comercial_orientativa)}</p>`:''}${r.avisos.length?'<ul>'+r.avisos.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>':''}`;
+ const A=['ancho_sup','ancho_med','ancho_inf'].map(k=>num(S.ficha[k])).filter(x=>x>0);
+ $('#dimA').textContent=A.length?('Ancho '+(Math.min(...A)===Math.max(...A)?fmt(A[0]):fmt(Math.min(...A))+'–'+fmt(Math.max(...A)))+' cm'):'Ancho del hueco: sin medir';
+ $('#dimH').textContent=num(S.ficha.alto)?'Alto '+fmt(num(S.ficha.alto))+' cm':'Alto: sin medir';
+}
+
+/* ---------- ficha ---------- */
+function renderFicha(){for(const k of FIELDS){const el=$('#f-'+k);if(!el||document.activeElement===el)continue;const v=S.ficha[k]??'';if(el.tagName==='SELECT'&&v&&![...el.options].some(o=>o.value===v)){const o=document.createElement('option');o.textContent=v;el.append(o)}el.value=v}renderCalc()}
+for(const k of FIELDS){const el=$('#f-'+k);el.addEventListener('input',()=>{const v=el.value;if(v==='')delete S.ficha[k];else S.ficha[k]=NUM.has(k)?(num(v)??v):v;renderCalc();save()})}
+$('#bCopy').addEventListener('click',async()=>{
+ const r=calc(S.ficha);
+ const t=['OBRA MAMPARA CORREDERA',...FIELDS.filter(k=>S.ficha[k]!=null&&S.ficha[k]!=='').map(k=>FLAB[k]+': '+S.ficha[k]+(NUM.has(k)?(k.startsWith('desplome')?' mm':' cm'):'')),r.recomendacion||'',...r.avisos.map(a=>'- '+a),'','PASOS:',...PASOS.map((p,i)=>(i+1)+'. '+p[1]+' — '+({hecho:'hecho',en_curso:'en curso'}[S.pasos[p[0]]?.e]||'pendiente')+(S.pasos[p[0]]?.nota?' ('+S.pasos[p[0]].nota+')':'')),'','MATERIAL QUE FALTA:',...(S.mat||[]).filter(m=>!m.ok).map(m=>'- '+m.n+(m.q?' ×'+m.q:''))].filter(x=>x!==null).join('\n');
+ try{await navigator.clipboard.writeText(t);$('#copyMsg').textContent='Resumen copiado.'}catch(e){$('#copyMsg').textContent='No se pudo copiar en este navegador.'}
+});
+let rsArm=false;
+$('#bReset').addEventListener('click',e=>{
+ if(!rsArm){rsArm=true;e.currentTarget.textContent='Pulsa otra vez para borrar medidas, pasos y material';setTimeout(()=>{rsArm=false;$('#bReset').textContent='Empezar obra nueva'},4000);return}
+ rsArm=false;$('#bReset').textContent='Empezar obra nueva';S.ficha={};S.pasos={};S.mat=MAT0.map(n=>({n}));renderFicha();renderPasos();renderMat();save();
+});
+
+/* ---------- pasos ---------- */
+function renderPasos(){
+ const n=PASOS.filter(p=>S.pasos[p[0]]?.e==='hecho').length;
+ $('#pgN').textContent=n+'/'+PASOS.length;$('#pgB').style.width=(n/PASOS.length*100)+'%';
+ $('#steps').innerHTML=PASOS.map((p,i)=>{const s=S.pasos[p[0]]||{};const e=s.e||'pendiente';return `<li data-e="${e}" data-id="${p[0]}"><button class="ck" data-a="ck" aria-label="Paso ${i+1}: ${esc(p[1])}, ${e.replace('_',' ')}. Cambiar estado">${e==='hecho'?'<svg class="i" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>':i+1}</button><h4>${esc(p[1])}</h4><p>${esc(p[2])}</p>${s.nota?`<p class="nt">${esc(s.nota)}</p>`:''}<button class="ask" data-a="ask">Guíame en este paso</button></li>`}).join('');
+}
+$('#steps').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const id=b.closest('li').dataset.id;const i=PASOS.findIndex(p=>p[0]===id);
+ if(b.dataset.a==='ck'){const cur=S.pasos[id]?.e||'pendiente';const nx={pendiente:'en_curso',en_curso:'hecho',hecho:'pendiente'}[cur];S.pasos[id]={...(S.pasos[id]||{}),e:nx};renderPasos();save();document.querySelector(`#steps li[data-id="${id}"] .ck`)?.focus()}
+ else{view('chat');send('Guíame en el paso '+(i+1)+': '+PASOS[i][1]+'. Explícame cómo hacerlo bien en mi caso y los errores típicos.')}
+});
+
+/* ---------- material ---------- */
+function renderMat(){
+ if(!S.mat)S.mat=MAT0.map(n=>({n}));
+ $('#mat').innerHTML=S.mat.map((m,i)=>`<li class="${m.ok?'ok':''}"><label><input type="checkbox" data-i="${i}" ${m.ok?'checked':''}><span>${esc(m.n)}${m.q?' ×'+esc(m.q):''}${m.nota?`<em>${esc(m.nota)}</em>`:''}</span></label><button class="x" data-x="${i}" aria-label="Quitar ${esc(m.n)}">${ICON.x}</button></li>`).join('');
+}
+$('#mat').addEventListener('change',e=>{const i=+e.target.dataset.i;if(S.mat[i]){S.mat[i].ok=e.target.checked;e.target.closest('li').classList.toggle('ok',e.target.checked);save()}});
+$('#mat').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;S.mat.splice(+b.dataset.x,1);renderMat();save()});
+$('#addm').addEventListener('submit',e=>{e.preventDefault();const v=$('#mNew').value.trim();if(!v)return;S.mat.push({n:v});$('#mNew').value='';renderMat();save()});
+
+/* ---------- esquema ---------- */
+function pick(p,quiet){
+ sel=p;const d=$('#dia');d.classList.toggle('sel',!!p);
+ d.querySelectorAll('.pz').forEach(g=>g.classList.toggle('on',g.dataset.p===p));
+ if(!p){$('#pcT').textContent='Toca una pieza del esquema';$('#pcD').textContent='Verás para qué sirve y qué fallos da.';$('#pcR').hidden=true;return}
+ $('#pcT').textContent=PIEZAS[p][0];$('#pcD').textContent=PIEZAS[p][1];$('#pcR').hidden=false;
+}
+$('#dia').addEventListener('click',e=>{const g=e.target.closest('.pz');pick(g&&g.dataset.p!==sel?g.dataset.p:null)});
+$('#dia').addEventListener('keydown',e=>{const g=e.target.closest('.pz');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(g.dataset.p!==sel?g.dataset.p:null)}});
+$('#pcAsk').addEventListener('click',()=>{if(!sel)return;view('chat');send('Explícame la pieza "'+PIEZAS[sel][0]+'": para qué sirve, cómo se monta o ajusta bien y qué fallos da.')});
+
+/* ---------- pestañas y vistas ---------- */
+function tab(t){for(const k of ['pasos','obra','mat']){$('#t-'+k).setAttribute('aria-selected',k===t);$('#pn-'+k).hidden=k!==t}}
+for(const k of ['pasos','obra','mat'])$('#t-'+k).addEventListener('click',()=>tab(k));
+function view(v){document.body.dataset.v=v;$('#m-chat').setAttribute('aria-selected',v==='chat');$('#m-taller').setAttribute('aria-selected',v==='taller')}
+$('#m-chat').addEventListener('click',()=>view('chat'));$('#m-taller').addEventListener('click',()=>view('taller'));
+
+/* ---------- chat ---------- */
+const log=$('#log');
+function welcome(){
+ return `<div class="hero"><h2>Tu instalador de mamparas correderas, contigo en el baño</h2><p>Hazle una foto al hueco o a tu mampara, habla o escribe. Te guío para medir, elegir modelo, taladrar, montar, ajustar y sellar, y te contesto en voz alta. Lo que me digas se guarda en tu ficha de obra.</p>
+ <div class="big3"><button data-w="cam">${ICON.cam.replace('18px;height:18px','30px;height:30px')}Hacer foto</button><button data-w="mic">${ICON.mic}Hablar</button><button data-w="kb">${ICON.kb}Escribir</button></div></div>`;
+}
+function renderLog(){
+ log.innerHTML=S.msgs.length?'':welcome();
+ S.msgs.forEach(m=>log.append(msgEl(m)));
+ log.scrollTop=log.scrollHeight;
+}
+function msgEl(m){
+ const w=document.createElement('div');
+ if(m.r==='u'){
+  w.className='u';
+  w.innerHTML=(m.urls&&m.urls.length?'<div class="ph">'+m.urls.map(u=>`<img alt="Foto enviada" src="${esc(u)}">`).join('')+'</div>':m.img?`<span class="tag">${ICON.cam}${m.img} foto${m.img>1?'s':''}</span>`:'')+`<div class="bub"></div>`;
+  w.querySelector('.bub').textContent=m.t;
+ }else{
+  w.className='msg';
+  w.innerHTML=`<div class="av" aria-hidden="true">${ICON.ag}</div><div><div class="bub"></div><div class="tools"></div><div class="meta"></div></div>`;
+  paint(w,m);
+ }
+ m.el=w;return w;
+}
+function paint(w,m){
+ const b=w.querySelector('.bub');
+ if(!m.t||m.t==='Thinking...')b.innerHTML='<span class="dots" aria-label="Pensando"><i></i><i></i><i></i></span>';
+ else b.innerHTML=md(m.t);
+ const tl=w.querySelector('.tools');
+ tl.innerHTML=(m.tools||[]).map((t,i)=>`<button data-k="${esc(t.k)}" data-v="${esc(t.v||'')}">${esc(t.l)}</button>`).join('');
+ const mt=w.querySelector('.meta');
+ mt.innerHTML=m.t&&!m.live&&tts?`<button data-say>${ICON.spk}Escuchar</button>`:'';
+ const sb=mt.querySelector('[data-say]');if(sb)sb.onclick=()=>speak(m.t,true);
+}
+log.addEventListener('click',e=>{
+ const w=e.target.closest('[data-w]');
+ if(w){const k=w.dataset.w;if(k==='cam')$('#fCam').click();else if(k==='mic')micClick();else $('#q').focus();return}
+ const t=e.target.closest('.tools button');if(!t)return;
+ const k=t.dataset.k;
+ if(k==='pieza'){view('taller');pick(t.dataset.v);$('#dia').scrollIntoView({block:'nearest'})}
+ else if(k==='paso'){view('taller');tab('pasos')}
+ else if(k==='obra'||k==='calc'){view('taller');tab('obra')}
+ else if(k==='mat'){view('taller');tab('mat')}
+});
+function renderChips(){$('#chips').innerHTML=CHIPS.map((c,i)=>`<button data-c="${i}">${esc(c[0])}</button>`).join('')}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=CHIPS[+b.dataset.c];if(c[1]==='cam'){presend=c[2];$('#fCam').click()}else send(c[0])});
+
+/* ---------- fotos ---------- */
+async function shrink(file){
+ const u=URL.createObjectURL(file);
+ try{const im=new Image();im.src=u;await im.decode();
+  const k=Math.min(1,1568/Math.max(im.naturalWidth,im.naturalHeight));
+  const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);
+  c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+  if(!blob)throw 0;return{blob,url:URL.createObjectURL(blob)};
+ }finally{URL.revokeObjectURL(u)}
+}
+async function addFiles(files){
+ const max=typeof canImg==='number'&&canImg>1?canImg:5;
+ for(const f of [...files].filter(f=>f.type.startsWith('image/'))){
+  if(pending.length>=max){hint('Máximo '+max+' fotos por mensaje.');break}
+  try{pending.push(await shrink(f))}catch(e){hint('No pude leer esa imagen. Prueba con JPG o PNG.')}
+ }
+ renderThumbs();
+ if(presend&&pending.length){const p=presend;presend='';send(p)}
+ else if(pending.length&&!$('#q').value.trim())hint('Foto lista. Dime qué quieres saber o pulsa enviar y la analizo.');
+}
+function renderThumbs(){$('#thumbs').innerHTML=pending.map((p,i)=>`<div class="th"><img alt="Foto ${i+1} para enviar" src="${esc(p.url)}"><button data-r="${i}" aria-label="Quitar foto ${i+1}">${ICON.x}</button></div>`).join('')}
+$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('button[data-r]');if(!b)return;pending.splice(+b.dataset.r,1);renderThumbs()});
+$('#bCam').addEventListener('click',()=>$('#fCam').click());
+$('#bGal').addEventListener('click',()=>$('#fGal').click());
+for(const id of ['#fCam','#fGal'])$(id).addEventListener('change',e=>{const f=e.target.files;if(f&&f.length)addFiles(f);else presend='';e.target.value=''});
+const chatEl=$('.chat');
+chatEl.addEventListener('dragover',e=>{e.preventDefault();chatEl.classList.add('drop')});
+chatEl.addEventListener('dragleave',()=>chatEl.classList.remove('drop'));
+chatEl.addEventListener('drop',e=>{e.preventDefault();chatEl.classList.remove('drop');if(e.dataTransfer?.files?.length)addFiles(e.dataTransfer.files)});
+$('#q').addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.length){e.preventDefault();addFiles(f)}});
+
+/* ---------- herramientas del agente ---------- */
+function tools(m,w){
+ const chip=(k,l,v)=>{m.tools.push({k,l,v});paint(w,m);log.scrollTop=log.scrollHeight};
+ const props={};for(const k of FIELDS)props[k]=NUM.has(k)?{type:'number',description:k.startsWith('desplome')?'mm':'cm'}:{type:'string'};
+ props.notas.description='Texto que se AÑADE a las notas de la obra';
+ return [
+ {name:'guardar_obra',description:'Guarda o actualiza datos de la ficha de obra del usuario: configuración, anchos a 3 alturas (cm), alto disponible (cm), desplomes de cada pared (mm), rango de ajuste del modelo elegido (cm), vidrio, lado de la corredera, tipo de pared, tipo de plato y notas. Solo los campos que sepas.',inputSchema:{type:'object',properties:props},
+  execute(i){const ch=[];for(const k of FIELDS){if(i?.[k]==null||i[k]==='')continue;let v=i[k];if(NUM.has(k)){v=num(v);if(v==null)continue}else v=String(v).slice(0,400);if(k==='notas')v=(S.ficha.notas?S.ficha.notas+'\n':'')+v;S.ficha[k]=v;ch.push(FLAB[k]+(NUM.has(k)?' '+fmt(v):''))}
+   renderFicha();save();if(ch.length)chip('obra','Ficha: '+ch.slice(0,3).join(', ')+(ch.length>3?'…':''));return{ok:true,guardado:ch,ficha:S.ficha}}},
+ {name:'calcular_hueco',description:'Analiza el hueco con las medidas de la ficha (o las que pases): punto más estrecho y más ancho, diferencia, desplomes, si el modelo elegido cabe, medida comercial orientativa y avisos de altura.',inputSchema:{type:'object',properties:{ancho_sup:{type:'number'},ancho_med:{type:'number'},ancho_inf:{type:'number'},alto:{type:'number'},desplome_izq:{type:'number'},desplome_der:{type:'number'},rango_min:{type:'number'},rango_max:{type:'number'}}},
+  execute(i){const r=calc({...S.ficha,...Object.fromEntries(Object.entries(i||{}).filter(([k,v])=>v!=null))});chip('calc','Cálculo del hueco');return r}},
+ {name:'marcar_paso',description:'Cambia el estado de un paso de la lista de montaje.',inputSchema:{type:'object',properties:{paso:{type:'string',enum:PASOS.map(p=>p[0]),description:PASOS.map((p,n)=>p[0]+' = '+(n+1)+'. '+p[1]).join('; ')},estado:{type:'string',enum:['pendiente','en_curso','hecho']},nota:{type:'string'}},required:['paso','estado']},
+  execute(i){const p=PASOS.find(x=>x[0]===i?.paso);if(!p)throw new Error('Paso desconocido');const e=['pendiente','en_curso','hecho'].includes(i.estado)?i.estado:'en_curso';S.pasos[p[0]]={e,nota:i.nota?String(i.nota).slice(0,200):(S.pasos[p[0]]?.nota||'')};renderPasos();save();chip('paso',p[1]+': '+e.replace('_',' '));return{ok:true}}},
+ {name:'anadir_material',description:'Añade material o herramientas a la lista del usuario.',inputSchema:{type:'object',properties:{items:{type:'array',items:{type:'object',properties:{nombre:{type:'string'},cantidad:{type:'string'},nota:{type:'string'}},required:['nombre']}}},required:['items']},
+  execute(i){const it=(i?.items||[]).slice(0,15).filter(x=>x&&x.nombre);if(!S.mat)S.mat=MAT0.map(n=>({n}));for(const x of it){if(S.mat.some(m=>m.n.toLowerCase()===String(x.nombre).toLowerCase()))continue;S.mat.push({n:String(x.nombre).slice(0,120),q:x.cantidad?String(x.cantidad).slice(0,30):'',nota:x.nota?String(x.nota).slice(0,160):''})}renderMat();save();if(it.length)chip('mat','Material: +'+it.length);return{ok:true,lista:S.mat.map(m=>m.n)}}},
+ {name:'resaltar_pieza',description:'Resalta una pieza en el esquema de la mampara que ve el usuario.',inputSchema:{type:'object',properties:{pieza:{type:'string',enum:Object.keys(PIEZAS)}},required:['pieza']},
+  execute(i){if(!PIEZAS[i?.pieza])throw new Error('Pieza desconocida');pick(i.pieza);chip('pieza','Ver: '+PIEZAS[i.pieza][0],i.pieza);return{ok:true}}}
+ ];
+}
+
+/* ---------- conversación ---------- */
+function estado(){
+ const r=calc(S.ficha);
+ return JSON.stringify({ficha:S.ficha,analisis_hueco:r,pasos:PASOS.map((p,i)=>(i+1)+'. '+p[1]+': '+(S.pasos[p[0]]?.e||'pendiente')),material_pendiente:(S.mat||[]).filter(m=>!m.ok).map(m=>m.n)});
+}
+function history(){
+ const out=[{role:'user',content:KB},{role:'assistant',content:'Entendido. Soy Mampara Pro y estoy listo para ayudar.'}];
+ const h=S.msgs.slice(0,-2).filter(m=>m.t&&m.t!=='Thinking...').slice(-16);
+ for(const m of h){const role=m.r==='u'?'user':'assistant';const c=m.r==='u'?m.t+(m.img?'\n[Adjuntó '+m.img+' foto(s) que ya analizaste]':''):m.t;
+  const last=out[out.length-1];if(last.role===role)last.content+='\n\n'+c;else out.push({role,content:c})}
+ return out;
+}
+async function send(text){
+ if(busy)return;
+ let t=(text??$('#q').value).trim();const imgs=pending.slice();
+ if(!t&&!imgs.length){$('#q').focus();return}
+ if(sample===undefined&&sampleP){hint('Conectando con el agente…');await sampleP}
+ if(!sample){hint('');addSys('El agente necesita abrirse dentro de Claude para pensar. Abre esta página desde claude.ai o la app de Claude.');return}
+ if(imgs.length&&!canImg){addSys('En esta vista no puedo recibir fotos. Describe lo que ves o ábrelo desde la app de Claude.');pending=[];renderThumbs();if(!t)return}
+ const useImgs=canImg?imgs:[];
+ if(!t)t='Analiza esta'+(useImgs.length>1?'s fotos':' foto')+' para la instalación de mi mampara corredera: qué ves, qué está bien o mal y cuál es el siguiente paso.';
+ if(listening){try{dict.stop().catch(()=>{})}catch(e){}}
+ if(tts&&speaking)try{tts.stop()}catch(e){}
+ $('#q').value='';base='';size();pending=[];renderThumbs();hint('');
+ if(!S.msgs.length)log.innerHTML='';
+ const um={r:'u',t,img:useImgs.length,urls:useImgs.map(p=>p.url)};S.msgs.push(um);log.append(msgEl(um));
+ const am={r:'a',t:'',tools:[],live:true};S.msgs.push(am);const w=msgEl(am);log.append(w);log.scrollTop=log.scrollHeight;
+ busy=true;ac=new AbortController();setBusy();
+ const msgs=history();
+ msgs.push({role:'user',content:'ESTADO ACTUAL DE LA OBRA (datos de la página, JSON):\n'+estado()+(useImgs.length?'\n\nEl usuario adjunta '+useImgs.length+' foto(s) recién hechas con su cámara.':'')+'\n\nMENSAJE DEL USUARIO:\n'+t});
+ const last=msgs[msgs.length-2];if(last.role==='user'){last.content+='\n\n'+msgs.pop().content}
+ let stick=true;const onScroll=()=>{stick=log.scrollHeight-log.scrollTop-log.clientHeight<80};log.addEventListener('scroll',onScroll);
+ try{
+  const opts={modelTier:'complex',cache:false,signal:ac.signal,tools:tools(am,w),onText:({text})=>{am.t=text;paint(w,am);if(stick)log.scrollTop=log.scrollHeight}};
+  if(useImgs.length)opts.images=useImgs.map(p=>p.blob);
+  const res=await sample(msgs,opts);
+  am.t=res.text||am.t;if(res.truncated)am.t+='\n\n(Respuesta cortada. Dime "sigue" y continúo.)';
+  am.live=false;paint(w,am);speak(am.t);
+ }catch(e){
+  am.live=false;
+  if(ac.signal.aborted)am.t=(am.t&&am.t!=='Thinking...'?am.t+'\n\n':'')+'(Detenido)';
+  else if(e?.code==='rate_limited')am.t='Voy saturado ahora mismo. Espera un minuto y vuelve a preguntarme.';
+  else if(e?.code==='not_granted'){am.t='No tengo permiso para pensar en esta vista. Si quieres usar el agente, permite el acceso a Claude cuando te lo pregunte.';}
+  else am.t=(e?.text?e.text+'\n\n':'')+'No pude terminar la respuesta ('+(e?.message||'error')+'). Prueba otra vez.';
+  paint(w,am);
+ }
+ log.removeEventListener('scroll',onScroll);
+ busy=false;ac=null;setBusy();save();
+}
+function addSys(t){const p=document.createElement('p');p.className='sys';p.textContent=t;log.append(p);log.scrollTop=log.scrollHeight}
+function setBusy(){$('#sendIc').innerHTML=busy?ICON.stop:ICON.send;$('#bSend').setAttribute('aria-label',busy?'Detener':'Enviar')}
+$('#bSend').addEventListener('click',()=>{if(busy){ac?.abort();return}if(listening){stopMic(true);return}send()});
+const size=()=>{const q=$('#q');q.style.height='auto';q.style.height=Math.min(q.scrollHeight,160)+'px'};
+$('#q').addEventListener('input',size);
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!busy)send()}});
+let nwArm=false;
+$('#bNueva').addEventListener('click',()=>{
+ if(busy)return;
+ if(S.msgs.length&&!nwArm){nwArm=true;hint('Pulsa + otra vez para empezar conversación nueva (tu ficha de obra se mantiene).');setTimeout(()=>{nwArm=false},4000);return}
+ nwArm=false;S.msgs=[];renderLog();hint('');save();
+});
+
+/* ---------- voz ---------- */
+async function speak(t,force){
+ if(!tts||(!voiceOn&&!force)||!t)return;
+ const parts=plain(t).split(/\n\s*\n|\n(?=\d+[.)]\s)/).map(s=>s.replace(/\n/g,' ').trim()).filter(Boolean);
+ const lines=[];for(const p of parts){for(let i=0;i<p.length;i+=1900)lines.push(p.slice(i,i+1900))}
+ try{await tts.speak(lines.map(x=>voice?{text:x,voice}:{text:x}))}catch(e){if(e?.code==='not_granted'){tts=null;updVoz()}}
+}
+function updVoz(){
+ $('#bVoz').hidden=!tts;$('#voz').hidden=!tts;
+ $('#bVoz').setAttribute('aria-pressed',voiceOn);$('#bVoz').title=voiceOn?'Respuestas en voz alta: sí':'Respuestas en voz alta: no';
+ $('#wav').style.display=voiceOn?'':'none';
+ $('#bCalla').hidden=!speaking;
+}
+$('#bVoz').addEventListener('click',()=>{voiceOn=!voiceOn;if(!voiceOn&&speaking)try{tts.stop()}catch(e){}updVoz();try{localStorage.setItem(LS+'-voz',JSON.stringify({voiceOn,voice}))}catch(e){}});
+$('#voz').addEventListener('change',e=>{voice=e.target.value;try{localStorage.setItem(LS+'-voz',JSON.stringify({voiceOn,voice}))}catch(e){}});
+$('#bCalla').addEventListener('click',()=>{try{tts.stop()}catch(e){}});
+try{const v=JSON.parse(localStorage.getItem(LS+'-voz')||'null');if(v){voiceOn=v.voiceOn!==false;voice=v.voice||'';$('#voz').value=voice}}catch(e){}
+
+function micClick(){
+ if(!dict){$('#q').focus();hint('Para dictar aquí, usa el micrófono de tu teclado.');return}
+ if(listening){stopMic(true);return}
+ if(tts&&speaking)try{tts.stop()}catch(e){}
+ base=$('#q').value.trim()?$('#q').value.trim()+' ':'';
+ dict.start().catch(e=>{if(e?.code==='not_granted'){dict=null;$('#bMic').hidden=true;hint('Sin permiso de micrófono: escribe o usa el dictado del teclado.')}else hint('No se pudo activar el micrófono. Vuelve a pulsar.')});
+}
+async function stopMic(go){
+ try{await dict.stop()}catch(e){}
+ if(go&&$('#q').value.trim())send();
+}
+$('#bMic').addEventListener('click',micClick);
+
+/* ---------- capacidades ---------- */
+function boot(){
+ const C=window.claude;
+ if(!C||!C.use){sample=null;return}
+ sampleP=C.use('sample').then(async s=>{sample=s;if(s){try{const l=await s.limits();canImg=l?.images?(typeof l.images==='number'?l.images:1):0}catch(e){canImg=0}}}).catch(()=>{sample=null});
+ C.use('tts').then(t=>{tts=t;if(t){t.onState(({state})=>{speaking=state==='speaking'||state==='paused';updVoz()})}updVoz();if(!busy)renderLog()}).catch(()=>{});
+ C.use('dictation').then(d=>{dict=d;if(!d)return;$('#bMic').hidden=false;
+  d.onPartial(({text})=>{$('#q').value=base+text;size()});
+  d.onFinal(({text})=>{base+=text+' ';$('#q').value=base;size()});
+  d.onState(({state})=>{listening=state==='listening';$('#bMic').classList.toggle('on',listening);$('#bMic').setAttribute('aria-label',listening?'Terminar y enviar':'Hablar');hint(listening?'Te escucho… pulsa el micro otra vez para enviar.':'')});
+ }).catch(()=>{});
+ Promise.all([C.use('db'),C.use('user')]).then(async([d,u])=>{
+  if(!d||!u)return;
+  try{uid=await u.id()}catch(e){return}if(!uid)return;db=d;
+  let done=false;const tm=setTimeout(()=>{done=true},10000);
+  try{const s=await db.doc('data/users/'+uid+'/obra').get();if(done)return;clearTimeout(tm);
+   if(s.exists&&!dirty&&!busy){apply(s.data());renderAll()}
+   if(!s.metadata?.fromCache||s.exists){dbReady=true;if(dirty)flush()}
+  }catch(e){clearTimeout(tm)}
+ }).catch(()=>{});
+}
+function renderAll(){renderFicha();renderPasos();renderMat();renderLog()}
+function start(h){
+ renderAll();renderChips();updVoz();
+ if(h&&typeof h.draft==='string'){$('#q').value=h.draft;size()}
+ boot();
+}
+window.claude?.hot?.snapshot?.(()=>({draft:$('#q').value}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
