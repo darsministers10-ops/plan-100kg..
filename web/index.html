@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Inver Filip invernaderos</title>
-<meta name="claude:search" content="Web de INVER FILIP, montaje de invernaderos de raspa y amagado y planos (parral). Al bajar, un render 3D fotorrealista enseña cómo se monta un invernadero tipo Almería: replanteo con estacas y cordel, muertos de hormigón, pies derechos inclinados con vientos, pilares de raspa y amagado, malla de alambre, plástico, bandas, puertas y ventanas cenitales, riego por goteo, tomateras y cosecha. Termina con una toma aérea del mar de plástico donde los invernaderos forman el nombre INVER FILIP. Incluye un configurador 3D con recuentos de pies derechos, pilares, muertos y plástico, el proceso de trabajo, servicios y un formulario de presupuesto.">
+<meta name="claude:search" content="Web de INVER FILIP, montaje de invernaderos de raspa y amagado y planos (parral) en Almería. Al bajar, una misma toma de dron enseña la obra paso a paso: estudio y planteamiento, cimentación, muertos, esquineros, cercos, postes, raspa y amagado, llaneo, tejer, subir el invernadero con los palos, plástico, bandas y puertas, ventanas, riego y el invernadero terminado; acaba con un vídeo de dron que se eleva sobre el mar de plástico. Fotos y vídeos generados con IA. Incluye un configurador 3D con recuentos de postes, palos, muertos y plástico, el proceso de trabajo, servicios y un formulario de presupuesto.">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="preload" as="image" href="frames/v/f000.webp" media="(max-aspect-ratio: 4/5)">
-<link rel="preload" as="image" href="frames/h/f000.webp" media="(min-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="obra/v/s00.webp" media="(max-aspect-ratio: 4/5)">
+<link rel="preload" as="image" href="obra/h/s00.webp" media="(min-aspect-ratio: 4/5)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -89,8 +89,10 @@ html:not(.js) .ph{position:static;display:block;margin:0 0 14px;transform:none;w
 #lb .lbbar{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff;margin-top:10px}
 #lb p{margin:0;font-size:14px}
 #lb button{min-height:44px;padding:0 18px;border-radius:99px;border:0;background:#fff;color:#0f3a25;font:700 15px/1 var(--body);cursor:pointer}
-#aerea{height:300svh}
-html:not(.js) #aerea{height:auto;min-height:100svh;padding:30svh max(5vw,16px);background:url(frames/h/f149.webp) center/cover}
+#aerea{height:260svh}
+.stage-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+html:not(.js) .stage-note{position:static;width:auto;height:auto;clip-path:none;padding:16px max(5vw,16px)}
+html:not(.js) #aerea{height:auto;min-height:100svh;padding:30svh max(5vw,16px);background:url(obra/h/v32.webp) center/cover}
 #aerea .cap{top:calc(100svh - 250px);max-width:400px;margin-left:max(5vw,16px)}
 @media(max-width:860px){
   .stage{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12px}
@@ -126,7 +128,7 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--btn)}
 #drag canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #drag:active{cursor:grabbing}
 #drag span{position:relative;background:rgba(10,20,14,.62);color:#fff;padding:8px 16px;border-radius:99px;font-size:14px;font-weight:600}
-.no3d #drag{background:#b9a17e url(frames/h/f104.webp) center/cover;cursor:default}
+.no3d #drag{background:#b9a17e url(obra/h/s14.webp) center/cover;cursor:default}
 @media(max-width:860px){.cfg{grid-template-columns:minmax(0,1fr);padding-top:64px}#drag{order:-1;min-height:46svh}}
 
 .marq{background:var(--tomato);color:#1d0b05;overflow:hidden;white-space:nowrap;font:900 clamp(52px,8vw,116px)/1 var(--disp);padding:16px 0}
@@ -188,6 +190,8 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--btn)}
 #f-ph i{position:absolute;right:5px;bottom:5px;font:700 10px/1 var(--body);font-style:normal;color:#fff;background:rgba(0,0,0,.55);padding:3px 5px;border-radius:5px}
 .f-tx{min-width:0;transition:opacity .16s}
 #ficha.sw .f-tx,#ficha.sw #f-ph img{opacity:0}
+#ficha.noph #f-ph{display:none}
+#ficha.noph{padding-left:18px}
 .f-k{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;margin:0 0 4px;font:600 11px/1.2 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.05em;color:var(--soft)}
 .f-k b{color:var(--accentInk);font-weight:800}
 .f-k .rec{width:7px;height:7px;border-radius:50%;background:#ff3b1f;animation:rec 1.4s steps(2,jump-none) infinite}
@@ -198,13 +202,13 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--btn)}
 @keyframes rec{50%{opacity:.2}}
 @media(max-width:860px){#ficha{top:auto;bottom:max(10px,env(safe-area-inset-bottom));left:10px;right:10px;width:auto;padding:8px 12px 8px 8px;gap:11px;border-radius:16px;transform:translateY(10px)}#f-ph{width:88px}.f-t{font-size:23px}#f-s{font-size:13px;margin-top:2px}#f-n,.f-k .tm{display:none}}
 
-#rail{position:fixed;right:max(2vw,16px);top:50%;transform:translateY(-50%);z-index:12;display:grid;gap:4px;opacity:0;pointer-events:none;transition:opacity .3s}
+#rail{position:fixed;right:max(2vw,16px);top:50%;transform:translateY(-50%);z-index:12;display:grid;gap:3px;opacity:0;pointer-events:none;transition:opacity .3s}
 #rail.on{opacity:1;pointer-events:auto}
-#rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:44px;padding:0 12px;text-decoration:none;font-weight:600;font-size:14px;color:#0f3a25;border-radius:99px;background:rgba(255,255,255,.8)}
+#rail a{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-height:30px;padding:0 11px;text-decoration:none;font-weight:600;font-size:13px;color:#0f3a25;border-radius:99px;background:rgba(255,255,255,.8)}
 #rail a::after{content:"";width:10px;height:10px;border-radius:50%;border:2px solid currentColor}
 #rail a.on{background:#0f3a25;color:#fff}
 #rail a.on::after{background:var(--tomato);border-color:var(--tomato)}
-@media(max-width:1100px),(max-height:620px){#rail{display:none}}
+@media(max-width:1100px),(max-height:700px){#rail{display:none}}
 
 #load{position:fixed;right:16px;bottom:16px;z-index:30;background:#0f3a25;color:#fff;padding:10px 16px;border-radius:99px;font-weight:600;font-size:14px;margin:0;transition:opacity .4s}
 #load.done{opacity:0;pointer-events:none}
@@ -230,61 +234,83 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--btn)}
 </header>
 
 <main>
-<section id="hero" data-a="0" data-b="18">
+<section id="hero" data-a="0" data-b="0">
   <div class="hero-in">
     <p class="kicker">Inver Filip</p>
     <h1><span class="ln"><span>MONTAMOS</span></span><span class="ln"><span>INVERNADEROS</span></span></h1>
-    <p class="lead">De raspa y amagado y planos, llave en mano: del replanteo a la primera cosecha. Baja despacio y mira cómo se monta uno.</p>
+    <p class="lead">De raspa y amagado y planos, llave en mano: del estudio de la finca a la primera cosecha. Baja despacio y mira cómo se monta uno, paso a paso.</p>
     <div class="cta"><a class="btn" href="#contacto">Pide presupuesto</a><a class="btn ghost" href="#configurador">Configura el tuyo</a></div>
     <p class="hint">Baja para montarlo ↓</p>
   </div>
 </section>
 
-<section id="historia" aria-label="Cómo se monta un invernadero de raspa y amagado">
-  <div class="stage" data-a="18" data-b="30" data-label="Día 1 · Replanteo" data-day="DÍA 1" data-short="Estacas y cordel: perímetro, líneas de pilares y sitio de cada muerto." style="--h:115svh;--img:url(frames/h/f029.webp)">
-    <div class="cap"><span class="day">Día 1</span><a class="ph" href="fotos/replanteo.webp" data-alt="Estaca de madera con cinta naranja, cordel tenso y cinta métrica sobre la tierra de una finca"><img src="fotos/replanteo.webp" alt="Estaca de madera con cinta naranja, cordel tenso y cinta métrica sobre la tierra de una finca" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Replanteo</h2>
-      <p>Medimos la finca y marcamos con estacas y cordel el perímetro, las líneas de pilares y el sitio de cada muerto. Si el replanteo sale recto, sale recto todo el invernadero.</p>
-      <p class="spec"><b>30 × 40</b> m, <b data-c="area">1.200</b> m² en este ejemplo</p>
-      <p class="sample">Medidas y plazos de ejemplo.</p></div>
+<section id="historia" aria-label="Cómo se monta un invernadero de raspa y amagado, paso a paso">
+  <div class="stage" data-a="0" data-b="1" data-label="1 · Planteamiento" data-day="PASO 01 / 15" data-short="Miramos la finca y marcamos con cal, estacas y cordel el perímetro y la cuadrícula." style="--h:115svh;--img:url(obra/h/s00.webp)">
+    <div class="cap"><span class="day">Paso 1</span><a class="ph" href="fotos/replanteo.webp" data-alt="Estaca de madera con cinta naranja, cordel tenso y cinta métrica sobre la tierra de una finca"><img src="fotos/replanteo.webp" alt="Estaca de madera con cinta naranja, cordel tenso y cinta métrica sobre la tierra de una finca" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Estudio y planteamiento</h2>
+      <p>Antes de clavar nada estudiamos la finca: medidas, desniveles, orientación y accesos. Después la planteamos: marcamos con cal, estacas y cordel el perímetro y la cuadrícula de postes. Si el planteo sale recto, sale recto todo el invernadero.</p></div>
   </div>
-  <div class="stage" data-a="30" data-b="44" data-label="Días 2 y 3 · Perímetro" data-day="DÍA 2" data-short="Muertos de hormigón y pies derechos inclinados, atirantados con vientos." style="--h:130svh;--img:url(frames/h/f043.webp)">
-    <div class="cap"><span class="day">Días 2 y 3</span><a class="ph" href="fotos/perimetro.webp" data-alt="Pies derechos galvanizados inclinados hacia fuera y atirantados a muertos de hormigón"><img src="fotos/perimetro.webp" alt="Pies derechos galvanizados inclinados hacia fuera y atirantados a muertos de hormigón" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Muertos y perímetro</h2>
-      <p>Enterramos los muertos de hormigón y levantamos los pies derechos de la banda, inclinados hacia fuera y atirantados con vientos de alambre. Son los que tensan toda la estructura.</p>
-      <p class="spec"><b data-c="per">70</b> pies derechos y <b data-c="muertos">70</b> muertos</p></div>
+  <div class="stage" data-a="1" data-b="2" data-label="2 · Cimentación" data-day="PASO 02 / 15" data-short="Hoyos en cada punto marcado y hormigón." style="--h:105svh;--img:url(obra/h/s01.webp)">
+    <div class="cap"><span class="day">Paso 2</span><h2>Cimentación</h2>
+      <p>Abrimos los hoyos en cada punto del planteo y los hormigonamos. Ahí van los muertos y los postes.</p></div>
   </div>
-  <div class="stage" data-a="44" data-b="56" data-label="Día 4 · Pilares" data-day="DÍA 4" data-short="Tubo galvanizado: altos en la raspa y bajos en el amagado." style="--h:115svh;--img:url(frames/h/f055.webp)">
-    <div class="cap"><span class="day">Día 4</span><a class="ph" href="fotos/pilares.webp" data-alt="Campo de pilares galvanizados recién puestos y un operario que carga un tubo"><img src="fotos/pilares.webp" alt="Campo de pilares galvanizados recién puestos y un operario que carga un tubo" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Pilares</h2>
-      <p>Tubo galvanizado: altos en la raspa, donde va la cumbrera, y bajos en el amagado, por donde corre el agua de la lluvia.</p>
-      <p class="spec"><b data-c="ins">81</b> pilares interiores</p></div>
+  <div class="stage" data-a="2" data-b="3" data-label="3 · Muertos" data-day="PASO 03 / 15" data-short="Bloques de hormigón enterrados todo alrededor, por fuera del perímetro." style="--h:105svh;--img:url(obra/h/s02.webp)">
+    <div class="cap"><span class="day">Paso 3</span><h2>Muertos</h2>
+      <p>Enterramos los muertos de hormigón todo alrededor, por fuera de la línea del invernadero. De su anilla salen los vientos que tiran de los postes: son el ancla de toda la estructura.</p></div>
   </div>
-  <div class="stage" data-a="56" data-b="70" data-label="Días 5 y 6 · Alambrado" data-day="DÍA 5" data-short="Malla de alambre tensada, una encima y otra debajo del plástico." style="--h:130svh;--img:url(frames/h/f069.webp)">
-    <div class="cap"><span class="day">Días 5 y 6</span><a class="ph" href="fotos/alambrado.webp" data-alt="Dos operarios subidos a escaleras tensando la malla de alambre del techo"><img src="fotos/alambrado.webp" alt="Dos operarios subidos a escaleras tensando la malla de alambre del techo" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Alambrado</h2>
-      <p>Tendemos y tensamos la malla de alambre: cordones por las raspas y los amagados y una cuadrícula que sujeta el plástico por arriba y por abajo.</p>
-      <p class="spec"><b>2</b> mallas, una encima y otra debajo del plástico</p></div>
+  <div class="stage" data-a="3" data-b="4" data-label="4 · Esquineros" data-day="PASO 04 / 15" data-short="Un poste gordo en cada esquina, inclinado hacia fuera y atirantado." style="--h:105svh;--img:url(obra/h/s03.webp)">
+    <div class="cap"><span class="day">Paso 4</span><h2>Esquineros</h2>
+      <p>En las cuatro esquinas va un esquinero: un poste más gordo, inclinado hacia fuera y atirantado a los muertos. Aguanta el tiro de los dos lados que llegan a él.</p></div>
   </div>
-  <div class="stage" data-a="70" data-b="86" data-label="Día 7 · Plástico" data-day="DÍA 7" data-short="La lámina se tiende sobre cada nave y queda pillada entre las mallas." style="--h:145svh;--img:url(frames/h/f085.webp)">
-    <div class="cap"><span class="day">Día 7</span><a class="ph" href="fotos/plastico.webp" data-video="video/plastico" data-alt="Cuadrilla tendiendo una gran lámina de plástico sobre la estructura"><img src="fotos/plastico.webp" alt="Cuadrilla tendiendo una gran lámina de plástico sobre la estructura" loading="lazy" decoding="async" width="1100" height="733"><video muted loop playsinline preload="none" aria-hidden="true"></video><span>Vídeo IA</span></a><h2>Plástico</h2>
-      <p>Desenrollamos la lámina sobre cada nave y la dejamos pillada entre las dos mallas. Plástico térmico y difuso: reparte la luz y aguanta varias campañas.</p>
-      <p class="spec"><b data-c="cover">1.500</b> m² de cubierta</p></div>
+  <div class="stage" data-a="4" data-b="5" data-label="5 · Cercos" data-day="PASO 05 / 15" data-short="Cable gordo de esquinero a esquinero que cierra el perímetro por arriba." style="--h:105svh;--img:url(obra/h/s04.webp)">
+    <div class="cap"><span class="day">Paso 5</span><h2>Cercos</h2>
+      <p>Tendemos y tensamos el cable del cerco de esquinero a esquinero. Es el marco que recoge el tiro de todos los alambres del techo.</p></div>
   </div>
-  <div class="stage" data-a="86" data-b="96" data-label="Día 8 · Bandas y ventanas" data-day="DÍA 8" data-short="Bandas con plástico y malla antiinsectos, puertas y ventanas cenitales." style="--h:115svh;--img:url(frames/h/f095.webp)">
-    <div class="cap"><span class="day">Día 8</span><a class="ph" href="fotos/bandas.webp" data-alt="Banda lateral cerrada con plástico y malla, con puerta corredera y ventanas cenitales"><img src="fotos/bandas.webp" alt="Banda lateral cerrada con plástico y malla, con puerta corredera y ventanas cenitales" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Bandas y ventanas</h2>
-      <p>Cerramos las bandas con plástico y malla antiinsectos, colgamos las puertas y montamos ventanas cenitales en la raspa para ventilar.</p>
-      <p class="spec"><b data-c="walls">448</b> m² de banda</p></div>
+  <div class="stage" data-a="5" data-b="6" data-label="6 · Postes" data-day="PASO 06 / 15" data-short="Postes alrededor, inclinados, cada uno con su viento a un muerto." style="--h:110svh;--img:url(obra/h/s05.webp)">
+    <div class="cap"><span class="day">Paso 6</span><a class="ph" href="fotos/perimetro.webp" data-alt="Postes galvanizados inclinados hacia fuera y atirantados a muertos de hormigón"><img src="fotos/perimetro.webp" alt="Postes galvanizados inclinados hacia fuera y atirantados a muertos de hormigón" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Postes</h2>
+      <p>Colocamos los postes del perímetro debajo del cerco, inclinados hacia fuera, y atamos cada uno con su viento a un muerto.</p></div>
   </div>
-  <div class="stage" data-a="96" data-b="106" data-label="Día 9 · Riego" data-day="DÍA 9" data-short="Cabezal con filtros y abonadora y una línea de goteo por fila." style="--h:115svh;--img:url(frames/h/f104.webp)">
-    <div class="cap"><span class="day">Día 9</span><a class="ph" href="fotos/riego.webp" data-alt="Cabezal de riego con filtros y depósito de abonado junto a una balsa"><img src="fotos/riego.webp" alt="Cabezal de riego con filtros y depósito de abonado junto a una balsa" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Riego por goteo</h2>
-      <p>Cabezal con filtros y abonadora junto a la balsa, tubería general y una línea de goteo por cada fila de cultivo. Se entrega listo para plantar.</p></div>
+  <div class="stage" data-a="6" data-b="7" data-label="7 · Raspa y amagado" data-day="PASO 07 / 15" data-short="Cordadas de lado a lado: las de raspa arriba y las de amagado atadas abajo." style="--h:110svh;--img:url(obra/h/s06.webp)">
+    <div class="cap"><span class="day">Paso 7</span><h2>Raspa y amagado</h2>
+      <p>Tiramos las cordadas de un lado a otro: las de raspa van por arriba y las de amagado se atan abajo. De ahí sale la forma en dientes de sierra, que lleva el agua de la lluvia por los amagados.</p></div>
   </div>
-  <div class="stage" data-a="106" data-b="123" data-label="Semana 12 · Cosecha" data-day="SEMANA 12" data-short="Listo para plantar. Volvemos antes de cada campaña a revisarlo." style="--h:160svh;--img:url(frames/h/f122.webp)">
-    <div class="cap"><span class="day">Semana 12</span><a class="ph" href="fotos/cosecha.webp" data-alt="Interior de un invernadero plano con filas de tomateras cargadas y líneas de goteo"><img src="fotos/cosecha.webp" alt="Interior de un invernadero plano con filas de tomateras cargadas y líneas de goteo" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Plantación y cosecha</h2>
+  <div class="stage" data-a="7" data-b="8" data-label="8 · Llaneo" data-day="PASO 08 / 15" data-short="Alambres tensos en la otra dirección: el techo queda en cuadrícula." style="--h:105svh;--img:url(obra/h/s07.webp)">
+    <div class="cap"><span class="day">Paso 8</span><h2>Llaneo</h2>
+      <p>Llaneamos: tendemos y tensamos los alambres en la otra dirección para que todo el techo quede en cuadrícula.</p></div>
+  </div>
+  <div class="stage" data-a="8" data-b="9" data-label="9 · Tejer" data-day="PASO 09 / 15" data-short="Se teje a mano la malla de alambre que sujeta el plástico." style="--h:110svh;--img:url(obra/h/s08.webp)">
+    <div class="cap"><span class="day">Paso 9</span><a class="ph" href="fotos/alambrado.webp" data-alt="Dos operarios subidos a escaleras tensando la malla de alambre del techo"><img src="fotos/alambrado.webp" alt="Dos operarios subidos a escaleras tensando la malla de alambre del techo" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Tejer</h2>
+      <p>Tejemos a mano la malla de alambre fino sobre la cuadrícula. Va una malla por debajo y otra por encima, y el plástico queda pillado entre las dos.</p></div>
+  </div>
+  <div class="stage" data-a="9" data-b="10" data-label="10 · Subir con palos" data-day="PASO 10 / 15" data-short="Metemos los palos y la malla sube a su altura." style="--h:115svh;--img:url(obra/h/s09.webp)">
+    <div class="cap"><span class="day">Paso 10</span><a class="ph" href="fotos/pilares.webp" data-alt="Campo de palos galvanizados recién puestos y un operario que carga un tubo"><img src="fotos/pilares.webp" alt="Campo de palos galvanizados recién puestos y un operario que carga un tubo" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Palos: subir el invernadero</h2>
+      <p>Metemos los palos por debajo y subimos todo el techo a su altura: más altos en la raspa y más bajos en el amagado. Aquí el invernadero ya tiene su forma.</p></div>
+  </div>
+  <div class="stage" data-a="10" data-b="11" data-label="11 · Plástico" data-day="PASO 11 / 15" data-short="La lámina se tiende nave a nave y queda pillada entre las mallas." style="--h:120svh;--img:url(obra/h/s10.webp)">
+    <div class="cap"><span class="day">Paso 11</span><a class="ph" href="fotos/plastico.webp" data-video="video/plastico" data-alt="Cuadrilla tendiendo una gran lámina de plástico sobre la estructura"><img src="fotos/plastico.webp" alt="Cuadrilla tendiendo una gran lámina de plástico sobre la estructura" loading="lazy" decoding="async" width="1100" height="733"><video muted loop playsinline preload="none" aria-hidden="true"></video><span>Vídeo IA</span></a><h2>Plástico</h2>
+      <p>Desenrollamos la lámina sobre cada nave y la dejamos pillada entre las dos mallas. Plástico térmico y difuso: reparte la luz y aguanta varias campañas.</p></div>
+  </div>
+  <div class="stage" data-a="11" data-b="12" data-label="12 · Bandas y puertas" data-day="PASO 12 / 15" data-short="Bandas con plástico y malla antiinsectos, y puerta para el tractor." style="--h:110svh;--img:url(obra/h/s11.webp)">
+    <div class="cap"><span class="day">Paso 12</span><a class="ph" href="fotos/bandas.webp" data-alt="Banda lateral cerrada con plástico y malla, con puerta corredera y ventanas cenitales"><img src="fotos/bandas.webp" alt="Banda lateral cerrada con plástico y malla, con puerta corredera y ventanas cenitales" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Bandas y puertas</h2>
+      <p>Cerramos las bandas con plástico abajo y malla antiinsectos arriba, y colgamos las puertas: una grande para entrar con el tractor.</p></div>
+  </div>
+  <div class="stage" data-a="12" data-b="13" data-label="13 · Ventanas" data-day="PASO 13 / 15" data-short="Ventanas cenitales en la raspa de cada nave para ventilar." style="--h:105svh;--img:url(obra/h/s12.webp)">
+    <div class="cap"><span class="day">Paso 13</span><h2>Ventanas</h2>
+      <p>Montamos las ventanas cenitales a lo largo de cada raspa, con su malla, para sacar el calor.</p></div>
+  </div>
+  <div class="stage" data-a="13" data-b="14" data-label="14 · Riego" data-day="PASO 14 / 15" data-short="Cabezal con filtros y abonadoras, y tubería hasta cada fila." style="--h:110svh;--img:url(obra/h/s13.webp)">
+    <div class="cap"><span class="day">Paso 14</span><a class="ph" href="fotos/riego.webp" data-alt="Cabezal de riego con filtros y depósito de abonado junto a una balsa"><img src="fotos/riego.webp" alt="Cabezal de riego con filtros y depósito de abonado junto a una balsa" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Riego</h2>
+      <p>Cabezal con filtros y abonadoras junto al invernadero, tubería desde la balsa y una línea de goteo por cada fila de cultivo.</p></div>
+  </div>
+  <div class="stage" data-a="14" data-b="14" data-label="15 · Terminado" data-day="PASO 15 / 15" data-short="Plantado y en marcha. Volvemos antes de cada campaña a revisarlo." style="--h:130svh;--img:url(obra/h/s14.webp)">
+    <div class="cap"><span class="day">Paso 15</span><a class="ph" href="fotos/cosecha.webp" data-alt="Interior de un invernadero con filas de tomateras cargadas y líneas de goteo"><img src="fotos/cosecha.webp" alt="Interior de un invernadero con filas de tomateras cargadas y líneas de goteo" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Terminado</h2>
       <p>Desde aquí manda el agricultor. Volvemos antes de cada campaña a revisar alambres, vientos y plástico.</p></div>
   </div>
+  <p class="sample stage-note">Fotos de la obra generadas con IA a partir de una misma toma de dron.</p>
 </section>
 
-<section id="aerea" data-a="123" data-b="149" aria-label="Vista aérea" data-day="VISTA AÉREA" data-short="Más de 30.000 ha de invernadero en Almería (aprox.). Cada una empezó con un replanteo.">
-  <div class="cap"><a class="ph" href="fotos/aerea.webp" data-alt="Mar de plástico de Almería visto desde el aire, con una obra a medio montar"><img src="fotos/aerea.webp" alt="Mar de plástico de Almería visto desde el aire, con una obra a medio montar" loading="lazy" decoding="async" width="1600" height="900"><span>Imagen IA</span></a><h2>Uno más en el mar de plástico</h2>
-    <p>Almería tiene más de 30.000 hectáreas de invernadero (aprox.). Cada una empezó con un replanteo como el de arriba.</p></div>
+<section id="aerea" data-a="14" data-b="47" aria-label="Vista aérea" data-day="VISTA AÉREA" data-short="Más de 30.000 ha de invernadero en Almería (aprox.). Cada una empezó con un planteamiento.">
+  <div class="cap"><h2>Uno más en el mar de plástico</h2>
+    <p>Almería tiene más de 30.000 hectáreas de invernadero (aprox.). Cada una empezó con un planteamiento como el de arriba.</p></div>
 </section>
 
 <section id="configurador">
@@ -306,13 +332,13 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--btn)}
       </div>
       <dl class="out">
         <div><dt>Superficie</dt><dd id="o-area">1.200 m²</dd></div>
-        <div><dt>Pies derechos</dt><dd id="o-per">70</dd></div>
-        <div><dt>Pilares</dt><dd id="o-ins">81</dd></div>
+        <div><dt>Postes</dt><dd id="o-per">70</dd></div>
+        <div><dt>Palos</dt><dd id="o-ins">81</dd></div>
         <div><dt>Muertos</dt><dd id="o-muertos">70</dd></div>
         <div><dt>Plástico</dt><dd id="o-film">1.948 m²</dd></div>
         <div class="big"><dt>Días de montaje</dt><dd id="o-days">9</dd></div>
       </dl>
-      <p class="sample">Naves de 6 m y pilares cada 4 m. Medidas, recuentos y días de ejemplo: cada finca se mide.</p>
+      <p class="sample">Naves de 6 m y palos cada 4 m. Medidas, recuentos y días de ejemplo: cada finca se mide.</p>
       <button type="button" class="btn" id="to-quote">Pedir presupuesto con esta configuración</button>
     </form>
     <div id="drag" tabindex="0" aria-label="Vista 3D del invernadero: arrastra o usa las flechas para girarla"><span id="drag-hint">Arrastra para girar</span></div>
@@ -328,7 +354,7 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--btn)}
     <ol class="steps">
       <li><div><h3>Visita y medición</h3><span class="when">Día 1</span><p>Vamos a la finca, medimos y vemos accesos, orientación, suelo y desagües.</p></div><div class="gantt"><i style="--s:0%;--w:3.8%"></i></div></li>
       <li><div><h3>Proyecto y presupuesto</h3><span class="when">Días 2 y 3</span><p>Plano, lista de materiales y precio cerrado por escrito.</p></div><div class="gantt"><i style="--s:3.8%;--w:7.7%"></i></div></li>
-      <li><div><h3>Montaje</h3><span class="when">Días 4 a 24</span><p>Cuadrilla propia: muertos, pies derechos, pilares, alambrado, plástico, bandas, puertas, ventanas y riego.</p></div><div class="gantt"><i style="--s:11.5%;--w:80.8%"></i></div></li>
+      <li><div><h3>Montaje</h3><span class="when">Días 4 a 24</span><p>Cuadrilla propia: cimentación, muertos, esquineros, cercos, postes, raspa y amagado, llaneo, tejer, palos, plástico, bandas, puertas, ventanas y riego.</p></div><div class="gantt"><i style="--s:11.5%;--w:80.8%"></i></div></li>
       <li><div><h3>Puesta en marcha</h3><span class="when">Días 25 y 26</span><p>Probamos riego y ventanas contigo dentro y repasamos cada detalle.</p></div><div class="gantt"><i style="--s:92.3%;--w:7.7%"></i></div></li>
     </ol>
     <p class="sample">Duraciones de ejemplo para una hectárea de raspa y amagado.</p>
@@ -372,7 +398,7 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--btn)}
 <footer class="band foot">
   <div class="wrap">
     <a class="logo" href="#hero"><svg viewBox="0 0 38 26" aria-hidden="true"><path d="M5 24V13.5L12 7.5L19 13.5L26 7.5L33 13.5V24M2 13.5L5 13.5M33 13.5H36M1.5 24H36.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="19" r="3.2" fill="#ff4422"/></svg>INVER FILIP</a>
-    <p>Montaje de invernaderos de raspa y amagado y planos. El montaje que avanza al bajar es un render 3D hecho para esta web. El vídeo del inicio y las fotos de cada paso están generados con IA: ilustran el trabajo, no son fotos de obras reales.</p>
+    <p>Montaje de invernaderos de raspa y amagado y planos. Las fotos de la obra paso a paso, los vídeos de dron y las fotos de detalle están generados con IA: ilustran cómo trabajamos, no son fotos de una obra real.</p>
   </div>
 </footer>
 
@@ -381,15 +407,15 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--btn)}
 <div id="ficha">
   <button type="button" id="f-ph" aria-label="Ver la foto de este paso"><img alt="" decoding="async"><video muted loop playsinline preload="none" aria-hidden="true"></video><i>IA</i></button>
   <div class="f-tx" aria-hidden="true">
-    <p class="f-k"><span class="rec"></span><b id="f-day">DÍA 1</b><span id="f-time" class="tm">07:30</span><span id="f-alt">ALT 18 m</span></p>
-    <p class="f-t" id="f-t">Replanteo</p>
+    <p class="f-k"><span class="rec"></span><b id="f-day">PASO 01 / 15</b><span>OBRA</span></p>
+    <p class="f-t" id="f-t">Estudio y planteamiento</p>
     <p id="f-s"></p>
     <p id="f-n"></p>
   </div>
 </div>
 
 <nav id="rail" aria-label="Etapas del montaje">
-  <a href="#historia" data-i="1">Replanteo</a><a href="#historia" data-i="2">Perímetro</a><a href="#historia" data-i="3">Pilares</a><a href="#historia" data-i="4">Alambrado</a><a href="#historia" data-i="5">Plástico</a><a href="#historia" data-i="6">Ventanas</a><a href="#historia" data-i="7">Riego</a><a href="#historia" data-i="8">Cosecha</a>
+  <a href="#historia" data-i="1">Planteamiento</a><a href="#historia" data-i="2">Cimentación</a><a href="#historia" data-i="3">Muertos</a><a href="#historia" data-i="4">Esquineros</a><a href="#historia" data-i="5">Cercos</a><a href="#historia" data-i="6">Postes</a><a href="#historia" data-i="7">Raspa y amagado</a><a href="#historia" data-i="8">Llaneo</a><a href="#historia" data-i="9">Tejer</a><a href="#historia" data-i="10">Subir con palos</a><a href="#historia" data-i="11">Plástico</a><a href="#historia" data-i="12">Bandas y puertas</a><a href="#historia" data-i="13">Ventanas</a><a href="#historia" data-i="14">Riego</a><a href="#historia" data-i="15">Terminado</a>
 </nav>
 
 <div id="tractor" aria-hidden="true">
@@ -427,7 +453,7 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--btn)}
     <g id="w3"><circle cx="122" cy="104" r="17" fill="#141516"/><circle cx="122" cy="104" r="9.5" fill="url(#tr)"/><path d="M122 95.5V112.5M113.5 104H130.5" stroke="#6b747a" stroke-width="2"/><circle cx="122" cy="104" r="2.6" fill="#3a4045"/></g>
     <g id="w1"><circle cx="316" cy="104" r="17" fill="#141516"/><circle cx="316" cy="104" r="9.5" fill="url(#tr)"/><path d="M316 95.5V112.5M307.5 104H324.5" stroke="#6b747a" stroke-width="2"/><circle cx="316" cy="104" r="2.6" fill="#3a4045"/></g>
   </svg>
-  <div class="sign" id="sign">Día 1 · Replanteo</div>
+  <div class="sign" id="sign">1 · Planteamiento</div>
 </div>
 
 <p id="load" role="status">Cargando el montaje…</p>
@@ -440,16 +466,17 @@ const ease = t => t * t * (3 - 2 * t);
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const QS = new URLSearchParams(location.search), FIXED = QS.has('fixed');
 const fmt = n => Math.round(n).toLocaleString('es-ES');
-const N = 150, CUT = 124;
-// Por fotograma: [x, y] en pantalla (0..1) del invernadero o del nombre, altura de la cámara en m y hora solar.
-const META = /*META*/{"h":[[0.598,0.523,250.0,7.3],[0.597,0.522,242.0,7.32],[0.597,0.521,231.4,7.33],[0.596,0.52,218.8,7.35],[0.596,0.519,204.8,7.37],[0.595,0.517,189.8,7.38],[0.594,0.515,174.3,7.4],[0.593,0.513,158.8,7.42],[0.591,0.511,144.0,7.43],[0.59,0.509,130.2,7.45],[0.588,0.507,118.0,7.47],[0.586,0.504,104.0,7.48],[0.584,0.502,90.2,7.5],[0.581,0.5,76.8,7.52],[0.577,0.498,64.2,7.53],[0.572,0.496,52.5,7.55],[0.567,0.493,42.1,7.57],[0.561,0.491,33.2,7.58],[0.555,0.488,26.0,7.6],[0.551,0.487,22.4,7.64],[0.549,0.486,19.9,7.68],[0.548,0.485,18.2,7.72],[0.548,0.484,17.3,7.76],[0.55,0.484,17.0,7.8],[0.553,0.485,17.1,7.83],[0.556,0.486,17.5,7.87],[0.559,0.487,18.1,7.91],[0.562,0.488,18.7,7.95],[0.564,0.489,19.1,7.99],[0.566,0.491,19.3,8.03],[0.567,0.492,19.0,8.07],[0.567,0.493,18.5,8.11],[0.568,0.495,18.0,8.15],[0.568,0.497,17.6,8.19],[0.568,0.499,17.1,8.22],[0.567,0.502,16.6,8.26],[0.567,0.504,16.1,8.3],[0.567,0.507,15.6,8.34],[0.567,0.51,15.2,8.38],[0.567,0.512,14.7,8.42],[0.566,0.515,14.3,8.46],[0.566,0.517,13.9,8.5],[0.566,0.519,13.6,8.54],[0.566,0.521,13.3,8.58],[0.567,0.523,13.0,8.62],[0.567,0.524,12.7,8.65],[0.568,0.526,12.5,8.69],[0.568,0.527,12.3,8.73],[0.569,0.527,12.1,8.77],[0.569,0.528,12.0,8.81],[0.57,0.529,11.9,8.85],[0.571,0.53,11.9,8.89],[0.572,0.53,11.9,8.93],[0.573,0.531,11.9,8.97],[0.574,0.532,11.9,9.01],[0.575,0.533,11.9,9.04],[0.575,0.534,12.0,9.08],[0.576,0.535,12.1,9.12],[0.576,0.537,12.3,9.16],[0.577,0.538,12.5,9.2],[0.578,0.54,12.8,9.24],[0.578,0.542,13.1,9.28],[0.579,0.543,13.4,9.32],[0.58,0.545,13.7,9.36],[0.58,0.546,14.0,9.4],[0.58,0.548,14.3,9.44],[0.58,0.549,14.5,9.47],[0.58,0.55,14.7,9.51],[0.58,0.551,14.9,9.55],[0.58,0.552,15.0,9.59],[0.579,0.552,15.0,9.63],[0.578,0.552,14.9,9.67],[0.577,0.552,14.8,9.71],[0.576,0.552,14.7,9.75],[0.575,0.551,14.5,9.79],[0.573,0.55,14.2,9.83],[0.572,0.549,14.0,9.86],[0.571,0.548,13.7,9.9],[0.569,0.547,13.4,9.94],[0.568,0.546,13.1,9.98],[0.567,0.544,12.7,10.02],[0.565,0.543,12.4,10.06],[0.564,0.542,12.1,10.1],[0.563,0.54,11.8,10.14],[0.562,0.539,11.5,10.18],[0.561,0.538,11.2,10.22],[0.56,0.537,11.0,10.26],[0.558,0.537,10.7,10.29],[0.557,0.537,10.3,10.33],[0.556,0.538,10.0,10.37],[0.554,0.54,9.7,10.41],[0.552,0.54,9.4,10.45],[0.55,0.54,9.1,10.49],[0.547,0.539,8.8,10.53],[0.545,0.537,8.6,10.57],[0.543,0.533,8.3,10.61],[0.543,0.527,8.0,10.65],[0.545,0.517,7.7,10.68],[0.55,0.503,7.5,10.72],[0.558,0.486,7.3,10.76],[0.571,0.466,7.0,10.8],[0.588,0.444,6.8,10.84],[0.608,0.419,6.6,10.88],[0.63,0.394,6.3,10.92],[0.651,0.37,6.1,10.96],[0.666,0.349,5.8,11.0],[0.669,0.335,5.5,11.04],[0.598,0.346,4.6,11.08],[0.445,0.408,3.5,11.11],[0.436,0.462,2.4,11.15],[0.511,0.476,1.7,11.19],[0.529,0.475,1.6,11.23],[0.545,0.473,1.5,11.27],[0.557,0.47,1.4,11.31],[0.567,0.466,1.4,11.35],[0.574,0.461,1.4,11.39],[0.576,0.455,1.4,11.43],[0.572,0.449,1.4,11.47],[0.563,0.443,1.5,11.5],[0.546,0.436,1.5,11.54],[0.522,0.429,1.5,11.58],[0.492,0.421,1.6,11.62],[0.462,0.411,1.6,11.66],[0.44,0.399,1.6,11.7],[0.595,-0.201,34.0,18.9],[0.56,-0.211,57.0,18.95],[0.541,-0.174,85.2,19.0],[0.532,-0.12,118.0,19.04],[0.529,-0.062,154.7,19.09],[0.53,-0.005,194.8,19.14],[0.532,0.048,237.6,19.19],[0.535,0.098,282.7,19.24],[0.539,0.143,329.3,19.28],[0.543,0.183,377.0,19.33],[0.547,0.218,425.0,19.38],[0.55,0.248,472.9,19.43],[0.553,0.274,520.0,19.48],[0.556,0.295,565.5,19.52],[0.558,0.315,615.3,19.57],[0.561,0.335,668.5,19.62],[0.563,0.356,723.9,19.67],[0.565,0.376,780.5,19.72],[0.566,0.395,837.3,19.76],[0.567,0.414,893.1,19.81],[0.568,0.432,947.0,19.86],[0.569,0.448,997.9,19.91],[0.569,0.463,1044.7,19.96],[0.57,0.476,1086.3,20.0],[0.57,0.487,1121.8,20.05],[0.57,0.496,1150.0,20.1]],"v":[[0.531,0.452,250.0,7.3],[0.531,0.452,242.0,7.32],[0.53,0.451,231.4,7.33],[0.53,0.451,218.8,7.35],[0.529,0.45,204.8,7.37],[0.528,0.45,189.8,7.38],[0.527,0.449,174.3,7.4],[0.525,0.448,158.8,7.42],[0.524,0.448,144.0,7.43],[0.522,0.447,130.2,7.45],[0.52,0.446,118.0,7.47],[0.518,0.445,104.0,7.48],[0.515,0.445,90.2,7.5],[0.512,0.444,76.8,7.52],[0.508,0.443,64.2,7.53],[0.503,0.442,52.5,7.55],[0.497,0.441,42.1,7.57],[0.49,0.441,33.2,7.58],[0.483,0.44,26.0,7.6],[0.479,0.439,22.4,7.64],[0.476,0.439,19.9,7.68],[0.475,0.438,18.2,7.72],[0.476,0.438,17.3,7.76],[0.478,0.438,17.0,7.8],[0.481,0.438,17.1,7.83],[0.484,0.439,17.5,7.87],[0.487,0.439,18.1,7.91],[0.491,0.439,18.7,7.95],[0.493,0.44,19.1,7.99],[0.495,0.44,19.3,8.03],[0.497,0.441,19.0,8.07],[0.497,0.441,18.5,8.11],[0.497,0.442,18.0,8.15],[0.497,0.443,17.6,8.19],[0.497,0.444,17.1,8.22],[0.497,0.444,16.6,8.26],[0.497,0.445,16.1,8.3],[0.497,0.446,15.6,8.34],[0.496,0.447,15.2,8.38],[0.496,0.448,14.7,8.42],[0.496,0.449,14.3,8.46],[0.496,0.45,13.9,8.5],[0.496,0.451,13.6,8.54],[0.496,0.451,13.3,8.58],[0.496,0.452,13.0,8.62],[0.497,0.452,12.7,8.65],[0.497,0.453,12.5,8.69],[0.498,0.453,12.3,8.73],[0.499,0.453,12.1,8.77],[0.499,0.454,12.0,8.81],[0.5,0.454,11.9,8.85],[0.501,0.454,11.9,8.89],[0.502,0.454,11.9,8.93],[0.503,0.455,11.9,8.97],[0.504,0.455,11.9,9.01],[0.505,0.455,11.9,9.04],[0.506,0.456,12.0,9.08],[0.506,0.456,12.1,9.12],[0.507,0.457,12.3,9.16],[0.508,0.457,12.5,9.2],[0.509,0.458,12.8,9.24],[0.509,0.458,13.1,9.28],[0.51,0.459,13.4,9.32],[0.511,0.46,13.7,9.36],[0.511,0.46,14.0,9.4],[0.512,0.461,14.3,9.44],[0.512,0.461,14.5,9.47],[0.512,0.462,14.7,9.51],[0.511,0.462,14.9,9.55],[0.511,0.462,15.0,9.59],[0.51,0.462,15.0,9.63],[0.509,0.462,14.9,9.67],[0.508,0.462,14.8,9.71],[0.507,0.462,14.7,9.75],[0.505,0.462,14.5,9.79],[0.504,0.462,14.2,9.83],[0.502,0.461,14.0,9.86],[0.501,0.461,13.7,9.9],[0.499,0.46,13.4,9.94],[0.498,0.46,13.1,9.98],[0.496,0.459,12.7,10.02],[0.495,0.459,12.4,10.06],[0.494,0.459,12.1,10.1],[0.492,0.458,11.8,10.14],[0.491,0.458,11.5,10.18],[0.49,0.457,11.2,10.22],[0.488,0.457,11.0,10.26],[0.487,0.457,10.7,10.29],[0.486,0.457,10.3,10.33],[0.484,0.457,10.0,10.37],[0.483,0.458,9.7,10.41],[0.48,0.458,9.4,10.45],[0.477,0.458,9.1,10.49],[0.474,0.458,8.8,10.53],[0.472,0.457,8.6,10.57],[0.47,0.455,8.3,10.61],[0.47,0.453,8.0,10.65],[0.472,0.45,7.7,10.68],[0.477,0.445,7.5,10.72],[0.487,0.439,7.3,10.76],[0.501,0.432,7.0,10.8],[0.52,0.424,6.8,10.84],[0.542,0.415,6.6,10.88],[0.567,0.406,6.3,10.92],[0.59,0.398,6.1,10.96],[0.607,0.39,5.8,11.0],[0.611,0.385,5.5,11.04],[0.531,0.389,4.6,11.08],[0.404,0.445,3.5,11.11],[0.395,0.464,2.4,11.15],[0.479,0.469,1.7,11.19],[0.499,0.469,1.6,11.23],[0.516,0.468,1.5,11.27],[0.531,0.467,1.4,11.31],[0.542,0.465,1.4,11.35],[0.549,0.464,1.4,11.39],[0.551,0.462,1.4,11.43],[0.547,0.46,1.4,11.47],[0.537,0.457,1.5,11.5],[0.518,0.455,1.5,11.54],[0.491,0.452,1.5,11.58],[0.458,0.449,1.6,11.62],[0.423,0.446,1.6,11.66],[0.399,0.442,1.6,11.7],[0.519,0.28,34.0,18.9],[0.492,0.277,57.0,18.95],[0.478,0.286,85.2,19.0],[0.472,0.299,118.0,19.04],[0.47,0.312,154.7,19.09],[0.47,0.325,194.8,19.14],[0.472,0.338,237.6,19.19],[0.474,0.35,282.7,19.24],[0.477,0.36,329.3,19.28],[0.48,0.369,377.0,19.33],[0.483,0.378,425.0,19.38],[0.485,0.385,472.9,19.43],[0.488,0.391,520.0,19.48],[0.489,0.395,565.5,19.52],[0.491,0.399,615.3,19.57],[0.493,0.403,668.5,19.62],[0.494,0.407,723.9,19.67],[0.496,0.411,780.5,19.72],[0.497,0.416,837.3,19.76],[0.498,0.421,893.1,19.81],[0.498,0.425,947.0,19.86],[0.499,0.429,997.9,19.91],[0.499,0.433,1044.7,19.96],[0.5,0.437,1086.3,20.0],[0.5,0.44,1121.8,20.05],[0.5,0.442,1150.0,20.1]]}/*FIN*/;
+// 15 fotos de la obra (s00-s14), todas desde la misma toma de dron, y 33 fotogramas del vídeo final (v00-v32),
+// que empieza justo en la última foto.
+const NS = 15, N = 48;
 const HV = window.__hv = { ready: false, frame: 0, target: 0, drawn: -1, set: '', loaded: 0, config: { type: 'raspa', spans: 5, bays: 10, bare: false, crop: true }, counts: {}, cfg3d: 'loading', geometries: () => 0, introDone: false };
 
 // ---------- reproductor de fotogramas ----------
 const cv = $('#film'), ctx = cv.getContext('2d', { alpha: false });
-const FR = { h: { dir: 'frames/h/', w: 1280, h: 720 }, v: { dir: 'frames/v/', w: 648, h: 1152 } };
+const FR = { h: { dir: 'obra/h/', w: 2048, h: 2048 }, v: { dir: 'obra/v/', w: 1440, h: 1440 } };
+const frameUrl = (s, i) => s.dir + (i < NS ? 's' + String(i).padStart(2, '0') : 'v' + String(i - NS).padStart(2, '0')) + '.webp';
 // src: el fichero comprimido (Blob) de cada fotograma; bm: el fotograma ya descomprimido (ImageBitmap).
-// Descomprimir 150 fotogramas a la vez no cabe en la memoria del navegador, que los tira y los vuelve a
+// Descomprimir todos los fotogramas a la vez no cabe en la memoria del navegador, que los tira y los vuelve a
 // descomprimir en el hilo principal al pintarlos (tirones). Por eso se descomprimen fuera del hilo principal
 // solo los WIN de alrededor de la posición actual y se liberan los que quedan lejos.
 for (const k in FR) Object.assign(FR[k], { k, src: new Array(N).fill(null), bm: new Array(N).fill(null), ok: new Uint8Array(N), bad: new Uint8Array(N), dec: new Uint8Array(N), n: 0, busy: 0, dbusy: 0 });
@@ -480,7 +507,7 @@ function pump() {
     const i = pick(); if (i < 0) break;
     const s = S;
     s.src[i] = 1; s.busy++;
-    loadSrc(s.dir + 'f' + String(i).padStart(3, '0') + '.webp').then(src => { s.src[i] = src; s.ok[i] = 1; s.n++; }, () => {
+    loadSrc(frameUrl(s, i)).then(src => { s.src[i] = src; s.ok[i] = 1; s.n++; }, () => {
       s.bad[i] = 1; s.src[i] = null;
       if (i === 0 && !s.n) { s.missing = true; chooseSet(); }
     }).finally(() => { s.busy--; if (s === S) { pump(); decodePump(); } loadUI(); });
@@ -511,34 +538,43 @@ function nearest(i) {
   for (let d = 0; d < N; d++) { if (i - d >= 0 && S.bm[i - d]) return i - d; if (i + d < N && S.bm[i + d]) return i + d; }
   return -1;
 }
-function focal(f) {
-  const M = META[S.k];
-  if (!M || M.length < N) return [.5, .5];
-  const i = clamp(Math.floor(f), 0, N - 1), j = Math.min(N - 1, i + 1), t = f - i;
-  return [clamp(lerp(M[i][0], M[j][0], t), .2, .8), clamp(lerp(M[i][1], M[j][1], t), .2, .8)];
+// punto de la foto que queda en el centro de la pantalla: el centro de la parcela
+const FX = .5, FY = .56;
+function zoomAt(f) {
+  // la cámara se acerca poco a poco mientras avanza la obra y se abre al terminar, justo donde empieza el vídeo
+  const zmax = innerWidth / innerHeight < .8 ? .06 : .14;
+  if (f <= NS - 2) return 1 + zmax * ease(clamp(f / (NS - 2)));
+  if (f <= NS - 1) return 1 + zmax * (1 - ease(f - (NS - 2)));
+  return 1;
 }
 function sizeCanvas() {
   // el fotograma no tiene más detalle que su resolución: un lienzo más grande solo cuesta tiempo,
   // así que se pinta a esa resolución y el navegador lo escala en la GPU
+  // y como mucho unos 2 Mpx: cada paso de scroll repinta la foto con su zoom
   const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
-  const k = S ? Math.min(d, 1 / Math.max(r.width / S.w, r.height / S.h)) : 1;
+  const k = S ? Math.min(d, 1 / Math.max(r.width / S.w, r.height / S.h), Math.sqrt(2e6 / Math.max(1, r.width * r.height))) : 1;
   const w = Math.max(1, Math.round(r.width * k)), h = Math.max(1, Math.round(r.height * k));
   if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; lastKey = ''; ctx.imageSmoothingQuality = 'high'; }
+}
+function paint(bm, z, alpha) {
+  const W = cv.width, H = cv.height, bw = bm.width, bh = bm.height;
+  const sc = Math.max(W / bw, H / bh) * z, w = bw * sc, h = bh * sc;
+  const x = clamp(W * .5 - FX * w, W - w, 0), y = clamp(H * .5 - FY * h, H - h, 0);
+  ctx.globalAlpha = alpha; ctx.drawImage(bm, x, y, w, h);
 }
 function draw(f) {
   const i0 = clamp(Math.floor(f), 0, N - 1), t = f - i0, a = nearest(i0);
   if (a < 0) return false;
   let b = -1, bt = 0;
   if (a === i0 && t > .004 && i0 + 1 < N && S.bm[i0 + 1]) { b = i0 + 1; bt = t; }
-  const key = S.k + a + ',' + b + ',' + (b >= 0 ? bt.toFixed(3) : '') + ',' + cv.width + 'x' + cv.height;
+  const z = zoomAt(f);
+  const key = S.k + a + ',' + b + ',' + (b >= 0 ? bt.toFixed(3) : '') + ',' + z.toFixed(4) + ',' + cv.width + 'x' + cv.height;
   if (key === lastKey) return true;
   lastKey = key;
-  const W = cv.width, H = cv.height, sc = Math.max(W / S.w, H / S.h), w = S.w * sc, h = S.h * sc;
-  const [fx, fy] = focal(f), ax = S.k === 'h' && innerWidth > 860 ? .58 : .5;
-  const x = clamp(W * ax - fx * w, W - w, 0), y = clamp(H * .5 - fy * h, H - h, 0);
-  ctx.globalAlpha = 1; ctx.drawImage(S.bm[a], x, y, w, h);
-  if (b >= 0) { ctx.globalAlpha = bt; ctx.drawImage(S.bm[b], x, y, w, h); ctx.globalAlpha = 1; }
-  HV.drawn = b >= 0 ? a + bt : a;
+  paint(S.bm[a], z, 1);
+  if (b >= 0) paint(S.bm[b], z, bt);
+  ctx.globalAlpha = 1;
+  HV.drawn = b >= 0 ? a + bt : a; HV.zoom = z;
   return true;
 }
 
@@ -551,8 +587,10 @@ function targetFrame() {
   const y = scrollY, vh = innerHeight, an = vh * (innerWidth <= 860 ? .9 : .5); let f = 0;
   blocks.forEach((b, i) => {
     b.l = i === 0 ? clamp(y / Math.max(1, blocks[1].top - an)) : clamp((y + an - b.top) / b.h);
+    // cada paso se queda quieto la primera mitad y en la segunda se funde con el siguiente;
+    // en la vista aérea el vídeo avanza fotograma a fotograma con el scroll
     if (i === 0) f = lerp(b.a, b.b, b.l);
-    else if (b.l > 0) f = b === aer ? (b.l < .1 ? CUT - 1 + ease(b.l / .1) : lerp(CUT, N - 1, clamp((b.l - .1) / .75))) : lerp(b.a, b.b, b.l);
+    else if (b.l > 0) f = b === aer ? lerp(b.a, b.b, clamp((b.l - .04) / .8)) : lerp(b.a, b.b, ease(clamp((b.l - .5) / .5)));
   });
   return f;
 }
@@ -577,10 +615,10 @@ railA.forEach(a => a.addEventListener('click', e => {
   e.preventDefault(); const b = blocks[+a.dataset.i];
   scrollTo({ top: b.top - innerHeight * (innerWidth <= 860 ? .9 : .5) + b.h * .9, behavior: RM ? 'auto' : 'smooth' });
 }));
-// ficha compacta: día, hora, altura, título, una línea y la foto del paso
-const ficha = $('#ficha'), fiDay = $('#f-day'), fiTime = $('#f-time'), fiAlt = $('#f-alt'), fiTitle = $('#f-t'), fiShort = $('#f-s'), fiSpec = $('#f-n'), fiPh = $('#f-ph'), fiImg = $('#f-ph img'), fiVid = $('#f-ph video');
+// ficha compacta: número de paso, título, una línea y la foto de detalle del paso (si la tiene)
+const ficha = $('#ficha'), fiDay = $('#f-day'), fiTitle = $('#f-t'), fiShort = $('#f-s'), fiSpec = $('#f-n'), fiPh = $('#f-ph'), fiImg = $('#f-ph img'), fiVid = $('#f-ph video');
 const caps = [...stagesB, aer].map(b => {
-  const c = b.el.querySelector('.cap'), ph = c.querySelector('.ph'), sp = c.querySelector('.spec');
+  const c = b.el.querySelector('.cap'), ph = c.querySelector(':scope > .ph'), sp = c.querySelector('.spec');
   return { day: b.day, title: c.querySelector('h2').textContent, short: b.el.dataset.short || '', spec: sp ? sp.innerHTML : '', img: ph ? ph.getAttribute('href') : '', alt: ph ? ph.dataset.alt : '', video: ph ? ph.dataset.video || '' : '' };
 });
 let fiI = -1, fiTimer = 0;
@@ -592,7 +630,6 @@ function fichaVideo(play) {
   if (fiVid.paused) fiVid.play().catch(() => {});
 }
 function fichaUpdate(f) {
-  const M = META[S.k], m = M && M[clamp(Math.round(f), 0, N - 1)];
   const on = stagesB[0].l > 0 && aer.l < .97;
   if (ficha.classList.contains('on') !== on) { ficha.classList.toggle('on', on); fichaVideo(on); }
   if (!on) return;
@@ -603,18 +640,13 @@ function fichaUpdate(f) {
     const c = caps[i], put = () => {
       fiDay.textContent = c.day; fiTitle.textContent = c.title; fiShort.textContent = c.short;
       fiSpec.innerHTML = c.spec; fiSpec.hidden = !c.spec;
-      fiImg.src = c.img; fiImg.alt = c.alt; fiPh.setAttribute('aria-label', 'Ver foto del paso: ' + c.alt);
+      ficha.classList.toggle('noph', !c.img);
+      if (c.img) { fiImg.src = c.img; fiImg.alt = c.alt; fiPh.setAttribute('aria-label', 'Ver foto del paso: ' + c.alt); }
       fichaVideo(true); ficha.classList.remove('sw');
     };
     clearTimeout(fiTimer);
     if (first || RM) put(); else { ficha.classList.add('sw'); fiTimer = setTimeout(put, 160); }
   }
-  if (!m) return;
-  const hh = Math.floor(m[3]), mm = Math.floor((m[3] - hh) * 60);
-  const t = String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
-  const alt = 'ALT ' + (m[2] < 100 ? m[2].toFixed(1).replace('.', ',') : fmt(m[2])) + ' m';
-  if (fiTime.textContent !== t) fiTime.textContent = t;
-  if (fiAlt.textContent !== alt) fiAlt.textContent = alt;
 }
 
 // ---------- configurador: medidas y recuentos ----------
@@ -642,9 +674,6 @@ function counts(c) {
   const area = W * L;
   return { W, L, area, per, muertos: per, ins: (2 * c.spans - 1) * (c.bays - 1), cover, walls, film: cover + walls, days: Math.ceil(2.8 + 5.5 * Math.sqrt(area / 1000)) };
 }
-// los números de la historia son los del invernadero del render: 5 naves y 40 m de largo
-const STORY = counts({ type: 'raspa', spans: 5, bays: 10 });
-$$('[data-c]').forEach(el => { el.textContent = fmt(STORY[el.dataset.c]); });
 
 const form = $('#cfgform');
 let lastCfg = '', g3 = null;
@@ -893,7 +922,8 @@ quote.addEventListener('submit', e => { e.preventDefault(); if (!quote.reportVal
 quote.addEventListener('input', () => { $('#sent').hidden = true; });
 
 // ---------- vídeo del inicio y fotos de cada paso ----------
-const hvid = $('#herovid'), vtag = $('#vtag');
+const hvid = $('#herovid'), vtag = $('#vtag'), heroIn = $('.hero-in');
+let hOp = -1;
 let vOp = -1, vSrc = '';
 const VEXT = hvid.canPlayType('video/mp4; codecs="avc1.640028"') ? '.mp4' : '.webm';
 function heroVideoSrc() {
@@ -904,7 +934,10 @@ function heroVideoSrc() {
   if (!RM && vOp !== 0) hvid.play().catch(() => {});
 }
 function heroVideo() {
-  // el vídeo tapa el render al principio y se funde con él al empezar a bajar
+  // el texto del inicio se va al bajar, para que no tape la obra
+  const t = 1 - clamp((scrollY - innerHeight * .3) / (innerHeight * .5));
+  if (t !== hOp) { hOp = t; heroIn.style.opacity = t; heroIn.style.visibility = t > 0 ? '' : 'hidden'; }
+  // el vídeo tapa la obra al principio y se funde con ella al empezar a bajar
   const o = 1 - clamp((scrollY - innerHeight * .1) / (innerHeight * .5));
   if (o === vOp) return;
   vOp = o; HV.video = o;

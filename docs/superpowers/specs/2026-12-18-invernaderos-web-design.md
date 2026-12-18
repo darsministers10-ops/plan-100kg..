@@ -125,3 +125,24 @@ Medido con Playwright haciendo scroll por la historia (antes → después):
   y sin JS. En móvil el título del inicio va abajo para que se vea el vídeo.
 - La prueba de humo sirve la página por http (como en producción) y comprueba tamaño del lienzo, parte de
   pantalla tapada y memoria acotada.
+
+## v4: la obra paso a paso con fotos de dron (Higgsfield)
+
+El render de Blender no llegaba al realismo de los vídeos de referencia y el orden de la obra no era el de
+Inver Filip. La historia se rehace en el orden que dio el dueño: estudio y planteamiento, cimentación,
+muertos, esquineros, cercos, postes, raspa y amagado, llaneo, tejer, palos (subir el invernadero),
+plástico, bandas y puertas, ventanas, riego y terminado. "Llanear y tejer", que el dueño nombró aparte,
+queda dentro de llaneo y tejer hasta que diga si es otro paso.
+
+- Una toma de dron de una finca vacía en el Campo de Dalías (nano_banana_3, 2048×2048) y cada paso como
+  edición de la foto anterior, pidiendo que no cambie nada más. La correlación de fase entre fotos da 0 px
+  de desplazamiento: los fundidos entre pasos casan sin saltos.
+- Final: vídeo MAGI-2 de 5 s que empieza en la foto del invernadero terminado y se eleva sobre el mar de
+  plástico. Su primer fotograma coincide con la foto (diferencia media 6/255, 0 px de desplazamiento).
+- Coste: 15 fotos × 0,75 + 12,5 del vídeo = 23,75 créditos; quedan 5,5.
+- Web: `web/obra/h` (fotos 2048, vídeo 1440; 14 MB) y `web/obra/v` (fotos 1440, vídeo 900; 7,4 MB) para
+  pantallas verticales. 15 fotos (s00-s14) + 33 fotogramas del vídeo (v00-v32) = 48 fotogramas en el mismo
+  reproductor de antes. Cada paso se queda quieto la primera mitad de su tramo y se funde con el siguiente
+  en la segunda. Zoom lento (hasta ×1,14 en escritorio, ×1,06 en móvil) que se abre del todo al terminar,
+  justo donde empieza el vídeo. Lienzo limitado a unos 2 Mpx.
+- Se quitan `web/frames` (Blender). `render/` queda como historia del proyecto; `pack.py` ya no aplica.
