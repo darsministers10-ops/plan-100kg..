@@ -16,15 +16,15 @@ const threeSrc = process.env.THREE_PATH ? readFileSync(process.env.THREE_PATH) :
 let failed = 0;
 const ok = (cond, msg) => { console.log((cond ? 'PASS ' : 'FAIL ') + msg); if (!cond) failed++; };
 
-async function open(browser, viewport) {
-  const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1 });
+async function open(browser, viewport, noThree = false) {
+  const ctx = await browser.newContext({ viewport, deviceScaleFactor: 1, ignoreHTTPSErrors: true });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', e => errors.push(String(e)));
   await page.route('**/*', r => {
     const u = r.request().url();
-    if (u.includes('three@0.160.0/build/three.min.js') && threeSrc) return r.fulfill({ body: threeSrc, contentType: 'text/javascript' });
-    if (u.startsWith('file:')) return r.continue();
+    if (u.includes('three@0.160.0/build/three.min.js') && threeSrc && !noThree) return r.fulfill({ body: threeSrc, contentType: 'text/javascript' });
+    if (u.startsWith('file:') || (process.env.FONTS && /fonts\.(googleapis|gstatic)\.com/.test(u))) return r.continue();
     return r.abort();
   });
   await page.goto(pageUrl);
@@ -38,21 +38,31 @@ const scrollTo = async (page, sel, frac = 0) => {
     const top = el.getBoundingClientRect().top + scrollY;
     scrollTo(0, top + el.offsetHeight * f);
   }, [sel, frac]);
-  await page.waitForTimeout(1600);
+  await page.waitForTimeout(400);
+  await page.waitForFunction(() => Math.abs(window.__hv.journey - window.__hv.target) < 0.003, null, { timeout: 20000 }).catch(() => console.log('  (la cámara no llegó del todo)'));
+  await page.waitForTimeout(600);
 };
 
-const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
+const browser = await chromium.launch({ proxy: process.env.FONTS && process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY } : undefined, args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
 try {
   const { page, errors, ctx } = await open(browser, { width: 1280, height: 800 });
   ok(await page.evaluate(() => window.__hv.ready === true), 'escena lista');
   const s0 = await page.evaluate(() => ({ ...window.__hv.stages }));
-  ok(s0.posts === 0, 'arriba del todo no hay pilares (posts=' + s0.posts + ')');
+  ok(s0.posts === 1 && s0.lift === 0, 'arriba del todo el invernadero está montado (posts=' + s0.posts + ', lift=' + s0.lift + ')');
   await page.screenshot({ path: path.join(shots, 'd0-hero.png') });
+  await scrollTo(page, '#hero', 0.35);
+  await page.screenshot({ path: path.join(shots, 'd0b-vuela.png') });
+  await scrollTo(page, '#historia', 0.02);
+  const s1 = await page.evaluate(() => ({ ...window.__hv.stages }));
+  ok(s1.lift === 0 && s1.posts === 0, 'al empezar la historia el terreno está vacío (lift=' + s1.lift + ', posts=' + s1.posts + ')');
+  await page.screenshot({ path: path.join(shots, 'd0c-replanteo.png') });
 
-  for (const [f, name] of [[0.18, 'd1-pilares'], [0.32, 'd2-arcos'], [0.48, 'd3-plastico'], [0.62, 'd4-riego'], [0.78, 'd5-cosecha']]) {
+  for (const [f, name] of [[0.18, 'd1-pilares'], [0.32, 'd2-arcos'], [0.48, 'd3-plastico'], [0.6, 'd4-riego'], [0.74, 'd5-plantas'], [0.9, 'd5b-cosecha']]) {
     await scrollTo(page, '#historia', f);
     await page.screenshot({ path: path.join(shots, name + '.png') });
   }
+  await scrollTo(page, '#aerea', 0.25);
+  await page.screenshot({ path: path.join(shots, 'd6a-aerea.png') });
   await scrollTo(page, '#aerea', 0.6);
   await page.screenshot({ path: path.join(shots, 'd6-aerea.png') });
   const sEnd = await page.evaluate(() => ({ ...window.__hv.stages }));
@@ -98,10 +108,19 @@ try {
   await m.page.screenshot({ path: path.join(shots, 'm0-hero.png') });
   await scrollTo(m.page, '#historia', 0.48);
   await m.page.screenshot({ path: path.join(shots, 'm1-plastico.png') });
+  await scrollTo(m.page, '#aerea', 0.6);
+  await m.page.screenshot({ path: path.join(shots, 'm3-aerea.png') });
   await scrollTo(m.page, '#configurador', 0);
   await m.page.screenshot({ path: path.join(shots, 'm2-config.png') });
   ok(m.errors.length === 0, 'móvil sin errores de script ' + m.errors.join(' | '));
   await m.ctx.close();
+
+  const n = await open(browser, { width: 1280, height: 800 }, true);
+  ok(await n.page.evaluate(() => document.body.classList.contains('nogl')), 'sin 3D: la página entra en modo sin WebGL');
+  await n.page.click('label[for=t-raspa]');
+  ok((await n.page.textContent('#o-posts')).trim() === '90', 'sin 3D: el configurador sigue contando');
+  ok(n.errors.length === 0, 'sin 3D: sin errores de script ' + n.errors.join(' | '));
+  await n.ctx.close();
 } finally {
   await browser.close();
 }
