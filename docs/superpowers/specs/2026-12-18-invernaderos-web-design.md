@@ -109,3 +109,19 @@ pies derechos cada 2 m inclinados 1,35 m hacia fuera con vientos a muertos.
   explica: ilustran el trabajo, no son fotos de obras reales. La foto de cosecha se
   repitió porque la primera salió con arcos (semiarco), que no se monta.
 - Gasto: 10 imágenes (8,25 créditos), vídeo de inicio 20 y clip del plástico 12,5: 40,75 de 70.
+
+### v3.2: fluidez y menos texto encima (queja: "va como una mierda" y "el texto acapara la simulación")
+Medido con Playwright haciendo scroll por la historia (antes → después):
+- El lienzo se pintaba a la densidad de la pantalla (2880×1800 en un portátil retina) con fotogramas de
+  1280×720: 5 Mpx por fotograma sin ganar detalle. Ahora el lienzo no pasa de la resolución del fotograma
+  y el navegador lo escala en la GPU. Escritorio: 70 → 26 ms por fotograma, tareas largas 334 → 0.
+- En móvil el navegador descartaba los fotogramas descomprimidos (150 × 3,7 MB no caben) y los volvía a
+  descomprimir en el hilo principal al pintarlos: 69 descompresiones de hasta 93 ms en un scroll. Ahora se
+  bajan como Blob y se descomprimen con `createImageBitmap` fuera del hilo principal, solo una ventana de
+  ±10 fotogramas alrededor de la posición actual (`HV.decoded`). Desde file:// cae a `<img>`.
+- Las fichas grandes tapaban el 84-87 % de la pantalla en móvil. Ahora hay una sola ficha compacta fija
+  (día, hora, altura, título, una línea, dato y foto de IA que se amplía): 18-20 % en móvil, 12-15 % en
+  escritorio, contando la barra de arriba. Los textos largos siguen en la página para lectores de pantalla
+  y sin JS. En móvil el título del inicio va abajo para que se vea el vídeo.
+- La prueba de humo sirve la página por http (como en producción) y comprueba tamaño del lienzo, parte de
+  pantalla tapada y memoria acotada.

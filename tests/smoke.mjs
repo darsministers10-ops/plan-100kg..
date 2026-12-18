@@ -1,15 +1,35 @@
 // Prueba de humo de web/index.html (INVER FILIP) con Playwright.
 // Uso: node tests/smoke.mjs [carpeta-capturas]
+// La página se sirve por http desde aquí mismo, como en producción: desde file:// no se puede usar fetch
+// y el reproductor caería a su modo de vista previa.
 // DEPS apunta a una carpeta con three descomprimido (three-0.160.0/package/...), porque el CDN puede no
 // estar accesible aquí. FONTS=1 deja pasar las fuentes de Google por el proxy.
 import { createRequire } from 'node:module';
-import { readFileSync, mkdirSync, existsSync } from 'node:fs';
+import http from 'node:http';
+import { readFileSync, mkdirSync, existsSync, statSync, createReadStream } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const pageUrl = pathToFileURL(path.join(root, 'web/index.html')).href + '?fixed';
+const web = path.join(root, 'web');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.webp': 'image/webp', '.mp4': 'video/mp4', '.webm': 'video/webm', '.js': 'text/javascript' };
+const server = http.createServer((req, res) => {
+  const f = path.join(web, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  let st; try { st = f.startsWith(web) && statSync(f); } catch { st = null; }
+  if (!st || !st.isFile()) { res.writeHead(404); return res.end(); }
+  const type = TYPES[path.extname(f)] || 'application/octet-stream', m = /bytes=(\d*)-(\d*)/.exec(req.headers.range || '');
+  if (m) {
+    const a = m[1] ? +m[1] : 0, b = m[2] ? Math.min(+m[2], st.size - 1) : st.size - 1;
+    res.writeHead(206, { 'content-type': type, 'content-range': `bytes ${a}-${b}/${st.size}`, 'accept-ranges': 'bytes', 'content-length': b - a + 1 });
+    return createReadStream(f, { start: a, end: b }).pipe(res);
+  }
+  res.writeHead(200, { 'content-type': type, 'content-length': st.size, 'accept-ranges': 'bytes' });
+  createReadStream(f).pipe(res);
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const origin = 'http://127.0.0.1:' + server.address().port;
+const pageUrl = origin + '/index.html?fixed';
 const shots = process.argv[2] || path.join(root, '.shots');
 mkdirSync(shots, { recursive: true });
 const DEPS = process.env.DEPS;
@@ -31,7 +51,7 @@ async function open(browser, viewport, { block3 = false, js = true } = {}) {
       const f = path.join(DEPS, 'three-0.160.0', 'package', m[1]);
       if (existsSync(f)) return r.fulfill({ body: readFileSync(f), contentType: 'text/javascript', headers: { 'access-control-allow-origin': '*' } });
     }
-    if (u.startsWith('file:') || (process.env.FONTS && /fonts\.(googleapis|gstatic)\.com/.test(u))) return r.continue();
+    if (u.startsWith(origin) || (process.env.FONTS && /fonts\.(googleapis|gstatic)\.com/.test(u))) return r.continue();
     return r.abort();
   });
   await page.goto(pageUrl);
@@ -51,6 +71,18 @@ const scrollTo = async (page, sel, frac = 0) => {
   await page.waitForTimeout(400);
   return page.evaluate(() => ({ frame: window.__hv.frame, drawn: window.__hv.drawn }));
 };
+// parte de la pantalla (%) que tapan la ficha, la barra de arriba y la etiqueta de IA
+const covered = page => page.evaluate(() => {
+  const vw = innerWidth, vh = innerHeight; let a = 0;
+  for (const e of document.querySelectorAll('#ficha,.nav,#vtag')) {
+    const st = getComputedStyle(e); if (st.display === 'none' || st.visibility === 'hidden' || +st.opacity === 0) continue;
+    const r = e.getBoundingClientRect();
+    a += Math.max(0, Math.min(vw, r.right) - Math.max(0, r.left)) * Math.max(0, Math.min(vh, r.bottom) - Math.max(0, r.top));
+  }
+  return Math.round(a / (vw * vh) * 100);
+});
+// el lienzo no debe tener más píxeles que el fotograma que pinta: el navegador lo escala gratis
+const canvasOk = page => page.evaluate(() => { const c = document.getElementById('film'), w = window.__hv.set === 'v' ? 648 * 1152 : 1280 * 720; return { ok: c.width * c.height <= w * 1.02, px: c.width + '×' + c.height }; });
 // fórmulas del configurador, iguales que en la página
 const SPAN = 6, BAY = 4;
 const per = (s, b) => 2 * (Math.floor(b * BAY / 2) + 1) + 2 * (Math.floor(s * SPAN / 2) - 1);
@@ -61,8 +93,12 @@ try {
   // ---- escritorio ----
   const { page, errors, ctx } = await open(browser, { width: 1280, height: 800 });
   ok(await page.evaluate(() => window.__hv.set === 'h' && window.__hv.drawn >= 0), 'escritorio: fotogramas horizontales y primer fotograma pintado');
+  let cz = await canvasOk(page);
+  ok(cz.ok, 'escritorio: el lienzo no pasa de la resolución del fotograma (' + cz.px + ')');
   await allLoaded(page);
   ok(await page.evaluate(n => window.__hv.loaded === n, N), 'cargan los ' + N + ' fotogramas (' + await page.evaluate(() => window.__hv.loaded) + ')');
+  const dec = await page.evaluate(() => window.__hv.decoded);
+  ok(dec > 0 && dec <= 2 * 10 * 2 + 2, 'solo una ventana de fotogramas descomprimidos en memoria (' + dec + ')');
   ok(await page.evaluate(() => document.querySelectorAll('[data-c]')[0].textContent.replace(/\D/g, '') === '1200'), 'la historia enseña los números del invernadero del render');
   const vid = await page.waitForFunction(() => { const v = document.getElementById('herovid'); return v.readyState >= 2 && { src: v.currentSrc, o: window.__hv.video }; }, null, { timeout: 20000 }).then(h => h.jsonValue()).catch(() => null);
   ok(vid && /video\/hero-h\.(mp4|webm)$/.test(vid.src) && vid.o === 1, 'vídeo del inicio cargado y visible (' + (vid && vid.src.split('/').pop()) + ')');
@@ -76,21 +112,24 @@ try {
   for (const [f, a, b, name] of stops) {
     r = await scrollTo(page, '#historia', f);
     ok(r.frame >= a && r.frame <= b, `${name}: fotograma ${r.frame.toFixed(1)} entre ${a} y ${b}`);
-    if (name === 'd6-plastico') await page.waitForFunction(() => document.querySelector('.stage.in .ph video.on'), null, { timeout: 15000 }).catch(() => {});
+    if (name === 'd6-plastico') await page.waitForFunction(() => document.querySelector('#f-ph video.on'), null, { timeout: 15000 }).catch(() => {});
     await page.waitForTimeout(700);
+    const fi = await page.evaluate(() => ({ t: document.getElementById('f-t').textContent, img: document.querySelector('#f-ph img').complete && document.querySelector('#f-ph img').naturalWidth > 0 }));
+    ok(fi.img && fi.t.length > 2, `${name}: ficha "${fi.t}" con su foto`);
+    if (name === 'd6-plastico') ok(await page.evaluate(() => !!document.querySelector('#f-ph video.on')), 'la ficha del plástico enseña el vídeo');
+    const cv = await covered(page);
+    ok(cv <= 15, `${name}: el texto tapa el ${cv} % de la pantalla`);
     await page.screenshot({ path: path.join(shots, name + '.png') });
   }
-  ok(await page.evaluate(() => [...document.querySelectorAll('.ph img')].every(i => i.complete && i.naturalWidth > 0)), 'cargan las 8 fotos de los pasos');
-  ok(await page.evaluate(() => !!document.querySelector('.ph video.on')), 'la polaroid del plástico se mueve');
   await scrollTo(page, '#historia', 0.04);
   await page.waitForTimeout(800);
-  await page.click('.stage.in .ph >> nth=0');
+  await page.click('#f-ph');
   await page.waitForFunction(() => { const i = document.getElementById('lb-img'); return document.getElementById('lb').open && i.complete && i.naturalWidth > 0; }, null, { timeout: 10000 }).catch(() => {});
   ok(await page.evaluate(() => document.getElementById('lb').open && /IA/.test(document.getElementById('lb-cap').textContent)), 'la foto se amplía con su aviso de IA');
   await page.screenshot({ path: path.join(shots, 'd2b-foto.png') });
   await page.keyboard.press('Escape');
   ok(await page.evaluate(() => !document.getElementById('lb').open), 'Escape cierra la foto');
-  ok(await page.evaluate(() => document.getElementById('hud').classList.contains('on')), 'HUD visible durante la historia');
+  ok(await page.evaluate(() => document.getElementById('ficha').classList.contains('on')), 'ficha visible durante la historia');
   r = await scrollTo(page, '#aerea', 0.5);
   ok(r.frame >= 124, 'vista aérea tras el corte (fotograma ' + r.frame.toFixed(1) + ')');
   await page.screenshot({ path: path.join(shots, 'd10-aerea.png') });
@@ -144,8 +183,13 @@ try {
   ok(await m.page.evaluate(() => /video\/hero-v\./.test(document.getElementById('herovid').src)), 'móvil: vídeo del inicio en vertical');
   await m.page.waitForTimeout(2500);
   await m.page.screenshot({ path: path.join(shots, 'm0-hero.png') });
-  for (const [f, name] of [[0.08, 'm1-replanteo'], [0.56, 'm2-plastico'], [0.92, 'm3-cosecha']]) {
+  cz = await canvasOk(m.page);
+  ok(cz.ok, 'móvil: el lienzo no pasa de la resolución del fotograma (' + cz.px + ')');
+  for (const [f, name] of [[0.08, 'm1-replanteo'], [0.3, 'm1b-pilares'], [0.56, 'm2-plastico'], [0.92, 'm3-cosecha']]) {
     await scrollTo(m.page, '#historia', f);
+    await m.page.waitForTimeout(500);
+    const cv = await covered(m.page);
+    ok(cv <= 35, `móvil ${name}: el texto tapa el ${cv} % de la pantalla`);
     await m.page.screenshot({ path: path.join(shots, name + '.png') });
   }
   await scrollTo(m.page, '#aerea', 0.92);
@@ -179,6 +223,7 @@ try {
   await s.ctx.close();
 } finally {
   await browser.close();
+  server.close();
 }
 console.log(failed ? `${failed} fallos` : 'todo OK');
 process.exit(failed ? 1 : 0);
