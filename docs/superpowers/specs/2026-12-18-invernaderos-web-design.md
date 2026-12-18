@@ -64,3 +64,32 @@ costaría unos 35 créditos), así que el salto de realismo se hace en el propio
 - Respaldo: si no carga el posproceso, render simple con niebla; si no carga Three.js,
   página sin 3D. Calidad adaptable (baja resolución y quita AO si va lento); `?fixed`
   la fija y `?fx=0` quita el posproceso.
+
+## v3: INVER FILIP, invernaderos tipo Almería y render fotorrealista
+Petición: "no monto de semiarco sino normales", "que se vea realista como en los vídeos",
+"que se llame Inver Filip". Interpretación: fuera multitúnel y cristal; se montan
+invernaderos de **raspa y amagado** y **planos (parral)**. Medidas de ejemplo, a
+confirmar: naves de 6 m, pilares cada 4 m, raspa 4,2 m, amagado 3 m, banda 2,9 m,
+pies derechos cada 2 m inclinados 1,35 m hacia fuera con vientos a muertos.
+
+- La historia ya no se calcula en el navegador: es una secuencia de 150 fotogramas
+  renderizados con Blender (Cycles, `render/escena.py`) y empaquetados en WebP
+  (`render/pack.py`). La web los pinta en un lienzo a pantalla completa según el scroll,
+  fundiendo cada fotograma con el siguiente. Hay dos juegos: horizontal 1280×720 y
+  vertical 648×1152 para móvil (mismo campo horizontal, el invernadero en la mitad de
+  arriba para dejar la ficha abajo).
+- Guion (fotogramas): llegada aérea 0-18, replanteo 18-30, muertos y perímetro 30-44,
+  pilares 44-56, alambrado 56-70, plástico 70-86, bandas y ventanas 86-96, riego 96-106,
+  plantación y cosecha 106-123 (dentro del invernadero), corte con fundido y vista aérea
+  al atardecer 124-149 en la que los invernaderos forman el nombre INVER FILIP.
+- Carga progresiva: primero el fotograma 0, luego uno de cada 18, 6, 3 y el resto, con
+  prioridad a los que rodean la posición actual. Sin JS cada etapa enseña su fotograma
+  de fondo.
+- Los números de las fichas (pies derechos, muertos, pilares, m² de cubierta y banda)
+  salen de las mismas fórmulas que el configurador, para el invernadero del render
+  (5 naves, 30 × 40 m).
+- Configurador: Three.js solo aquí, con cielo físico como entorno, sombras, mar de
+  plástico alrededor, pies derechos inclinados con vientos y muertos, malla de alambre
+  ("Ver estructura"), bandas con puerta y cultivo. Si no carga Three.js, imagen fija y
+  los recuentos siguen funcionando.
+- Higgsfield sigue con 0 créditos: no hay vídeo de IA en esta versión.
