@@ -28,7 +28,9 @@ a{color:inherit}
 .sample{font-size:14px;color:var(--soft);margin:0}
 
 #film{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;display:block;background:var(--sand)}
-html:not(.js) #film,html:not(.js) #hud,html:not(.js) #rail,html:not(.js) #tractor,html:not(.js) #load{display:none}
+#herovid{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;object-fit:cover;object-position:46% 50%;z-index:-1;pointer-events:none;background:#9aa7ad}
+#vtag{position:fixed;left:max(4vw,16px);bottom:14px;z-index:3;margin:0;padding:6px 12px;border-radius:99px;background:rgba(8,14,10,.55);color:#fff;font:600 12px/1.2 var(--body);letter-spacing:.03em;pointer-events:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+html:not(.js) #film,html:not(.js) #hud,html:not(.js) #rail,html:not(.js) #tractor,html:not(.js) #load,html:not(.js) #herovid,html:not(.js) #vtag{display:none}
 
 .nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:12px;padding:8px max(4vw,16px);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .logo{display:inline-flex;align-items:center;gap:9px;font:900 26px/1 var(--disp);letter-spacing:.01em;text-decoration:none;color:var(--ink);min-height:44px;white-space:nowrap}
@@ -45,7 +47,7 @@ html:not(.js) #film,html:not(.js) #hud,html:not(.js) #rail,html:not(.js) #tracto
 @media(max-width:440px){.nav .long{display:none}.nav .short{display:inline}.nav .logo{font-size:23px;gap:7px}.nav .logo svg{width:32px}}
 
 #hero{height:190svh;position:relative;overflow-x:clip}
-html:not(.js) #hero{height:auto;background:#5d6c74 url(frames/h/f004.webp) center/cover}
+html:not(.js) #hero{height:auto;background:#5d6c74 url(fotos/aerea.webp) center/cover}
 .hero-in::before{content:"";position:absolute;inset:0 -40vw 0 -10vw;z-index:-1;background:linear-gradient(90deg,rgba(8,16,12,.66),rgba(8,16,12,.36) 42%,rgba(8,16,12,0) 72%);pointer-events:none}
 .hero-in{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:96px max(5vw,16px) 56px;max-width:980px;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.3)}
 .kicker{margin:0;font:800 clamp(18px,1.8vw,24px)/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;color:#ffd9cf}
@@ -61,6 +63,7 @@ html:not(.js) #hero{height:auto;background:#5d6c74 url(frames/h/f004.webp) cente
 .hint{font-weight:600;margin:0}
 @media(max-width:860px){.hero-in{justify-content:flex-start;padding-top:88px;gap:16px}.hero-in::before{inset:0 -16px;background:linear-gradient(rgba(8,16,12,.7),rgba(8,16,12,.42) 48%,rgba(8,16,12,0) 70%)}}
 
+#historia{overflow-x:clip}
 .stage{height:var(--h,125svh);padding:0 max(5vw,16px)}
 html:not(.js) .stage{height:auto;min-height:100svh;padding-block:20svh;background:var(--img) center/cover}
 .cap{position:sticky;z-index:2;top:22svh;max-width:440px;background:var(--card);color:var(--ink);border-radius:22px;padding:24px 26px;box-shadow:0 24px 60px rgba(20,24,16,.24)}
@@ -70,12 +73,29 @@ html:not(.js) .stage{height:auto;min-height:100svh;padding-block:20svh;backgroun
 .cap p:last-child{margin-bottom:0}
 .spec{border-top:1.5px solid var(--line);padding-top:12px;font-weight:500}
 .spec b{font:900 34px/1 var(--disp);color:var(--ink);margin-right:3px}
+.ph{position:absolute;z-index:1;top:-34px;right:-150px;width:210px;padding:7px 7px 24px;background:#fbfaf6;border-radius:3px;box-shadow:0 16px 36px rgba(0,0,0,.32);transform:rotate(3deg);cursor:zoom-in;text-decoration:none;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.stage:nth-child(even) .ph{transform:rotate(-2.5deg)}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;background:#ddd}
+.ph video{position:absolute;left:7px;top:7px;width:calc(100% - 14px);height:auto;aspect-ratio:3/2;object-fit:cover;opacity:0;transition:opacity .5s}
+.ph video.on{opacity:1}
+.ph span{position:absolute;left:9px;bottom:4px;font:600 11px/1.6 var(--body);color:#5a5a52;letter-spacing:.03em}
+.ph:hover,.ph:focus-visible{transform:rotate(0) scale(1.04)}
+.js .stage:not(.in) .ph{opacity:0;transform:translate(24px,36px) rotate(9deg)}
+html:not(.js) .ph{position:static;display:block;margin:0 0 14px;transform:none;width:100%}
+#lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);max-height:92vh;overflow:visible}
+#lb::backdrop{background:rgba(6,10,8,.82)}
+#lb img,#lb video{display:block;max-width:100%;max-height:calc(92vh - 64px);width:auto;height:auto;border-radius:10px}
+#lb [hidden]{display:none}
+#lb .lbbar{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff;margin-top:10px}
+#lb p{margin:0;font-size:14px}
+#lb button{min-height:44px;padding:0 18px;border-radius:99px;border:0;background:#fff;color:#0f3a25;font:700 15px/1 var(--body);cursor:pointer}
 #aerea{height:300svh}
 html:not(.js) #aerea{height:auto;min-height:100svh;padding:30svh max(5vw,16px);background:url(frames/h/f149.webp) center/cover}
 #aerea .cap{top:calc(100svh - 250px);max-width:400px;margin-left:max(5vw,16px)}
 @media(max-width:860px){
   .stage{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:12px}
   .cap{top:auto;bottom:12px;padding:16px 18px;border-radius:18px;max-width:none}
+  .ph{width:112px;top:-88px;right:6px;padding:5px 5px 17px}.ph video{left:5px;top:5px;width:calc(100% - 10px)}.ph span{font-size:9px;left:6px;bottom:2px}
   .day{font-size:44px}.cap h2{font-size:30px;margin-bottom:6px}.cap p{font-size:15px;margin-bottom:8px}.spec{padding-top:8px}.spec b{font-size:26px}
   #aerea{display:flex;flex-direction:column;justify-content:flex-end;padding:0 max(5vw,16px) 12px}
   #aerea .cap{top:auto;margin:0}}
@@ -177,7 +197,7 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--btn)}
 #load{position:fixed;right:16px;bottom:16px;z-index:30;background:#0f3a25;color:#fff;padding:10px 16px;border-radius:99px;font-weight:600;font-size:14px;margin:0;transition:opacity .4s}
 #load.done{opacity:0;pointer-events:none}
 @media(max-width:860px){#load{top:108px;bottom:auto;right:12px;padding:7px 12px;font-size:13px}}
-@media(prefers-reduced-motion:reduce){.marq div,.puff,#hud .rec{animation:none}#rail,#hud,#load,#hero h1 .ln>span,.kicker,.lead,.cta,.hint{transition:none}}
+@media(prefers-reduced-motion:reduce){.marq div,.puff,#hud .rec{animation:none}#rail,#hud,#load,#hero h1 .ln>span,.kicker,.lead,.cta,.hint,.ph{transition:none}}
 </style>
 <script type="importmap">
 {"imports":{
@@ -187,6 +207,8 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--btn)}
 </head>
 <body>
 <canvas id="film" aria-hidden="true"></canvas>
+<video id="herovid" muted playsinline preload="auto" poster="fotos/aerea.webp" aria-hidden="true"></video>
+<p id="vtag" aria-hidden="true">Vídeo generado con IA</p>
 
 <header class="nav">
   <a class="logo" href="#hero" aria-label="Inver Filip, inicio">
@@ -208,42 +230,42 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--btn)}
 
 <section id="historia" aria-label="Cómo se monta un invernadero de raspa y amagado">
   <div class="stage" data-a="18" data-b="30" data-label="Día 1 · Replanteo" data-day="DÍA 1" style="--h:115svh;--img:url(frames/h/f029.webp)">
-    <div class="cap"><span class="day">Día 1</span><h2>Replanteo</h2>
+    <div class="cap"><span class="day">Día 1</span><a class="ph" href="fotos/replanteo.webp" data-alt="Estaca de madera con cinta naranja, cordel tenso y cinta métrica sobre la tierra de una finca"><img src="fotos/replanteo.webp" alt="Estaca de madera con cinta naranja, cordel tenso y cinta métrica sobre la tierra de una finca" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Replanteo</h2>
       <p>Medimos la finca y marcamos con estacas y cordel el perímetro, las líneas de pilares y el sitio de cada muerto. Si el replanteo sale recto, sale recto todo el invernadero.</p>
       <p class="spec"><b>30 × 40</b> m, <b data-c="area">1.200</b> m² en este ejemplo</p>
       <p class="sample">Medidas y plazos de ejemplo.</p></div>
   </div>
   <div class="stage" data-a="30" data-b="44" data-label="Días 2 y 3 · Perímetro" data-day="DÍA 2" style="--h:130svh;--img:url(frames/h/f043.webp)">
-    <div class="cap"><span class="day">Días 2 y 3</span><h2>Muertos y perímetro</h2>
+    <div class="cap"><span class="day">Días 2 y 3</span><a class="ph" href="fotos/perimetro.webp" data-alt="Pies derechos galvanizados inclinados hacia fuera y atirantados a muertos de hormigón"><img src="fotos/perimetro.webp" alt="Pies derechos galvanizados inclinados hacia fuera y atirantados a muertos de hormigón" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Muertos y perímetro</h2>
       <p>Enterramos los muertos de hormigón y levantamos los pies derechos de la banda, inclinados hacia fuera y atirantados con vientos de alambre. Son los que tensan toda la estructura.</p>
       <p class="spec"><b data-c="per">70</b> pies derechos y <b data-c="muertos">70</b> muertos</p></div>
   </div>
   <div class="stage" data-a="44" data-b="56" data-label="Día 4 · Pilares" data-day="DÍA 4" style="--h:115svh;--img:url(frames/h/f055.webp)">
-    <div class="cap"><span class="day">Día 4</span><h2>Pilares</h2>
+    <div class="cap"><span class="day">Día 4</span><a class="ph" href="fotos/pilares.webp" data-alt="Campo de pilares galvanizados recién puestos y un operario que carga un tubo"><img src="fotos/pilares.webp" alt="Campo de pilares galvanizados recién puestos y un operario que carga un tubo" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Pilares</h2>
       <p>Tubo galvanizado: altos en la raspa, donde va la cumbrera, y bajos en el amagado, por donde corre el agua de la lluvia.</p>
       <p class="spec"><b data-c="ins">81</b> pilares interiores</p></div>
   </div>
   <div class="stage" data-a="56" data-b="70" data-label="Días 5 y 6 · Alambrado" data-day="DÍA 5" style="--h:130svh;--img:url(frames/h/f069.webp)">
-    <div class="cap"><span class="day">Días 5 y 6</span><h2>Alambrado</h2>
+    <div class="cap"><span class="day">Días 5 y 6</span><a class="ph" href="fotos/alambrado.webp" data-alt="Dos operarios subidos a escaleras tensando la malla de alambre del techo"><img src="fotos/alambrado.webp" alt="Dos operarios subidos a escaleras tensando la malla de alambre del techo" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Alambrado</h2>
       <p>Tendemos y tensamos la malla de alambre: cordones por las raspas y los amagados y una cuadrícula que sujeta el plástico por arriba y por abajo.</p>
       <p class="spec"><b>2</b> mallas, una encima y otra debajo del plástico</p></div>
   </div>
   <div class="stage" data-a="70" data-b="86" data-label="Día 7 · Plástico" data-day="DÍA 7" style="--h:145svh;--img:url(frames/h/f085.webp)">
-    <div class="cap"><span class="day">Día 7</span><h2>Plástico</h2>
+    <div class="cap"><span class="day">Día 7</span><a class="ph" href="fotos/plastico.webp" data-video="video/plastico" data-alt="Cuadrilla tendiendo una gran lámina de plástico sobre la estructura"><img src="fotos/plastico.webp" alt="Cuadrilla tendiendo una gran lámina de plástico sobre la estructura" loading="lazy" decoding="async" width="1100" height="733"><video muted loop playsinline preload="none" aria-hidden="true"></video><span>Vídeo IA</span></a><h2>Plástico</h2>
       <p>Desenrollamos la lámina sobre cada nave y la dejamos pillada entre las dos mallas. Plástico térmico y difuso: reparte la luz y aguanta varias campañas.</p>
       <p class="spec"><b data-c="cover">1.500</b> m² de cubierta</p></div>
   </div>
   <div class="stage" data-a="86" data-b="96" data-label="Día 8 · Bandas y ventanas" data-day="DÍA 8" style="--h:115svh;--img:url(frames/h/f095.webp)">
-    <div class="cap"><span class="day">Día 8</span><h2>Bandas y ventanas</h2>
+    <div class="cap"><span class="day">Día 8</span><a class="ph" href="fotos/bandas.webp" data-alt="Banda lateral cerrada con plástico y malla, con puerta corredera y ventanas cenitales"><img src="fotos/bandas.webp" alt="Banda lateral cerrada con plástico y malla, con puerta corredera y ventanas cenitales" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Bandas y ventanas</h2>
       <p>Cerramos las bandas con plástico y malla antiinsectos, colgamos las puertas y montamos ventanas cenitales en la raspa para ventilar.</p>
       <p class="spec"><b data-c="walls">448</b> m² de banda</p></div>
   </div>
   <div class="stage" data-a="96" data-b="106" data-label="Día 9 · Riego" data-day="DÍA 9" style="--h:115svh;--img:url(frames/h/f104.webp)">
-    <div class="cap"><span class="day">Día 9</span><h2>Riego por goteo</h2>
+    <div class="cap"><span class="day">Día 9</span><a class="ph" href="fotos/riego.webp" data-alt="Cabezal de riego con filtros y depósito de abonado junto a una balsa"><img src="fotos/riego.webp" alt="Cabezal de riego con filtros y depósito de abonado junto a una balsa" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Riego por goteo</h2>
       <p>Cabezal con filtros y abonadora junto a la balsa, tubería general y una línea de goteo por cada fila de cultivo. Se entrega listo para plantar.</p></div>
   </div>
   <div class="stage" data-a="106" data-b="123" data-label="Semana 12 · Cosecha" data-day="SEMANA 12" style="--h:160svh;--img:url(frames/h/f122.webp)">
-    <div class="cap"><span class="day">Semana 12</span><h2>Plantación y cosecha</h2>
+    <div class="cap"><span class="day">Semana 12</span><a class="ph" href="fotos/cosecha.webp" data-alt="Interior de un invernadero plano con filas de tomateras cargadas y líneas de goteo"><img src="fotos/cosecha.webp" alt="Interior de un invernadero plano con filas de tomateras cargadas y líneas de goteo" loading="lazy" decoding="async" width="1100" height="733"><span>Imagen IA</span></a><h2>Plantación y cosecha</h2>
       <p>Desde aquí manda el agricultor. Volvemos antes de cada campaña a revisar alambres, vientos y plástico.</p></div>
   </div>
 </section>
@@ -338,9 +360,11 @@ input[type=range]{width:100%;height:36px;margin:0;accent-color:var(--btn)}
 <footer class="band foot">
   <div class="wrap">
     <a class="logo" href="#hero"><svg viewBox="0 0 38 26" aria-hidden="true"><path d="M5 24V13.5L12 7.5L19 13.5L26 7.5L33 13.5V24M2 13.5L5 13.5M33 13.5H36M1.5 24H36.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="26" cy="19" r="3.2" fill="#ff4422"/></svg>INVER FILIP</a>
-    <p>Montaje de invernaderos de raspa y amagado y planos. Las imágenes del montaje son un render 3D hecho para esta web.</p>
+    <p>Montaje de invernaderos de raspa y amagado y planos. El montaje que avanza al bajar es un render 3D hecho para esta web. El vídeo del inicio y las fotos de cada paso están generados con IA: ilustran el trabajo, no son fotos de obras reales.</p>
   </div>
 </footer>
+
+<dialog id="lb" aria-label="Foto ampliada"><img id="lb-img" alt=""><video id="lb-vid" muted loop playsinline controls hidden></video><div class="lbbar"><p id="lb-cap"></p><button type="button" id="lb-x">Cerrar</button></div></dialog>
 
 <div id="hud" aria-hidden="true"><span class="rec"></span><b id="hud-day">DÍA 1</b><span id="hud-time">07:30</span><span id="hud-alt">ALT 120 m</span><span class="geo">36°46′N 2°48′O</span></div>
 
@@ -796,13 +820,61 @@ const quote = $('#quote');
 quote.addEventListener('submit', e => { e.preventDefault(); if (!quote.reportValidity()) return; quote.reset(); $('#sent').hidden = false; });
 quote.addEventListener('input', () => { $('#sent').hidden = true; });
 
+// ---------- vídeo del inicio y fotos de cada paso ----------
+const hvid = $('#herovid'), vtag = $('#vtag');
+let vOp = -1, vSrc = '';
+const VEXT = hvid.canPlayType('video/mp4; codecs="avc1.640028"') ? '.mp4' : '.webm';
+function heroVideoSrc() {
+  const ext = VEXT;
+  const src = 'video/hero-' + (innerWidth / innerHeight < .8 ? 'v' : 'h') + ext;
+  if (src === vSrc) return;
+  vSrc = src; hvid.src = src;
+  if (!RM && vOp !== 0) hvid.play().catch(() => {});
+}
+function heroVideo() {
+  // el vídeo tapa el render al principio y se funde con él al empezar a bajar
+  const o = 1 - clamp((scrollY - innerHeight * .1) / (innerHeight * .5));
+  if (o === vOp) return;
+  vOp = o; HV.video = o;
+  hvid.style.opacity = vtag.style.opacity = o;
+  hvid.style.visibility = vtag.style.visibility = o > 0 ? '' : 'hidden';
+  if (o > 0 && hvid.paused && !hvid.ended && !RM) hvid.play().catch(() => {});
+  else if (o === 0 && !hvid.paused) hvid.pause();
+}
+function stagesIn() {
+  stagesB.forEach(b => {
+    const on = b.l > .02;
+    if (b.el.classList.contains('in') !== on) b.el.classList.toggle('in', on);
+    // la polaroid con vídeo solo se carga y se mueve mientras su etapa está en pantalla
+    const v = b.el.querySelector('.ph video'), run = on && b.l < 1;
+    if (!v || RM || v.run === run) return;
+    v.run = run;
+    if (run) { if (!v.src) { v.src = v.parentNode.dataset.video + VEXT; v.addEventListener('playing', () => v.classList.add('on'), { once: true }); } v.play().catch(() => {}); }
+    else v.pause();
+  });
+}
+const lb = $('#lb'), lbImg = $('#lb-img'), lbVid = $('#lb-vid'), lbCap = $('#lb-cap');
+$$('.ph').forEach(a => a.addEventListener('click', e => {
+  if (!lb.showModal) return;
+  e.preventDefault();
+  const vid = a.dataset.video && !RM;
+  lbImg.hidden = !!vid; lbVid.hidden = !vid;
+  if (vid) { lbVid.src = a.dataset.video + VEXT; lbVid.setAttribute('aria-label', a.dataset.alt); lbVid.play().catch(() => {}); }
+  else { lbImg.src = a.getAttribute('href'); lbImg.alt = a.dataset.alt; }
+  lbCap.textContent = a.dataset.alt + (vid ? '. Vídeo generado con IA.' : '. Imagen generada con IA.');
+  lb.showModal();
+}));
+lb.addEventListener('close', () => lbVid.pause());
+$('#lb-x').addEventListener('click', () => lb.close());
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+
 // ---------- arranque ----------
 const go = () => { document.documentElement.classList.add('go'); setTimeout(() => { HV.introDone = true; }, RM ? 0 : 1800); };
 setTimeout(go, 3500);
-onCfg(); measure(); sizeCanvas(); chooseSet(); loadUI();
+onCfg(); measure(); sizeCanvas(); chooseSet(); loadUI(); heroVideoSrc();
 new ResizeObserver(() => { measure(); sizeCanvas(); }).observe(document.body);
 new ResizeObserver(sizeCanvas).observe(cv);
-addEventListener('resize', () => { chooseSet(); measure(); sizeCanvas(); });
+addEventListener('resize', () => { chooseSet(); measure(); sizeCanvas(); heroVideoSrc(); });
 make3D().then(g => { g3 = g; g3.build(HV.config); HV.geometries = g.geometries; HV.cfg3d = 'ok'; $('#drag-hint').textContent = 'Arrastra para girar'; })
   .catch(err => { console.warn('Sin vista 3D:', err); HV.cfg3d = 'fail'; $('#configurador').classList.add('no3d'); $('#drag-hint').textContent = 'Tu navegador no muestra la vista 3D'; });
 
@@ -816,7 +888,7 @@ function loop(now) {
   const vis = scrollY < aer.top + aer.h;
   if (cv.style.visibility !== (vis ? '' : 'hidden')) cv.style.visibility = vis ? '' : 'hidden';
   if (vis || first) { const ok = draw(fS); if (ok && first) { first = false; HV.ready = true; go(); } }
-  truck(); railUpdate(); hudUpdate(fS);
+  truck(); railUpdate(); hudUpdate(fS); heroVideo(); stagesIn();
   if (g3) g3.frame(dt);
   if (first && S.bad[0] && FR.h.bad[0]) { first = false; HV.ready = true; go(); }
 }

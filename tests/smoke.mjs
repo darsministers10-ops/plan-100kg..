@@ -64,16 +64,32 @@ try {
   await allLoaded(page);
   ok(await page.evaluate(n => window.__hv.loaded === n, N), 'cargan los ' + N + ' fotogramas (' + await page.evaluate(() => window.__hv.loaded) + ')');
   ok(await page.evaluate(() => document.querySelectorAll('[data-c]')[0].textContent.replace(/\D/g, '') === '1200'), 'la historia enseña los números del invernadero del render');
+  const vid = await page.waitForFunction(() => { const v = document.getElementById('herovid'); return v.readyState >= 2 && { src: v.currentSrc, o: window.__hv.video }; }, null, { timeout: 20000 }).then(h => h.jsonValue()).catch(() => null);
+  ok(vid && /video\/hero-h\.(mp4|webm)$/.test(vid.src) && vid.o === 1, 'vídeo del inicio cargado y visible (' + (vid && vid.src.split('/').pop()) + ')');
+  await page.waitForTimeout(1500);
   await page.screenshot({ path: path.join(shots, 'd0-hero.png') });
   let r = await scrollTo(page, '#hero', 0.5);
   ok(r.frame > 3 && r.frame < 18, 'el héroe baja con la cámara (fotograma ' + r.frame.toFixed(1) + ')');
+  ok(await page.evaluate(() => window.__hv.video === 0 && document.getElementById('herovid').paused), 'al bajar, el vídeo se funde con el render y se para');
   await page.screenshot({ path: path.join(shots, 'd1-baja.png') });
   const stops = [[0.04, 18, 30, 'd2-replanteo'], [0.17, 30, 44, 'd3-perimetro'], [0.3, 44, 56, 'd4-pilares'], [0.42, 56, 70, 'd5-alambrado'], [0.56, 70, 86, 'd6-plastico'], [0.68, 86, 96, 'd7-ventanas'], [0.77, 96, 106, 'd8-riego'], [0.92, 106, 123, 'd9-cosecha']];
   for (const [f, a, b, name] of stops) {
     r = await scrollTo(page, '#historia', f);
     ok(r.frame >= a && r.frame <= b, `${name}: fotograma ${r.frame.toFixed(1)} entre ${a} y ${b}`);
+    if (name === 'd6-plastico') await page.waitForFunction(() => document.querySelector('.stage.in .ph video.on'), null, { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(700);
     await page.screenshot({ path: path.join(shots, name + '.png') });
   }
+  ok(await page.evaluate(() => [...document.querySelectorAll('.ph img')].every(i => i.complete && i.naturalWidth > 0)), 'cargan las 8 fotos de los pasos');
+  ok(await page.evaluate(() => !!document.querySelector('.ph video.on')), 'la polaroid del plástico se mueve');
+  await scrollTo(page, '#historia', 0.04);
+  await page.waitForTimeout(800);
+  await page.click('.stage.in .ph >> nth=0');
+  await page.waitForFunction(() => { const i = document.getElementById('lb-img'); return document.getElementById('lb').open && i.complete && i.naturalWidth > 0; }, null, { timeout: 10000 }).catch(() => {});
+  ok(await page.evaluate(() => document.getElementById('lb').open && /IA/.test(document.getElementById('lb-cap').textContent)), 'la foto se amplía con su aviso de IA');
+  await page.screenshot({ path: path.join(shots, 'd2b-foto.png') });
+  await page.keyboard.press('Escape');
+  ok(await page.evaluate(() => !document.getElementById('lb').open), 'Escape cierra la foto');
   ok(await page.evaluate(() => document.getElementById('hud').classList.contains('on')), 'HUD visible durante la historia');
   r = await scrollTo(page, '#aerea', 0.5);
   ok(r.frame >= 124, 'vista aérea tras el corte (fotograma ' + r.frame.toFixed(1) + ')');
@@ -116,6 +132,7 @@ try {
   await page.screenshot({ path: path.join(shots, 'd14-proceso.png') });
   await scrollTo(page, '#contacto', 0);
   await page.screenshot({ path: path.join(shots, 'd15-contacto.png') });
+  ok(/generados con IA/.test(await page.textContent('footer')), 'el pie avisa de las imágenes de IA');
   ok(errors.length === 0, 'sin errores de script ' + errors.join(' | '));
   await ctx.close();
 
@@ -124,7 +141,8 @@ try {
   const set = await m.page.evaluate(() => window.__hv.set);
   ok(set === 'v' || !existsSync(path.join(root, 'web/frames/v/f000.webp')), 'móvil: fotogramas verticales (' + set + ')');
   ok(await m.page.evaluate(() => document.documentElement.scrollWidth <= 390), 'sin scroll horizontal a 390 px');
-  await m.page.waitForTimeout(2000);
+  ok(await m.page.evaluate(() => /video\/hero-v\./.test(document.getElementById('herovid').src)), 'móvil: vídeo del inicio en vertical');
+  await m.page.waitForTimeout(2500);
   await m.page.screenshot({ path: path.join(shots, 'm0-hero.png') });
   for (const [f, name] of [[0.08, 'm1-replanteo'], [0.56, 'm2-plastico'], [0.92, 'm3-cosecha']]) {
     await scrollTo(m.page, '#historia', f);
@@ -153,6 +171,7 @@ try {
   // ---- sin JavaScript: se leen las etapas con su imagen fija ----
   const s = await open(browser, { width: 1280, height: 800 }, { js: false });
   ok(await s.page.isVisible('#historia .cap >> nth=4'), 'sin JS: se ven las fichas de la historia');
+  ok(await s.page.isVisible('#historia .ph img >> nth=4'), 'sin JS: se ven las fotos de los pasos');
   ok(await s.page.evaluate(() => getComputedStyle(document.querySelector('.stage')).backgroundImage.includes('frames/h/')), 'sin JS: cada etapa tiene su fotograma de fondo');
   await s.page.evaluate(() => document.querySelectorAll('.stage')[4].scrollIntoView());
   await s.page.waitForTimeout(500);

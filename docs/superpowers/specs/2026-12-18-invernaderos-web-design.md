@@ -93,3 +93,19 @@ pies derechos cada 2 m inclinados 1,35 m hacia fuera con vientos a muertos.
   ("Ver estructura"), bandas con puerta y cultivo. Si no carga Three.js, imagen fija y
   los recuentos siguen funcionando.
 - Higgsfield sigue con 0 créditos: no hay vídeo de IA en esta versión.
+
+### v3.1: fotos y vídeo de Higgsfield (plan básico, 70 créditos)
+- Inicio: vídeo de dron de 8 s (MAGI-2, 1080p, sin audio) que arranca de una foto aérea
+  generada del mar de plástico con una obra a medio montar. Se reproduce una vez detrás
+  del título y se funde con el render al empezar a bajar (`HV.video`). Hay versión
+  horizontal 1280×720 y recorte vertical 608×1080, en MP4 (H.264) y WebM (VP9): la
+  página elige según `canPlayType`. El póster es la misma foto, así que no hay salto.
+- Cada ficha de la historia lleva una foto de IA del paso real (estacas y cordel,
+  pies derechos con muertos, pilares, alambrado, plástico, bandas, cabezal de riego e
+  interior de un parral con tomate) como polaroid que entra al llegar a la etapa y se
+  amplía al pulsarla. La del plástico es un clip de 5 s en bucle de ida y vuelta, que
+  solo se carga y se mueve mientras su etapa está en pantalla.
+- Todo lo generado lleva su etiqueta ("Vídeo generado con IA", "Imagen IA") y el pie lo
+  explica: ilustran el trabajo, no son fotos de obras reales. La foto de cosecha se
+  repitió porque la primera salió con arcos (semiarco), que no se monta.
+- Gasto: 10 imágenes (8,25 créditos), vídeo de inicio 20 y clip del plástico 12,5: 40,75 de 70.
