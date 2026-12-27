@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muñequito de bata · Ruth</title>
+<meta name="claude:search" content="Guía de taller interactiva para modelar en arcilla polimérica el muñequito de bata de Ruth, una figura de 55 mm. Se marca cada paso, se ven dibujos a escala con medidas, una figura 3D que se gira, materiales y presupuesto, temporizadores y plantilla en PDF. Aspecto de alfombrilla de corte verde.">
 <meta name="description" content="Paso a paso, materiales y progreso para modelar en arcilla polimérica la figurita de bata de Ruth (55 mm).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,23 +61,30 @@ nav.tabs{background:var(--verde);border-top:1px solid rgba(255,255,255,.14)}
 nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
 nav.tabs a{flex:none;color:#fff;text-decoration:none;font-weight:800;padding:12px 14px;border-bottom:3px solid transparent;opacity:.82;min-height:44px;display:flex;align-items:center;gap:6px}
 nav.tabs a[aria-current=page]{opacity:1;border-color:var(--pelo)}
+nav.tabs svg,nav.tabs .ct{display:none}
 nav.tabs a .n{font-size:12px;background:rgba(255,255,255,.2);border-radius:99px;padding:0 7px}
 
 /* ---------- hero ---------- */
 .hero{padding:clamp(22px,4vw,48px) 0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(18px,4vw,48px);align-items:center}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'tit fig' 'info fig' 'sig fig';grid-template-rows:1fr auto 1fr;column-gap:clamp(18px,4vw,56px);row-gap:18px;align-content:center}
+.h-tit{grid-area:tit;align-self:end}.h-info{grid-area:info}.h-sig{grid-area:sig;align-self:start}.h-fig{grid-area:fig;align-self:center}
 .hero h1{color:#fff;margin-bottom:.25em}
-.hero .lead{font-size:18px;max-width:34em;opacity:.95}
-.stage{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:14px;min-height:340px}
-.stage .fig{width:min(210px,46vw);filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
-.ruler{width:26px;align-self:stretch;max-height:440px;background:linear-gradient(#fff8e6,#fff1cf);border-radius:4px;position:relative;box-shadow:0 3px 8px rgba(0,0,0,.2)}
-.ruler span{position:absolute;left:0;height:1px;background:#6b5a35}
-.ruler em{position:absolute;left:12px;font-style:normal;font-size:10px;color:#6b5a35;transform:translateY(-50%);font-weight:700}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}
+.hero .lead{margin:0;font-size:18px;max-width:34em;opacity:.95}
+.escena{position:relative;height:clamp(420px,46vw,560px)}
+.escena .plano{height:92%;width:auto;display:block;margin:0 auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+.escena.lista .plano{display:none}
+.lienzo3d{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.lienzo3d:active{cursor:grabbing}
+.mandos{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.seg2{display:inline-flex;border-radius:12px;background:rgba(8,34,22,.45);padding:3px}
+.seg2 button,.m3d{border:0;border-radius:10px;min-height:44px;padding:0 14px;font-weight:800;font-size:15px;background:transparent;color:#fff}
+.m3d{background:rgba(8,34,22,.45);border-radius:12px}
+.seg2 button[aria-pressed=true],.m3d[aria-pressed=true]{background:#fff;color:#14402b}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
 .stat{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:10px 12px}
 .stat b{display:block;font-size:22px;font-weight:900;white-space:nowrap}
 .stat span{font-size:13px;opacity:.9}
-.next{margin-top:20px;background:#fff;color:#14231b;border-radius:var(--r);padding:16px 18px;box-shadow:0 8px 24px rgba(0,0,0,.18);display:grid;gap:10px}
+.next{background:#fff;color:#14231b;border-radius:var(--r);padding:16px 18px;box-shadow:0 8px 24px rgba(0,0,0,.18);display:grid;gap:10px}
 .next .k{font-size:13px;font-weight:800;color:#2c8558}
 .next h3{margin:0}
 .next .row{display:flex;gap:8px;flex-wrap:wrap}
@@ -166,6 +174,11 @@ details>div{padding:0 14px 14px}
 .need.tengo{border-color:transparent;background:var(--verdeClaro);color:var(--ok)}
 .pasos{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .paso{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:14px 16px;border-radius:12px;background:var(--surf);border:1px solid var(--line)}
+.paso.con-dib{grid-template-columns:auto minmax(0,1fr) minmax(0,min(44%,420px))}
+.lam{align-self:start;border-radius:12px;overflow:hidden}.lam .dib{display:block;width:100%;height:auto}
+.lam.grande{max-width:640px;margin:0 0 16px}.lam.grande .dib{max-height:46vh;background:#2a7350}
+.hoja{margin-top:14px;overflow:auto;background:#fff;border-radius:12px;padding:10px}
+.paso.done .lam{opacity:.75}
 .paso.done{background:var(--verdeClaro);border-color:transparent}
 .paso.done h4{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:var(--verde2)}
 .paso h4{margin:0 0 4px;font-size:17px}
@@ -242,25 +255,30 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .taller .body p{font-size:19px;line-height:1.6}
 .taller footer{display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:12px max(4vw,16px) 16px;border-top:1px solid var(--line);background:var(--surf)}
 .taller footer .btn{min-height:58px;font-size:18px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:#14231b;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:70;transition:transform .25s,visibility .25s;max-width:calc(100vw - 32px);visibility:hidden}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(170px);background:#14231b;color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:70;transition:transform .25s,visibility .25s;max-width:calc(100vw - 32px);visibility:hidden}
 .toast.on{transform:translateX(-50%) translateY(0);visibility:visible}
 .lightbox img{max-width:100%;border-radius:12px;display:block;margin:0 auto}
-
-/* ---------- impresión ---------- */
-.print-only{display:none}
-@media print{
-  @page{size:A4 portrait;margin:12mm}
-  body{background:#fff}
-  body>*:not(#imprimible){display:none!important}
-  #imprimible{display:block!important}
-}
 
 /* ---------- responsive ---------- */
 @media(max-width:900px){.budget{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
-  .hero .wrap{grid-template-columns:minmax(0,1fr)}
-  .stage{min-height:300px;order:-1}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding:14px 0 24px}
+  .hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:'tit' 'fig' 'sig' 'info';row-gap:12px;grid-template-rows:none}
+  .hero h1{font-size:27px;margin:0;text-align:center}
+  .escena{height:clamp(250px,41vh,380px)}
+  .mandos{gap:6px;margin-top:4px}.seg2 button,.m3d{padding:0 10px;font-size:14px}
+  .next{padding:14px;gap:8px}.next .btn{padding:0 10px;font-size:15px}
+  .stat{padding:9px 10px}.stat b{font-size:19px}
+  .paso.con-dib{grid-template-columns:auto minmax(0,1fr)}
+  .paso .lam{grid-column:1/-1}
+  html{scroll-padding-top:74px}
+  main{padding-bottom:84px}
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:35;box-shadow:0 -2px 12px rgba(0,0,0,.18);padding-bottom:env(safe-area-inset-bottom,0px)}
+  nav.tabs .wrap{padding:0;gap:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+  nav.tabs a{flex-direction:column;justify-content:center;gap:2px;padding:7px 0 6px;font-size:13px;border-bottom:0;border-top:3px solid transparent;min-height:60px}
+  nav.tabs svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  nav.tabs .ct{display:block}nav.tabs .lg,nav.tabs .n{display:none}
+  .timers{bottom:74px}.toast{bottom:78px}
   .grid2,.grid3{grid-template-columns:minmax(0,1fr)}
   .fase-head{grid-template-columns:minmax(0,1fr) 96px}
   .fase-head .fig{width:96px}
@@ -288,7 +306,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="Inicio">
       <span id="brandFig" aria-hidden="true"></span>
-      <span>Ruth · muñequito de bata<small>Guía de taller v3 · arcilla polimérica · 55 mm</small></span>
+      <span>Ruth · muñequito de bata<small>Guía de taller · arcilla polimérica · 55 mm</small></span>
     </a>
     <div class="topbar-prog">
       <span class="sync" id="sync">Guardado en este navegador</span>
@@ -298,11 +316,11 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   </div>
   <nav class="tabs" aria-label="Secciones">
     <div class="wrap">
-      <a href="#inicio" data-tab="inicio">Inicio</a>
-      <a href="#materiales" data-tab="materiales">Materiales <span class="n" id="nMat"></span></a>
-      <a href="#pasos" data-tab="pasos">Paso a paso <span class="n" id="nPasos"></span></a>
-      <a href="#progreso" data-tab="progreso">Progreso</a>
-      <a href="#referencia" data-tab="referencia">Medidas y ayuda</a>
+      <a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span class="lg">Inicio</span><span class="ct">Inicio</span></a>
+      <a href="#materiales" data-tab="materiales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM9 8a3 3 0 016 0"/></svg><span class="lg">Materiales</span><span class="ct">Material</span> <span class="n" id="nMat"></span></a>
+      <a href="#pasos" data-tab="pasos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6l2 2 3-4M4 14l2 2 3-4M12 7h8M12 15h8M12 20h5"/></svg><span class="lg">Paso a paso</span><span class="ct">Pasos</span> <span class="n" id="nPasos"></span></a>
+      <a href="#progreso" data-tab="progreso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg><span class="lg">Progreso</span><span class="ct">Progreso</span></a>
+      <a href="#referencia" data-tab="referencia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15L15 3l6 6L9 21zM8 10l2 2M11 7l3 3M5 13l3 3"/></svg><span class="lg">Medidas y ayuda</span><span class="ct">Medidas</span></a>
     </div>
   </nav>
 </header>
@@ -335,8 +353,6 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <button class="btn" data-act="taller-hecho">Hecho ✓ · siguiente</button>
   </footer>
 </div>
-
-<div id="imprimible" class="print-only"></div>
 
 <script>
 /* Contenido de la guía «Muñequito de bata · Ruth» (v3).
@@ -740,7 +756,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     lazoD: 'M7.2 4.5L8.35 2.6L9.55 4.55Z',
     lazoNudo: [7.2, 4.5],
     // silueta exterior completa (para el canto y la plantilla 1:1)
-    contornoCabeza: 'M2.3 10.7C1.55 8.9 1.6 6.4 2.85 4.15C4.5 1.6 7.4 .25 10.75 .1C12.5 .05 14 .55 15.05 1.3C16.6 1.4 18.6 2 20.1 3.3C21.7 4.8 22.45 7.4 22 10.6C22.25 11.1 22.2 12.6 21.4 13.25C20.95 15.9 18.9 18.5 12.1 18.5C5.3 18.5 3.3 15.9 2.9 13.4C2.1 12.9 1.9 11.2 2.3 10.7Z'
+    contornoCabeza: 'M2.3 10.7C1.55 8.9 1.6 6.4 2.85 4.15C4.5 1.6 7.4 .25 10.75 .1C12.5 .05 14 .55 15.05 1.3C16.6 1.4 18.6 2 20.1 3.3C21.7 4.8 22.45 7.4 22 10.6C22.3 11 22.2 11.5 22.15 11.95C22.05 12.95 21.35 13.45 20.12 13.3C18.97 16.39 16 18.5 12.1 18.5C8.2 18.5 5.23 16.39 4.08 13.3C2.85 13.65 2.05 12.95 2 11.9C1.95 11.4 2.05 11 2.3 10.7Z'
   };
 
   // Capas que se van «construyendo» con los pasos.
@@ -862,7 +878,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     if (on.canto) {
       ['bata', 'piernas'].forEach(function (k) { if (on[k]) out.push('<path d="' + G[k] + '" fill="none" stroke="' + C.tinta + '" stroke-width=".5" stroke-linejoin="round"/>'); });
       if (on.zapatos) out.push('<path d="' + G.zapatoI + G.zapatoD + '" fill="none" stroke="' + C.tinta + '" stroke-width=".5" stroke-linejoin="round"/>');
-      if (on.cabeza) out.push('<path d="' + G.peloBorde + '" fill="none" stroke="' + C.tinta + '" stroke-width=".5"/><path d="' + G.cara + '" fill="none" stroke="' + C.tinta + '" stroke-width=".45"/>');
+      if (on.cabeza) out.push('<path d="' + G.peloBorde + '" fill="none" stroke="' + C.tinta + '" stroke-width=".5"/><path d="M3.55 10.2C3.5 14.9 7 18.5 12.1 18.5C17.2 18.5 20.7 14.9 20.65 10.2" fill="none" stroke="' + C.tinta + '" stroke-width=".45"/>');
     }
     // brillo del barniz
     if (on.brillo) {
@@ -968,8 +984,8 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     o.push(txt(px, py - 3, 'Piezas finas (corta con la cuchilla)', 2.1, '#1d6a46'));
     o.push(pieza(G.camiseta, [8.9, 18.4, 15.32, 26.02], px, py, 'Camiseta 0,6'));
     o.push(pieza(G.cuello, [9.4, 18.1, 14.85, 19.85], px + 10, py, 'Cuello 0,6'));
-    o.push(pieza(G.solapaI, [6.15, 18.5, 12.13, 27.35], px + 20, py, 'Solapa izq.'));
-    o.push(pieza(G.solapaD, [12.11, 18.5, 18.09, 27.35], px + 30, py, 'Solapa dcha.'));
+    o.push(pieza(G.solapaI, [6.15, 18.5, 12.13, 27.35], px + 20, py, 'Solapas 0,6'));
+    o.push(pieza(G.solapaD, [12.11, 18.5, 18.09, 27.35], px + 30, py, ''));
     o.push(pieza(G.cruz, [4.7, 24.6, 8.7, 28.6], px + 42, py, 'Cruz 0,6'));
     o.push(pieza(G.lazoI + G.lazoD, [4.85, 2.6, 9.55, 6.35], px + 52, py, 'Lazo 0,8'));
     o.push(pieza(G.coleta, [16.15, 12.9, 21.35, 27.98], px + 64, py, 'Coleta ≈3'));
@@ -1003,12 +1019,414 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 </script>
 <script>
+/* Un dibujo por paso, sobre la alfombrilla de corte. Todo está en milímetros
+   reales y sale de figura.js: si cambia la silueta, cambian los dibujos.
+   DIBUJOS.svg('f2-6') -> SVG, o '' si el paso no necesita dibujo. */
+(function (root) {
+  'use strict';
+  var F = root.FIGURA, G = F.G, C = F.C;
+  var AM = '#ffd768', TX = '#ffffff', MAT = '#2a7350', TINTA = '#1b120d';
+  var ANTES = {}; (function () { var c = {}; root.GUIA.fases.forEach(function (f) { f.pasos.forEach(function (p) { ANTES[p.id] = Object.assign({}, c); if (!p.opcional) (p.capas || []).forEach(function (k) { c[k] = 1; }); }); }); })();
+  var u = 1; // 1/46 del ancho del dibujo: mantiene textos y trazos al mismo tamaño en pantalla
+
+  function lamina(titulo, vb, fn) {
+    u = vb[2] / 46;
+    var x = vb[0], y = vb[1], w = vb[2], h = vb[3], o = [], paso = w > 70 ? 5 : 1, fuerte = paso * 5, i;
+    o.push('<svg class="dib" viewBox="' + vb.join(' ') + '" role="img" aria-label="' + titulo.replace(/"/g, '') + '"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + MAT + '"/><g stroke="#fff" stroke-width="' + .06 * u + '">');
+    for (i = Math.ceil(x / paso) * paso; i < x + w; i += paso) o.push('<path d="M' + i + ' ' + y + 'v' + h + '" opacity="' + (i % fuerte ? .1 : .26) + '"/>');
+    for (i = Math.ceil(y / paso) * paso; i < y + h; i += paso) o.push('<path d="M' + x + ' ' + i + 'h' + w + '" opacity="' + (i % fuerte ? .1 : .26) + '"/>');
+    o.push('</g>', fn(), '</svg>');
+    return o.join('');
+  }
+  function t(x, y, s, a, op) { op = op || {}; return '<text x="' + x + '" y="' + y + '" font-family="Nunito,Arial,sans-serif" font-weight="800" font-size="' + (op.s || 1.9) * u + '" text-anchor="' + (a || 'start') + '" fill="' + (op.c || TX) + '"' + (op.liso ? '' : ' stroke="' + MAT + '" stroke-width="' + .7 * u + '" stroke-linejoin="round" paint-order="stroke"') + '>' + s + '</text>'; }
+  function l(d, c, w, ex) { return (!c || c === AM ? '<path d="' + d + '" fill="none" stroke="' + MAT + '" stroke-width="' + ((w || .28) + .5) * u + '" stroke-linecap="round" stroke-linejoin="round" ' + (ex || '') + '/>' : '') + '<path d="' + d + '" fill="none" stroke="' + (c || AM) + '" stroke-width="' + (w || .28) * u + '" stroke-linecap="round" stroke-linejoin="round" ' + (ex || '') + '/>'; }
+  function cotaH(a, b, y, s, arriba) { var k = .7 * u; return l('M' + a + ' ' + y + 'H' + b + 'M' + a + ' ' + (y - k) + 'v' + 2 * k + 'M' + b + ' ' + (y - k) + 'v' + 2 * k) + t((a + b) / 2, arriba ? y - 1 * u : y + 2.4 * u, s, 'middle', { c: AM }); }
+  function cotaV(x, a, b, s, izq) { var k = .7 * u; return l('M' + x + ' ' + a + 'V' + b + 'M' + (x - k) + ' ' + a + 'h' + 2 * k + 'M' + (x - k) + ' ' + b + 'h' + 2 * k) + t(x + (izq ? -1.1 : 1.1) * u, (a + b) / 2 + .65 * u, s, izq ? 'end' : 'start', { c: AM }); }
+  function flecha(x1, y1, x2, y2, c) { var a = Math.atan2(y2 - y1, x2 - x1), k = 1.3 * u, p = function (d) { return (x2 - k * Math.cos(a + d)).toFixed(3) + ' ' + (y2 - k * Math.sin(a + d)).toFixed(3); }; return l('M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + 'M' + p(.5) + 'L' + x2 + ' ' + y2 + 'L' + p(-.5), c || AM, .4); }
+  function nota(x, y, s, a, hx, hy) { var d = 'M' + (a === 'end' ? x + .6 * u : a === 'middle' ? x : x - .6 * u) + ' ' + (y - .6 * u) + 'L' + hx + ' ' + hy; return l(d, MAT, .6) + l(d, '#fff', .24) + '<circle cx="' + hx + '" cy="' + hy + '" r="' + .45 * u + '" fill="#fff" stroke="' + TINTA + '" stroke-width="' + .12 * u + '"/>' + t(x, y, s, a); }
+  function r(x, y, w, h, f, rx, ex) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (rx || 0) + '" fill="' + f + '" ' + (ex || '') + '/>'; }
+  function brilla(d, tr) { var a = '<path d="' + d + '" fill="none" stroke-linejoin="round" ' + (tr ? 'transform="' + tr + '" ' : ''); return a + 'stroke="' + TINTA + '" stroke-width="' + .95 * u + '"/>' + a + 'stroke="' + AM + '" stroke-width="' + .5 * u + '"/>'; }
+  function corte(d) { return l(d, '#ff6a5e', .5, 'stroke-dasharray="' + 1.1 * u + ' ' + .8 * u + '"'); }
+  function fig(id, nuevas) { var c = Object.assign({}, ANTES[id]); (nuevas || []).forEach(function (k) { c[k] = 1; }); return F.svg({ capas: c, fantasma: false, soloContenido: true, id: id }); }
+  function p(d, f, w) { return '<path d="' + d + '" fill="' + f + '" stroke="' + TINTA + '" stroke-opacity=".55" stroke-width="' + (w || .18) * u + '" stroke-linejoin="round"/>'; }
+
+  // Corte lateral de laminado: dos pilas de guías, la lámina y el rodillo encima.
+  function laminar(mm, guia, colores, texto) {
+    return lamina('Lámina de ' + texto + ' entre dos pilas de guías con el rodillo encima', [-40, -29, 80, 46], function () {
+      var o = [r(-40, 0, 80, 17, '#e9e4d8'), r(-40, 0, 80, .9, '#cfc8b8')], z = 0;
+      [-29, 29].forEach(function (cx) { z = 0; guia.forEach(function (g) { o.push(r(cx - 7, -z - g[0], 14, g[0], g[1], .3, 'stroke="#5d5128" stroke-width=".25"')); z += g[0]; }); });
+      var n = colores.length, w = 30 / n; colores.forEach(function (c, i) { o.push(r(-15 + i * w, -mm, w, mm, c, .5, 'stroke="' + TINTA + '" stroke-opacity=".5" stroke-width=".25"')); });
+      o.push(r(-38, -mm - 9, 76, 9, 'rgba(214,236,245,.72)', 4.5, 'stroke="#fff" stroke-width=".5"'), r(-34, -mm - 7.6, 68, 1.2, 'rgba(255,255,255,.75)', .6));
+      o.push(flecha(-6, -mm - 13, 8, -mm - 13), t(-9, -mm - 12.2, 'rodillo', 'end'));
+      o.push(l('M17 0V' + -mm + 'M16 0h2M16 ' + -mm + 'h2'), t(0, 6, texto + ' en toda la lámina', 'middle', { c: '#1d5a3d', liso: 1, s: 2 }), t(0, 11, 'guías: ' + guia.txt, 'middle', { c: '#4b5a50', liso: 1, s: 1.75 }));
+      return o.join('');
+    });
+  }
+  var M2 = [2.2, '#e2c765'], M1 = [2.33, '#cfd3d4'];
+  var G66 = [M2, M2, M2]; G66.txt = '3 monedas de 2 €';
+  var G89 = [M2, M2, M2, M1]; G89.txt = '3 de 2 € + 1 de 1 €';
+
+  // Vista lateral con la figura tumbada, espalda sobre la baldosa. x = altura, y = grosor.
+  function lateral(titulo, op) {
+    return lamina(titulo, [-8, -20, 72, 31], function () {
+      var o = [], dx = op.separa || 0;
+      o.push(r(-8, 0, 72, 18, '#e9e4d8'), r(-8, 0, 72, .8, '#cfc8b8'));
+      if (op.cuerpo !== false) {
+        o.push(r(18.6, -6.5, 26, 6.5, '#fff', .8, 'stroke="' + TINTA + '" stroke-width=".3"'), r(44.6, -6.5, 7, 6.5, C.verde, 0, 'stroke="' + TINTA + '" stroke-width=".3"'), r(51.6, -6.5, 3.2, 6.5, '#fff', .6, 'stroke="' + TINTA + '" stroke-width=".3"'));
+        o.push(r(13.5, -4, 10, 1, '#59646a', .2));
+        o.push(l('M18.6 -4h5M18.6 -3h5', '#8b979c', .12, 'stroke-dasharray=".6 .5"'));
+      }
+      if (op.papel) o.push(l('M18.1 -.3V-6.9Q18.1 -7 18.4 -7H33', '#c98f4d', .7));
+      if (op.cabeza !== false) {
+        o.push('<g transform="translate(' + -dx + ' 0)">' + r(0, -9, 18.2, 9, C.carne, 2, 'stroke="' + TINTA + '" stroke-width=".3"') + '<path d="M2 -9H8L6 0H2Q0 0 0 -2V-7Q0 -9 2 -9Z" fill="' + C.pelo + '" stroke="' + TINTA + '" stroke-width=".3"/>');
+        if (op.coleta !== false) o.push(p('M13 -9.6C17 -10.6 24 -10.4 28 -7.5C24 -6.7 17 -6.9 13 -7.2Z', C.pelo, .2));
+        if (op.hueco) o.push(r(13.2, -4, 5, 1, '#8a5d43', .2));
+        o.push('</g>');
+      }
+      if (op.fn) o.push(op.fn());
+      return o.join('');
+    });
+  }
+  function horno(titulo, grados, txt, carpa) {
+    return lamina(titulo, [0, 0, 80, 46], function () {
+      var o = [r(8, 4, 64, 38, '#d9dedb', 3), r(12, 12, 56, 26, '#2a2320', 2), r(14, 14, 52, 22, '#5b3a26', 1), '<path d="M17 35.2H63" stroke="#f59a3c" stroke-width=".9"/><rect x="14" y="30" width="52" height="6" fill="#f59a3c" opacity=".22"/>'];
+      o.push('<circle cx="17" cy="8" r="2.2" fill="#6d7772"/><circle cx="24" cy="8" r="2.2" fill="#6d7772"/>' + l('M17 8V6.3M24 8L25.2 6.8', '#fff', .25));
+      o.push(l('M14 32H66', '#c5ccc8', .35), r(24, 29.4, 32, 2.4, '#efe9dc', .3));
+      o.push(r(34, 27, 11, 2.4, '#fff', .4), r(45, 27, 3, 2.4, C.verde), r(27.5, 26, 6.3, 3.4, C.carne, .8));
+      if (carpa) o.push('<path d="M25.5 29.4L33 20.5L47 20L55 29.4" fill="rgba(225,232,235,.4)" stroke="#e8eef0" stroke-width=".7" stroke-linejoin="round"/>');
+      o.push('<circle cx="60" cy="25" r="4.4" fill="#fff" stroke="#6d7772" stroke-width=".6"/>' + l('M60 25L62 22.4', '#d0342c', .4) + '<circle cx="60" cy="25" r=".6" fill="#d0342c"/>');
+      o.push(t(68, 9.4, grados, 'end', { c: '#a83a12', liso: 1, s: 2.2 }), t(16, 18.8, txt, 'start', { c: '#ffe2b0', liso: 1, s: 1.8 }));
+      return o.join('');
+    });
+  }
+  function detras(fn, titulo, vb) {
+    return lamina(titulo, vb || [-20, -2, 64, 59], function () {
+      return '<g transform="translate(24.24 0) scale(-1 1)">' + p(G.bata, '#fff') + p(G.piernas, C.verde) + p(G.zapatoI + G.zapatoD, '#fff') + p(G.contornoCabeza, C.carne) + p(G.peloBorde + 'L20.65 9.65C19.7 7.6 17.4 5.5 15.95 4.45C15.2 4.8 14 5.4 12.6 6.05C10.2 7.2 6.2 8.7 3.6 9.8Z', C.pelo) + '</g>' + fn();
+    });
+  }
+  function clipDibujo() { return r(9.1, 4, 6, 33, '#cfd6d9', .8, 'stroke="#59646a" stroke-width=".35"') + r(9.7, 15, 4.8, 21.6, '#e9eef0', .6, 'stroke="#59646a" stroke-width=".3"') + r(8.6, 13.6, 7, 2, '#9aa6ab', 1) + l('M10.2 36.4l.6 .9l.6 -.9l.6 .9l.6 -.9l.6 .9l.6 -.9', '#59646a', .15); }
+  var CARA = [-6, -2.4, 44, 26.4];
+
+  var D = {
+    'f0-2': function () { return lamina('Regla de control impresa: debe medir 50 mm', [-8, -13, 68, 32], function () { return r(-5, -9, 61, 22, '#fff', .6) + F.regla50(0, 2) + l('M0 -5H50M0 -6v2M50 -6v2', '#d0342c', .3) + t(25, -6, '50 mm exactos', 'middle', { c: '#d0342c', liso: 1 }) + t(25, 10.4, 'impreso al 100 %, sin ajustar a página', 'middle', { c: '#34433a', liso: 1, s: 1.6 }); }); },
+    'f0-3': function () {
+      return lamina('Guías de grosor: pilas de monedas y tacos de folios', [-2, -14, 76, 28], function () {
+        var o = [r(-2, 0, 76, 14, '#e9e4d8'), r(-2, 0, 76, .8, '#cfc8b8')];
+        [[4, G66, '6,6 mm', 'cuerpo'], [27, G89, '8,9 mm', 'cabeza']].forEach(function (g) { var z = 0; g[1].forEach(function (m) { o.push(r(g[0], -z - m[0], 17, m[0], m[1], .4, 'stroke="#5d5128" stroke-width=".25"'), t(g[0] + 8.5, -z - .5, m === M1 ? '1 €' : '2 €', 'middle', { c: '#4b3f14', liso: 1, s: 1.05 })); z += m[0]; }); o.push(t(g[0] + 8.5, 5, g[2], 'middle', { c: '#1d5a3d', liso: 1 }), t(g[0] + 8.5, 9.2, g[3], 'middle', { c: '#4b5a50', liso: 1, s: 1.6 })); });
+        [[50, 6, '0,6'], [58, 8, '0,8'], [66, 12, '1,2']].forEach(function (f) { o.push(r(f[0], -f[1] * .22, 6, f[1] * .22, '#fff', 0, 'stroke="#8d9a92" stroke-width=".2"')); for (var i = 1; i < f[1]; i++) o.push(l('M' + f[0] + ' ' + -i * .22 + 'h6', '#aab5ae', .04)); o.push(t(f[0] + 3, 5, f[2], 'middle', { c: '#1d5a3d', liso: 1 }), t(f[0] + 3, 9.2, f[1] + '', 'middle', { c: '#4b5a50', liso: 1, s: 1.6 })); });
+        o.push(t(61, 12.4, 'folios', 'middle', { c: '#4b5a50', liso: 1, s: 1.6 })); return o.join('');
+      });
+    },
+    'f1-1': function () { return horno('Horno con el termómetro junto a las piezas', '110 ± 5 °C', 'el termómetro, al lado'); },
+    'f1-2': function () { return lamina('Fichas de color de 5 por 5 milímetros', [-3, -7, 45, 20], function () { return [['#fff', 'Blanco'], [C.carne, 'Carne'], [C.pelo, 'Girasol'], [C.naranja, 'Naranja'], [C.verde, 'Verde']].map(function (c, i) { return r(i * 8.6, 0, 5, 5, c[0], .5, 'stroke="' + TINTA + '" stroke-opacity=".5" stroke-width=".15"') + t(i * 8.6 + 2.5, 8, c[1], 'middle', { s: 1.7 }); }).join('') + cotaH(0, 5, -1.6, '5 mm', 1) + t(39.4, 11.6, '1 mm de grosor', 'end', { c: AM }); }); },
+    'f1-3': function () { return lamina('Cara de prueba de 17 por 15 milímetros', [-8, 0, 40, 23.5], function () { return p(G.cara, C.carne) + cotaH(3.55, 20.65, 20, '17 mm') + cotaV(23, 3.6, 18.5, '15 mm') + t(12.1, 11.8, '4 mm', 'middle', { c: '#6b3d22', liso: 1 }) + t(12.1, 14, 'de grosor', 'middle', { c: '#6b3d22', liso: 1, s: 1.6 }); }); },
+    'f1-4': function () { return cara('f1-4', true); },
+    'f1-5': function () { return lamina('Sonrisa grabada presionando la mitad inferior de un tubo', CARA, function () { return p(G.cara, C.carne) + '<circle cx="12.1" cy="11.1" r="5.5" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width=".5"/>' + l('M7.6 14.2A5.5 5.5 0 0 0 16.6 14.2', '#8a3f1f', .75) + nota(24, 6, 'tubo Ø 11 mm', 'start', 17.2, 9.2) + nota(24, 17, 'solo este arco', 'start', 15.4, 15.5); }); },
+    'f1-6': function () { return nombre('f1-6', false); },
+    'f2-1': function () { return laminar(6.6, G66, ['#fff'], '6,6 mm'); },
+    'f2-2': function () { return lamina('Corta solo el borde inferior de la lámina blanca', [-14, 15, 52, 38], function () { return p('M-2 17H26V47H-2Z', '#fff') + l(G.bata, '#9fb3a8', .2, 'stroke-dasharray=".8 .7"') + corte('M-2 44.2C6 45.05 18.2 45.05 26 44.2') + cotaH(-2, 26, 49.2, '≈ 28 mm') + nota(27.5, 36, 'corta aquí', 'start', 23, 44.4); }); },
+    'f2-3': function () { return lamina('El pantalón verde se une a tope bajo la bata', [-10, 32, 46, 28], function () { return p(G.bata, '#fff') + '<g transform="translate(0 1.6)">' + p('M2.75 44.55C6 45.05 18.2 45.05 21.25 44.55L20.75 54.8C20.75 52.75 18.9 51.45 16.5 51.45C14.15 51.45 12.2 52.75 12.2 54.8L12.05 54.8C12.05 52.7 10.1 51.35 7.7 51.35C5.3 51.35 3.35 52.7 3.35 54.8Z', C.verde) + '</g>' + flecha(0, 50, 0, 46) + cotaH(2.75, 21.25, 41, '18,5 mm', 1) + nota(23.6, 49, 'dos arcos', 'start', 18.4, 53.6); }); },
+    'f2-4': function () { return lamina('Zapatos en los arcos y dos alambres de refuerzo', [-10, 33, 48, 27], function () { return fig('f2-4', ['bata', 'piernas', 'zapatos']) + brilla(G.zapatoI) + brilla(G.zapatoD) + l('M7.5 40.6V48.6M16.7 40.6V48.6', '#4b565b', .75) + cotaV(-1.5, 40.6, 48.6, '8 mm', 1) + nota(24, 42, 'alambre', 'start', 16.7, 42.6) + nota(24, 54, 'zapatos', 'start', 19, 53.6); }); },
+    'f2-5': function () { return lamina('Contorno completo del cuerpo', [-16, 12.4, 62, 47], function () { return fig('f2-5', ['bata', 'piernas', 'zapatos']) + corte(G.bata.replace('C6 45.05 18.2 45.05 21.25 44.55', 'M21.25 44.55').replace('Z', '')) + corte('M2.75 44.55L3.3 54.8H20.75L21.25 44.55') + cotaH(.05, 24.3, 16.4, '24,3 mm', 1) + cotaV(28, 18.2, 54.8, '36,6 mm') + nota(-2, 47, 'bajo 18,5', 'end', 2.9, 44.6); }); },
+    'f2-6': function () { return lamina('Camiseta, cuello y solapas en su sitio', [-4, 14.5, 32, 17], function () { return fig('f2-6', ['camiseta', 'cuello', 'solapas']) + brilla(G.solapaI) + brilla(G.solapaD) + nota(3.5, 17.4, 'cuello', 'end', 10.2, 18.8) + nota(20.6, 17.4, 'camiseta', 'start', 13.3, 21.2) + nota(20.6, 27, 'solapas', 'start', 16.6, 22) + t(-3, 30, 'láminas de 0,6 mm', 'start', { c: AM }); }); },
+    'f2-7': function () { return lamina('Línea central, mangas, bolsillos y botones', [-14, 17, 56, 40], function () { return fig('f2-7', ['ranurasCuerpo']) + [G.lineaCentral + G.lineaPiernas, G.mangaI, G.mangaD].map(function (d) { return brilla(d); }).join('') + G.botones.map(function (b) { return '<circle cx="' + b[0] + '" cy="' + b[1] + '" r=".8" fill="' + TINTA + '" stroke="' + AM + '" stroke-width=".35"/>'; }).join('') + [G.bolsilloI, G.bolsilloD].map(function (b) { return r(b.x, b.y, b.w, b.h, 'none', .2, 'stroke="' + AM + '" stroke-width=".5" transform="rotate(' + b.r + ' ' + (b.x + b.w / 2) + ' ' + (b.y + b.h / 2) + ')"'); }).join('') + nota(-1.6, 25, 'manga', 'end', 3.6, 26) + nota(-1.6, 41, 'bolsillo', 'end', 4.4, 38) + nota(26, 25, 'botón 1 mm', 'start', 11.2, 29.65) + nota(26, 48, 'línea', 'start', 12.12, 48) + t(26, 53, '0,4 de fondo', 'start', { c: AM }); }); },
+    'f2-8': function () { return lamina('Cruz verde de 4 por 4 milímetros', [-7, 18.5, 30, 17], function () { return fig('f2-8', ['cruz']) + brilla(G.cruz) + cotaH(4.7, 8.7, 30.2, '4 mm') + l('M6.7 23.2H12.12M6.7 22.8v.8M12.12 22.8v.8') + t(9.4, 22.5, '5,4 mm', 'middle', { c: AM, s: 1.7 }) + nota(-.6, 23, 'brazo 1,4', 'end', 6, 25) + l('M6.7 23.2V24.4', AM, .15); }); },
+    'f2-9': function () { return lamina('Blíster girado 45 grados y mano encima', [-9, 27, 32, 17], function () { return fig('f2-9', ['blister', 'mano']) + '<g transform="' + G.blisterT + '">' + r(-2.4, -2.9, 4.8, 5.8, 'none', .75, 'stroke="' + AM + '" stroke-width=".35"') + '</g>' + nota(-.8, 30.4, 'mano Ø 3,2', 'end', 4, 32) + nota(-.8, 41, '4,8 × 5,8', 'end', 5.4, 37.2) + nota(13.4, 33.4, '6 alveolos', 'start', 7.6, 33.6); }); },
+    'f2-10': function () { return lateral('Pasador clavado en el centro del cuello, visto de lado', { cabeza: false, fn: function () { return cotaH(13.5, 18.6, -9.5, '5 fuera', 1).replace('text-anchor="middle"', 'text-anchor="end"') + cotaH(18.6, 23.5, -9.5, '5 dentro', 1).replace('text-anchor="middle"', 'text-anchor="start"') + l('M11 0V-3.5M10 0h2M10 -3.5h2') + t(9, -1, '3,5 mm', 'end', { c: AM }) + t(28, 6, 'baldosa (espalda abajo)', 'middle', { c: '#4b5a50', liso: 1, s: 1.7 }); } }); },
+    'f2-11': function () { return lamina('El cuerpo listo para hornear', [-16, 12.4, 62, 47], function () { return fig('f2-11', []) + r(11.6, 13.5, 1, 9.5, '#59646a', .2, 'opacity=".9"') + nota(27, 24, 'sin huellas', 'start', 21, 27) + nota(27, 50, 'bordes limpios', 'start', 20.9, 50); }); },
+    'f3-2': function () { return horno('El cuerpo en el horno bajo una tienda de aluminio', '110 °C', 'aluminio sin tocar la pieza', true); },
+    'f4-1': function () { return lateral('Papel de horno en L entre el cuello y la cabeza', { cabeza: false, papel: true, fn: function () { return nota(8, -13, 'papel de pie', 'middle', 18, -6) + nota(40, -13, 'papel sobre el hombro', 'middle', 29, -7.1) + t(28, 6, 'cuerpo ya cocido', 'middle', { c: '#4b5a50', liso: 1, s: 1.7 }); } }); },
+    'f4-2': function () { return lamina('Lámina bicolor unida por la línea del flequillo', [-12, -4, 48, 28], function () { var j = 'C6.2 8.7 10.2 7.2 12.6 6.05C14 5.4 15.2 4.8 15.95 4.45C17.4 5.5 19.7 7.6 20.65 9.65'; return p('M-1 -1.5H25V11.6L20.65 9.65C19.7 7.6 17.4 5.5 15.95 4.45C15.2 4.8 14 5.4 12.6 6.05C10.2 7.2 6.2 8.7 3.6 9.8L-1 11.4Z', C.pelo) + p('M-1 11.4L3.6 9.8' + j + 'L25 11.6V20.5H-1Z', C.carne) + corte('M-1 11.4L3.6 9.8' + j + 'L25 11.6') + flecha(-6, 9, -2, 9) + flecha(30, 9, 26, 9) + t(12, 2.2, 'Girasol', 'middle', { c: '#6b4a12', liso: 1 }) + t(12, 16, 'Carne', 'middle', { c: '#6b3d22', liso: 1 }) + t(12, 23, 'une a tope y presiona de lado', 'middle', { s: 1.7 }); }); },
+    'f4-3': function () { return lamina('Contorno de la cabeza: 20,3 por 18,4 milímetros', [-10, -4, 46, 28], function () { return F.svg({ capas: { cabeza: 1 }, fantasma: false, soloContenido: true }) + corte(G.contornoCabeza) + cotaH(2, 22.2, 20.2, '20,3 mm') + cotaV(25, .1, 18.5, '18,4 mm'); }); },
+    'f4-4': function () { return lateral('La cabeza se desliza sobre la baldosa hasta clavarse en el pasador', { separa: 7, papel: true, hueco: true, coleta: false, fn: function () { return flecha(-4, -12.5, 8, -12.5) + nota(26, -13, 'pasador', 'start', 15, -3.6) + t(28, 6, 'las dos espaldas apoyadas', 'middle', { c: '#4b5a50', liso: 1, s: 1.7 }); } }); },
+    'f4-5': function () { return lamina('Repasa flequillo, orejas y mechón', CARA, function () { return fig('f4-5', ['ranurasCabeza']) + brilla(G.lineaFlequillo) + brilla('M3.8 10.25C3.6 11.5 3.7 12.6 3.95 13.5M20.4 10.3C20.6 11.4 20.5 12.4 20.3 13.35') + brilla(G.mechon) + nota(1, 4, 'flequillo', 'end', 5, 9.2) + nota(24, 5.4, 'mechón', 'start', 15.6, 7.8) + nota(24, 16, 'orejas', 'start', 20.5, 12); }); },
+    'f4-6': function () { return lamina('Coleta: de bola a llama', [-3, 9, 46, 23], function () { return fig('f4-6', ['coleta']) + brilla(G.coleta) + cotaV(23.6, 12.9, 28, '15 mm') + '<circle cx="37.6" cy="16" r="3.1" fill="' + C.pelo + '" stroke="' + TINTA + '" stroke-width=".15"/>' + flecha(37.6, 20.2, 37.6, 22.8) + t(37.6, 11.8, 'bola Ø 6,2', 'middle') + '<g transform="translate(18.9 10.6)"><path d="' + G.coleta + '" fill="' + C.pelo + '" transform="translate(9 7.5) scale(.5)" stroke="' + TINTA + '" stroke-width=".2"/></g>'; }); },
+    'f4-7': function () { return lamina('Lazo inclinado arriba a la izquierda', [-6, -3, 28, 15.5], function () { return fig('f4-7', ['lazo']) + brilla(G.lazoI) + brilla(G.lazoD) + nota(1.2, .2, 'ala 0,8', 'end', 5.2, 4.9) + nota(1.2, 9.5, 'nudo 1,2', 'end', 7.2, 4.6) + t(21.4, -1.2, 'lazo 4,9 × 3,8 mm', 'end', { c: AM }); }); },
+    'f5-2': function () { return horno('Cabeza y cuerpo juntos en el horno', '110 °C', '40 min, todo junto', true); },
+    'f5-4': function () { return lateral('La cabeza sale deslizándola por el pasador', { separa: 7, hueco: true, fn: function () { return flecha(8, -13.5, -4, -13.5) + t(28, 6, 'sujeta el cuerpo y tira recto', 'middle', { c: '#4b5a50', liso: 1, s: 1.7 }); } }); },
+    'f6-1': function () { return detras(function () { return l('M12 33C18 28 18 23 12 23C6 23 6 28 12 33C18 38 18 43 12 43C6 43 6 38 12 33', AM, .6) + l('M12 9.5C16 6.5 16 4 12 4C8 4 8 6.5 12 9.5C16 12.5 16 15 12 15C8 15 8 12.5 12 9.5', AM, .6) + nota(27, 28, 'en ochos', 'start', 16.4, 28) + nota(27, 12, 'lija 400', 'start', 15.4, 12); }, 'Lija las espaldas en ochos'); },
+    'f6-4': function () { return lateral('Encaje en seco: espaldas en el mismo plano y coleta apoyada', { fn: function () { return nota(36, -13, 'coleta apoyada', 'start', 26, -7.4) + t(28, 6, 'espaldas en el mismo plano', 'middle', { c: '#1d5a3d', liso: 1, s: 1.8 }); } }); },
+    'f7-1': function () { return lamina('El negro queda solo dentro de las ranuras', [-14, 17, 60, 42], function () { return fig('f7-1', ['tinta']) + nota(26, 26, 'pinta', 'start', 12.12, 32) + nota(26, 31, 'espera 20–30 s', 'start', 20.3, 31) + nota(26, 36, 'limpia', 'start', 18, 37.5) + '<g transform="rotate(32 0 46)">' + r(-9, 44.6, 12, 1.1, '#e8d9b5', .5) + '<ellipse cx="3.6" cy="45.15" rx="1.9" ry="1.2" fill="#fff" stroke="#b7b7b7" stroke-width=".2"/></g>'; }); },
+    'f7-2': function () { return lamina('Canto exterior pintado de negro', [-16, -3, 57, 61], function () { return fig('f7-2', ['canto']) + nota(27, 24, 'canto negro', 'start', 24.2, 27) + nota(-3, 21, 'cruz sin', 'end', 4.8, 26) + t(-3, 23.6, 'contorno', 'end'); }); },
+    'f7-3': function () { return lamina('Centros de los ojos separados 4,9 milímetros', CARA, function () { return fig('f7-3', []) + G.ojos.map(function (o) { return l('M' + (o[0] - .8) + ' ' + o[1] + 'h1.6M' + o[0] + ' ' + (o[1] - .8) + 'v1.6', '#c2261d', .3); }).join('') + l('M9.65 13.2H14.55M9.65 12.7v1M14.55 12.7v1', '#c2261d') + t(12.1, 15.4, '4,9 mm', 'middle', { c: '#a11c14', liso: 1 }) + l('M14.55 11.4H25.5M12.1 18.5H25.5', AM, .15) + cotaV(25, 11.4, 18.5, '7,1 mm'); }); },
+    'f7-4': function () { return lamina('Ojo con dos toques de punzón', CARA, function () { return fig('f7-4', ['ojos']) + nota(24, 9.6, '1,6 × 2,3', 'start', 15.2, 11) + '<g transform="translate(-9.6 -9.5)">' + '<circle cx="8.6" cy="14.6" r="1.5" fill="' + TINTA + '"/><circle cx="8.6" cy="22" r="1.5" fill="' + TINTA + '"/><circle cx="8.6" cy="20.7" r="1.5" fill="' + TINTA + '"/></g>' + t(-1, 8.6, '1 toque', 'middle', { s: 1.6 }) + t(-1, 16.4, '2 toques', 'middle', { s: 1.6 }); }); },
+    'f7-5': function () { return lamina('Sonrisa de 9,2 milímetros', CARA, function () { return fig('f7-5', ['sonrisa']) + cotaH(7.5, 16.75, 20, '9,2 mm') + l('M16.75 13.85H26M12.1 16.55H26', AM, .15) + cotaV(25.4, 13.9, 16.55, '2,5') + flecha(2.4, 13.4, 5.6, 13.9) + t(1.6, 13.6, 'empieza', 'end', { s: 1.6 }); }); },
+    'f7-6': function () { return nombre('f7-6', true); },
+    'f8-1': function () { return lateral('Zonas enmascaradas antes de barnizar', { separa: 5, coleta: true, fn: function () { var c = 'stroke="#fff" stroke-width=".2"', k = '#e9b949'; return r(-5, -.9, 18, .9, k, 0, c) + r(18.6, -.9, 36.2, .9, k, 0, c) + r(12.2, -8.6, 1, 8.6, k, 0, c) + r(18.2, -6.5, .9, 6.5, k, 0, c) + r(22, -7.2, 7, .8, k, 0, c) + nota(40, -13, 'cinta en 5 zonas', 'start', 27, -7) + t(28, 6, 'cuellos, espaldas y hombro', 'middle', { c: '#4b5a50', liso: 1, s: 1.7 }); } }); },
+    'f8-2': function () { return pinceladas('f8-2', false); },
+    'f8-3': function () { return pinceladas('f8-3', true); },
+    'f9-2': function () { return lateral('Tres puntos de epoxi para pegar la cabeza', { separa: 6, hueco: true, fn: function () { var g = function (x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="1" fill="#8fd6ff" stroke="#fff" stroke-width=".3"/>'; }; return g(15.2, -3.5) + g(18.6, -5.4) + g(26, -7) + nota(33, -15, 'coleta', 'start', 26, -7) + nota(33, -11, 'cuello y pasador', 'start', 18.8, -5.4) + flecha(-4, -14, 7, -14) + t(28, 6, 'poca epoxi, sobre papel', 'middle', { c: '#4b5a50', liso: 1, s: 1.7 }); } }); },
+    'f9-4': function () { return detras(function () { return clipDibujo() + cotaV(27.5, 37, 54.8, '18 mm') + l('M15 37H28.5M20.8 54.8H28.5', AM, .15) + nota(-4, 21, 'cruza el', 'end', 9.6, 18.5) + t(-4, 24, 'cuello', 'end') + nota(-4, 40, 'boca abajo', 'end', 11, 37); }, 'Clip centrado en la espalda, boca hacia abajo'); },
+    'f9-6': function () { return lamina('La figura enganchada al borde del bolsillo', [-24, -6, 72, 66], function () { return r(-14, 23, 53, 37, '#f4f6f5', 1.5, 'stroke="#c6cfca" stroke-width=".4"') + r(-14, 23, 53, 5, '#e6ebe8', 1) + l('M-12.5 24.5V60M37.5 24.5V60M-14 28H39', '#a9b5ae', .2, 'stroke-dasharray="1.2 .9"') + fig('f9-6', ['montada', 'canto', 'brillo']) + nota(28, 12, 'asoma', 'start', 21.5, 12) + l('M12.1 -4V58', AM, .2, 'stroke-dasharray="1.5 1"') + t(37, 57, 'vertical', 'end', { c: '#1d5a3d', liso: 1 }); }); },
+    'f10-1': function () { return lamina('Medidas finales: 55 por 24 milímetros', [-22, -4, 68, 66], function () { return fig('f10-1', ['canto']) + cotaV(28, 0, 54.8, '55 ± 1 mm') + cotaH(.05, 24.3, 57, '24 ± 1 mm') + t(-4, 30, '&lt; 20 g', 'end', { c: AM, s: 2.4 }); }); }
+  };
+  function cara(id) { return lamina('Medidas de los ojos y la sonrisa', CARA, function () { return F.svg({ capas: { cabeza: 1, ranurasCabeza: 1, tinta: 1, ojos: 1, sonrisa: 1 }, fantasma: false, soloContenido: true }) + l('M9.65 11.4V-.6M14.55 11.4V-.6', AM, .15) + l('M9.65 0H14.55') + t(24, 1, 'centros a 4,9', 'start', { c: AM }) + l('M14.55 0H23.4', AM, .15) + nota(24, 9.6, '1,6 × 2,3', 'start', 15.2, 11) + cotaH(7.5, 16.75, 20, '9,2 mm'); }); }
+  function nombre(id, enBata) {
+    return lamina('Ruth: 5,35 por 2 milímetros', [7.4, 25.6, 18.4, 9.4], function () {
+      return (enBata ? fig(id, ['nombre']) : r(9.5, 27.2, 14.6, 6.9, '#fff', .3) + '<text x="13.85" y="30.95" font-family="Nunito,Arial,sans-serif" font-weight="800" font-size="2.75" textLength="5.35" lengthAdjust="spacingAndGlyphs" fill="' + TINTA + '">Ruth</text>')
+        + l('M13.6 28.95H20M13.6 30.98H20', '#2a6fd6', .16, 'stroke-dasharray=".25 .2"') + l('M20.4 28.95V30.98M20.1 28.95h.6M20.1 30.98h.6', '#c2261d') + t(20.9, 30.3, '2 mm', 'start', { c: '#a11c14', liso: 1 })
+        + l('M13.85 32H19.2M13.85 31.7v.6M19.2 31.7v.6', '#c2261d') + t(16.5, 33.2, '5,35 mm', 'middle', { c: '#a11c14', liso: 1 }) + (enBata ? l('M12.12 28.3H13.85M12.12 28v.6M13.85 28v.6', '#c2261d') + t(13, 27.7, '1,7', 'middle', { c: '#a11c14', liso: 1 }) : '');
+    });
+  }
+  function pinceladas(id, cruzada) {
+    return lamina(cruzada ? 'Segunda capa cruzada' : 'Primera capa en una sola dirección', [-16, 12.4, 62, 47], function () {
+      var o = [fig(id, cruzada ? ['brillo'] : [])], i;
+      for (i = 0; i < 6; i++) o.push(l('M' + (4.4 + i * 3.1) + ' 24V43', '#4aa8d8', cruzada ? .35 : .9, 'opacity="' + (cruzada ? .5 : .55) + '"'));
+      if (cruzada) for (i = 0; i < 6; i++) o.push(l('M3.4 ' + (25 + i * 3.4) + 'H21', '#4aa8d8', .9, 'opacity=".55"'));
+      o.push(cruzada ? flecha(27, 34, 36, 34) : flecha(30, 26, 30, 38), t(27, cruzada ? 31 : 23.6, cruzada ? '2.ª capa' : '1.ª capa'), nota(27, 46, 'nombre: a toques', 'start', 16.5, 30.4));
+      return o.join('');
+    }).replace('nombre: a toques', 'Ruth: a toques');
+  }
+
+  root.DIBUJOS = { svg: function (id) { return D[id] ? D[id]() : ''; }, ids: Object.keys(D) };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/* Ruth en 3D: extruye las mismas siluetas en milímetros de figura.js con los
+   grosores reales de la guía (cuerpo 6,5 · cabeza 9 · coleta 3 · piezas finas 0,6–1,2).
+   Carga three.min.js bajo demanda; si no hay WebGL la web se queda con el dibujo 2D. */
+(function (root) {
+  'use strict';
+  var F = root.FIGURA, G = F.G, C = F.C, T = null;
+
+  // Junta pelo-piel: la cabeza es un mosaico, así que cada color es una pieza completa.
+  var JUNTA_ID = 'M2.3 10.7L3.6 9.8C6.2 8.7 10.2 7.2 12.6 6.05C14 5.4 15.2 4.8 15.95 4.45C17.4 5.5 19.7 7.6 20.65 9.65L22 10.6';
+  var PIEL = JUNTA_ID + 'C22.3 11 22.2 11.5 22.15 11.95C22.05 12.95 21.35 13.45 20.12 13.3C18.97 16.39 16 18.5 12.1 18.5C8.2 18.5 5.23 16.39 4.08 13.3C2.85 13.65 2.05 12.95 2 11.9C1.95 11.4 2.05 11 2.3 10.7Z';
+  var PELO = G.peloBorde + 'L20.65 9.65C19.7 7.6 17.4 5.5 15.95 4.45C15.2 4.8 14 5.4 12.6 6.05C10.2 7.2 6.2 8.7 3.6 9.8Z';
+  var OREJAS = 'M3.8 10.25C3.6 11.5 3.7 12.6 3.95 13.5M20.4 10.3C20.6 11.4 20.5 12.4 20.3 13.35';
+
+  function trazos(d) { // -> [{cerrado, seg:[{t:'L'|'C'|'Q', p:[...]}], ini}]
+    var tk = d.match(/[a-zA-Z]|-?(?:\d*\.\d+|\d+)/g), i = 0, x = 0, y = 0, out = [], cur = null, c = '';
+    var n = function () { return parseFloat(tk[i++]); };
+    while (i < tk.length) {
+      if (/[a-zA-Z]/.test(tk[i])) c = tk[i++];
+      if (c === 'M') { x = n(); y = n(); cur = { ini: [x, y], seg: [], cerrado: false }; out.push(cur); c = 'L'; }
+      else if (c === 'L') { x = n(); y = n(); cur.seg.push({ t: 'L', p: [x, y] }); }
+      else if (c === 'H' || c === 'h') { x = c === 'H' ? n() : x + n(); cur.seg.push({ t: 'L', p: [x, y] }); }
+      else if (c === 'V' || c === 'v') { y = c === 'V' ? n() : y + n(); cur.seg.push({ t: 'L', p: [x, y] }); }
+      else if (c === 'C') { var a = [n(), n(), n(), n(), n(), n()]; x = a[4]; y = a[5]; cur.seg.push({ t: 'C', p: a }); }
+      else if (c === 'Q') { var q = [n(), n(), n(), n()]; x = q[2]; y = q[3]; cur.seg.push({ t: 'Q', p: q }); }
+      else if (c === 'Z' || c === 'z') { cur.cerrado = true; x = cur.ini[0]; y = cur.ini[1]; }
+      else throw new Error('trazo ' + c);
+    }
+    return out;
+  }
+  function camino(tr, clase) {
+    var s = new clase(); s.moveTo(tr.ini[0], -tr.ini[1]);
+    tr.seg.forEach(function (g) {
+      var p = g.p;
+      if (g.t === 'L') s.lineTo(p[0], -p[1]);
+      else if (g.t === 'C') s.bezierCurveTo(p[0], -p[1], p[2], -p[3], p[4], -p[5]);
+      else s.quadraticCurveTo(p[0], -p[1], p[2], -p[3]);
+    });
+    return s;
+  }
+
+  function cargar() {
+    if (root.THREE) return Promise.resolve(root.THREE);
+    return new Promise(function (ok, mal) {
+      var s = document.createElement('script'); s.src = 'three.min.js';
+      s.onload = function () { root.THREE ? ok(root.THREE) : mal(new Error('three')); }; s.onerror = mal;
+      document.head.appendChild(s);
+    });
+  }
+
+  function crear() {
+    var lienzo = document.createElement('canvas');
+    lienzo.className = 'lienzo3d'; lienzo.tabIndex = 0;
+    lienzo.setAttribute('role', 'img');
+    lienzo.setAttribute('aria-label', 'Figura de Ruth en 3D. Arrastra o usa las flechas izquierda y derecha para girarla.');
+    var ren = new T.WebGLRenderer({ canvas: lienzo, antialias: true, alpha: true });
+    ren.setPixelRatio(Math.min(2, root.devicePixelRatio || 1));
+    ren.toneMapping = T.NoToneMapping;
+    var esc = new T.Scene(), cam = new T.PerspectiveCamera(26, 1, 10, 600);
+
+    // Entorno de estudio: cúpula clara con dos ventanas, para que el barniz tenga algo que reflejar.
+    var est = new T.Scene();
+    est.add(new T.Mesh(new T.SphereGeometry(50, 24, 12), new T.MeshBasicMaterial({ color: 0xb9beb9, side: T.BackSide })));
+    [[-26, 22, 26, 20, 30, 5], [30, 10, 18, 9, 34, 2.6], [0, 40, 0, 40, 40, 2]].forEach(function (v) {
+      var m = new T.Mesh(new T.PlaneGeometry(v[3], v[4]), new T.MeshBasicMaterial({ color: new T.Color(v[5], v[5], v[5]), side: T.DoubleSide }));
+      m.position.set(v[0], v[1], v[2]); m.lookAt(0, 0, 0); est.add(m);
+    });
+    var pm = new T.PMREMGenerator(ren); esc.environment = pm.fromScene(est, .03).texture; pm.dispose();
+    var sol = new T.DirectionalLight(0xfff6ea, .95); sol.position.set(-40, 50, 80); esc.add(sol);
+    var rel = new T.DirectionalLight(0xffffff, .75); rel.position.set(60, 20, 70); esc.add(rel);
+
+    var fig = new T.Group(), piezas = [], lineas = [];
+    var centro = new T.Group(); centro.add(fig); esc.add(centro); fig.position.set(-12.12, 27.4, -4.5);
+
+    var negro = new T.MeshPhysicalMaterial({ color: C.tinta, roughness: .45, clearcoat: .35, clearcoatRoughness: .3, envMapIntensity: .3 });
+    var surco = new T.MeshStandardMaterial({ color: '#8c7060', roughness: .9 });
+    var fantasma = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .13, depthWrite: false });
+    var metal = new T.MeshStandardMaterial({ color: 0xd3d8da, metalness: .95, roughness: .28 });
+
+    function barro(color) { return new T.MeshPhysicalMaterial({ color: color, roughness: .55, clearcoat: 0, clearcoatRoughness: .18, envMapIntensity: .78 }); }
+    /* capa: clave de progreso · dz/dy: hacia dónde se separa en el despiece */
+    function anadir(malla, capa, color, sep) {
+      var g = new T.Group(); g.add(malla); fig.add(g);
+      malla.userData.barro = barro(color);
+      piezas.push({ g: g, m: malla, capa: capa, sep: sep || [0, 0, 0] });
+      return g;
+    }
+    function placa(d, z, alto, capa, color, sep, bisel) {
+      var b = bisel == null ? .28 : bisel, bt = Math.min(alto * .3, .55);
+      var formas = trazos(d).map(function (t) { return camino(t, T.Shape); });
+      var geo = new T.ExtrudeGeometry(formas, { depth: alto - 2 * bt, bevelEnabled: true, bevelSize: b, bevelOffset: -b, bevelThickness: bt, bevelSegments: 4, curveSegments: 18 });
+      geo.translate(0, 0, bt);
+      var m = new T.Mesh(geo); m.position.z = z;
+      return anadir(m, capa, color, sep);
+    }
+    function linea(d, z, r, capa, pintura, grupo) {
+      trazos(d).forEach(function (t) {
+        var pts = camino(t, T.Path).getPoints(14).map(function (p) { return new T.Vector3(p.x, p.y, 0); });
+        var lim = pts.filter(function (p, i) { return !i || p.distanceTo(pts[i - 1]) > .01; });
+        var c = new T.CurvePath(); for (var i = 1; i < lim.length; i++) c.add(new T.LineCurve3(lim[i - 1], lim[i]));
+        var m = new T.Mesh(new T.TubeGeometry(c, Math.max(8, lim.length * 2), r, 6, false)); m.position.z = z; m.scale.z = .45;
+        [0, lim.length - 1].forEach(function (k) { var e = new T.Mesh(new T.SphereGeometry(r, 8, 6)); e.position.copy(lim[k]); m.add(e); });
+        grupo.add(m); lineas.push({ m: m, capa: capa, pintura: pintura });
+      });
+    }
+    function punto(x, y, z, rx, ry, capa, pintura, grupo) {
+      var m = new T.Mesh(new T.SphereGeometry(1, 20, 14)); m.position.set(x, -y, z); m.scale.set(rx, ry, .22); grupo.add(m);
+      lineas.push({ m: m, capa: capa, pintura: pintura });
+    }
+
+    // --- cuerpo ---
+    var bata = placa(G.bata, 0, 6.5, 'bata', C.blanco, [0, 0, 0]);
+    placa(G.piernas.replace('L20.75 54.8L3.3 54.8Z', 'L20.75 54.8C20.75 52.75 18.9 51.45 16.5 51.45C14.15 51.45 12.2 52.75 12.2 54.8L12.05 54.8C12.05 52.7 10.1 51.35 7.7 51.35C5.3 51.35 3.35 52.7 3.35 54.8L3.3 54.8Z'), 0, 6.5, 'piernas', C.verde, [0, -6, 0]);
+    placa(G.zapatoI + G.zapatoD, 0, 6.5, 'zapatos', C.blanco, [0, -11, 0]);
+    placa(G.camiseta, 6.3, .8, 'camiseta', C.naranja, [0, 0, 8], .06);
+    placa(G.cuello, 6.9, .6, 'cuello', C.carne, [0, 2, 13], .06);
+    placa(G.solapaI + G.solapaD, 6.3, 1.15, 'solapas', C.blanco, [0, 0, 17], .13);
+    placa(G.cruz, 6.3, .8, 'cruz', C.verde, [-2, 0, 10], .06).children[0].userData.sinCanto = true;
+    linea(G.lineaCentral, 6.5, .2, 'ranurasCuerpo', 'tinta', bata);
+    linea(G.mangaI + G.mangaD, 6.5, .2, 'ranurasCuerpo', 'tinta', bata);
+    linea('M12.12 44.95L12.12 51.6', 6.5, .2, 'ranurasCuerpo', 'tinta', piezas[1].g);
+    G.botones.forEach(function (p) { punto(p[0], p[1], 6.5, .52, .52, 'ranurasCuerpo', 'tinta', bata); });
+    [G.bolsilloI, G.bolsilloD].forEach(function (b) {
+      var a = b.r * Math.PI / 180, cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+      var e = [[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]].map(function (s) { var u = s[0] * b.w / 2, v = s[1] * b.h / 2; return (cx + u * Math.cos(a) - v * Math.sin(a)).toFixed(3) + ' ' + (cy + u * Math.sin(a) + v * Math.cos(a)).toFixed(3); });
+      linea('M' + e.join('L'), 6.5, .18, 'ranurasCuerpo', 'tinta', bata);
+    });
+    // nombre: la tinta es una calcomanía sobre la bata
+    var cv = document.createElement('canvas'); cv.width = 512; cv.height = 224;
+    var tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8;
+    function rotular() {
+      var x = cv.getContext('2d'); x.clearRect(0, 0, 512, 224); x.fillStyle = C.tinta; x.font = '800 200px Nunito, "Arial Rounded MT Bold", Arial, sans-serif';
+      x.textBaseline = 'alphabetic'; var w = x.measureText('Ruth').width; x.save(); x.scale(496 / w, 1); x.fillText('Ruth', 8 * w / 496, 180); x.restore(); tex.needsUpdate = true;
+    }
+    rotular(); if (document.fonts && document.fonts.load) document.fonts.load('800 40px Nunito').then(function () { rotular(); pedir(); }, function () { });
+    var nombre = new T.Mesh(new T.PlaneGeometry(5.6, 2.45), new T.MeshBasicMaterial({ map: tex, transparent: true, polygonOffset: true, polygonOffsetFactor: -2 }));
+    nombre.position.set(16.55, -30.15, 6.56); bata.add(nombre);
+    // blíster y mano
+    var bl = placa('M-1.65 -2.9L1.65 -2.9Q2.4 -2.9 2.4 -2.15L2.4 2.15Q2.4 2.9 1.65 2.9L-1.65 2.9Q-2.4 2.9 -2.4 2.15L-2.4 -2.15Q-2.4 -2.9 -1.65 -2.9Z', 0, .9, 'blister', C.blister, [-4, 0, 14], .13);
+    bl.children[0].position.set(6.43, -34.08, 6.4); bl.children[0].rotation.z = -44.6 * Math.PI / 180;
+    [-1.85, 0, 1.85].forEach(function (y) { [-1.15, 1.15].forEach(function (x) {
+      var m = new T.Mesh(new T.SphereGeometry(1, 16, 10)); m.position.set(x, y, .85); m.scale.set(.78, .55, .4); m.userData.barro = barro('#f7f2e6'); bl.children[0].add(m);
+      var aro = new T.Mesh(new T.TorusGeometry(1, .13, 6, 24)); aro.position.set(x, y, .9); aro.scale.set(.8, .57, .6); bl.children[0].add(aro);
+      piezas.push({ m: m, capa: 'blister' }); lineas.push({ m: aro, capa: 'blister', pintura: 'tinta' });
+    }); });
+    var mano = placa(G.mano, 7.1, 1.3, 'mano', C.carne, [-4, 0, 20], .16);
+    linea(G.dedos, 8.42, .15, 'mano', 'tinta', mano);
+
+    // --- cabeza ---
+    var sube = 9;
+    var piel = placa(PIEL, 0, 9, 'cabeza', C.carne, [0, sube, 0]);
+    placa(PELO, 0, 9, 'cabeza', C.pelo, [0, sube + 6, 0]);
+    linea(OREJAS, 9, .17, 'ranurasCabeza', 'tinta', piel);
+    linea(G.mechon, 9, .16, 'ranurasCabeza', 'tinta', piezas[piezas.length - 1].g);
+    placa(G.coleta, 6.55, 3.1, 'coleta', C.pelo, [9, 2, 6], .3);
+    var lazo = placa(G.lazoI + G.lazoD, 8.9, .95, 'lazo', C.naranja, [-5, sube + 8, 8], .12);
+    var nudo = new T.Mesh(new T.SphereGeometry(.72, 18, 12)); nudo.position.set(G.lazoNudo[0], -G.lazoNudo[1], 9.75); nudo.userData.barro = barro('#d97636'); lazo.add(nudo);
+    piezas.push({ m: nudo, capa: 'lazo' });
+    G.ojos.forEach(function (p) { punto(p[0], p[1], 9, .8, 1.15, 'ojos', 'ojos', piel); });
+    linea(G.sonrisa, 9, .22, 'sonrisa', 'sonrisa', piel); linea(G.comisuras, 9, .18, 'sonrisa', 'sonrisa', piel);
+
+    // --- clip: boca hacia abajo, punta a 18 mm de los pies ---
+    var clip = new T.Group(); fig.add(clip);
+    function caja(w, h, d, x, y, z, rx) { var m = new T.Mesh(new T.BoxGeometry(w, h, d), metal); m.position.set(x, y, z); m.rotation.x = rx || 0; clip.add(m); return m; }
+    caja(6, 33, .6, 12.12, -20.5, -.32); caja(5, 21, .6, 12.12, -26.2, -2, -.12); caja(5, 9, .6, 12.12, -9, -3.6, .42);
+    var eje = new T.Mesh(new T.CylinderGeometry(.9, .9, 6.6, 16), metal); eje.rotation.z = Math.PI / 2; eje.position.set(12.12, -15, -1.9); clip.add(eje);
+
+    // sombra de apoyo
+    var sc = document.createElement('canvas'); sc.width = sc.height = 128; var sx = sc.getContext('2d'), gr = sx.createRadialGradient(64, 64, 4, 64, 64, 62);
+    gr.addColorStop(0, 'rgba(6,22,14,.62)'); gr.addColorStop(1, 'rgba(6,22,14,0)'); sx.fillStyle = gr; sx.fillRect(0, 0, 128, 128);
+    var som = new T.Mesh(new T.PlaneGeometry(38, 20), new T.MeshBasicMaterial({ map: new T.CanvasTexture(sc), transparent: true, depthWrite: false }));
+    som.rotation.x = -Math.PI / 2; som.position.y = -27.7; centro.add(som);
+
+    // --- estado ---
+    var giro = -.42, metaGiro = -.42, incl = .06, metaIncl = .06, sep = 0, metaSep = 0, tocado = false, vivo = false, raf = 0, t0 = 0, visible = true;
+    var quieto = root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function pintar(capas) {
+      var on = function (k) { return capas === 'todo' || !!capas[k]; };
+      piezas.forEach(function (p) {
+        var h = on(p.capa), m = p.m, b = m.userData.barro;
+        b.clearcoat = on('brillo') ? .9 : 0; b.roughness = on('brillo') ? .42 : .72;
+        m.material = !h ? fantasma : Array.isArray(m.geometry.groups) && m.geometry.groups.length ? [b, on('canto') && !m.userData.sinCanto ? negro : b] : b;
+      });
+      lineas.forEach(function (l) {
+        l.m.visible = on(l.capa) && !(l.pintura !== 'tinta' && !on(l.pintura));
+        var mat = on(l.pintura) ? negro : surco; l.m.material = mat; l.m.children.forEach(function (c) { c.material = mat; });
+      });
+      nombre.visible = on('nombre'); clip.visible = on('montada');
+      pedir();
+    }
+    function tamano() {
+      var w = lienzo.clientWidth, h = lienzo.clientHeight; if (!w || !h) return;
+      var pr = ren.getPixelRatio(); if (lienzo.width === Math.round(w * pr) && lienzo.height === Math.round(h * pr)) return;
+      ren.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
+    }
+    function cuadro(t) {
+      raf = 0; if (!lienzo.isConnected || !visible || document.hidden) { vivo = false; return; }
+      var dt = Math.min(.05, (t - t0) / 1000 || .016); t0 = t; tamano();
+      if (!tocado && !quieto) metaGiro = -.1 + Math.sin(t / 2600) * .55;
+      var k = quieto ? 1 : 1 - Math.exp(-dt * 9);
+      giro += (metaGiro - giro) * k; incl += (metaIncl - incl) * k; sep += (metaSep - sep) * (quieto ? 1 : 1 - Math.exp(-dt * 5));
+      centro.rotation.set(incl, giro, 0);
+      piezas.forEach(function (p) { if (p.g) p.g.position.set(p.sep[0] * sep, p.sep[1] * sep, p.sep[2] * sep); });
+      clip.position.z = -10 * sep; som.material.opacity = 1 - sep;
+      var alto = 58.5 + 29 * sep, ancho = 31 + 16 * sep, tg = Math.tan(cam.fov * Math.PI / 360);
+      cam.position.set(0, 1.5 * sep, Math.max(alto / 2 / tg, ancho / 2 / tg / cam.aspect) + 5); cam.lookAt(0, 1.5 * sep, 0);
+      ren.render(esc, cam);
+      if ((!tocado && !quieto) || Math.abs(metaGiro - giro) > .001 || Math.abs(metaIncl - incl) > .001 || Math.abs(metaSep - sep) > .001) pedir(); else vivo = false;
+    }
+    function pedir() { if (!raf) { vivo = true; raf = requestAnimationFrame(cuadro); } }
+
+    var id = null, px = 0, py = 0;
+    lienzo.addEventListener('pointerdown', function (e) { id = e.pointerId; px = e.clientX; py = e.clientY; tocado = true; try { lienzo.setPointerCapture(id); } catch (x) { } });
+    lienzo.addEventListener('pointermove', function (e) { if (e.pointerId !== id) return; metaGiro += (e.clientX - px) * .012; if (e.pointerType === 'mouse') metaIncl = Math.max(-.5, Math.min(.7, metaIncl + (e.clientY - py) * .006)); px = e.clientX; py = e.clientY; pedir(); });
+    ['pointerup', 'pointercancel'].forEach(function (n) { lienzo.addEventListener(n, function () { id = null; }); });
+    lienzo.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); tocado = true; metaGiro += e.key === 'ArrowLeft' ? -.35 : .35; pedir(); } });
+    new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; if (visible) pedir(); }).observe(lienzo);
+    new ResizeObserver(pedir).observe(lienzo);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) pedir(); });
+
+    return {
+      lienzo: lienzo, pintar: pintar,
+      despiece: function (v) { metaSep = v ? 1 : 0; if (v) { tocado = true; metaGiro = -.75; metaIncl = .12; } pedir(); },
+      mirar: function (detras) { tocado = true; metaGiro = detras ? Math.PI - .45 : -.25; metaIncl = .06; pedir(); },
+      montar: function (hueco) { if (lienzo.parentNode !== hueco) hueco.appendChild(lienzo); pedir(); }
+    };
+  }
+
+  var promesa = null;
+  root.RUTH3D = {
+    abrir: function () {
+      if (!promesa) promesa = cargar().then(function (t) { T = t; return crear(); }).catch(function () { return null; });
+      return promesa;
+    }
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
 window.DIBUJO_ORIGINAL = "data:image/png;base64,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";
 </script>
 <script>
 {
 'use strict';
-const D = window.GUIA, F = window.FIGURA;
+const D = window.GUIA, F = window.FIGURA, DIB = window.DIBUJOS;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -1169,15 +1587,15 @@ let descargas = null;
   for (let i = 0; i < 12 && !(window.claude && typeof window.claude.use === 'function'); i++) await new Promise(r => setTimeout(r, 250));
   try { if (window.claude && typeof window.claude.use === 'function') descargas = await window.claude.use('downloads'); } catch (e) { descargas = null; }
 })();
-async function descargar(nombre, texto) {
+async function descargar(nombre, texto, fallo) {
   if (descargas) {
-    try { await descargas.save({ filename: nombre, data: texto }); toast('Copia guardada: ' + nombre); }
-    catch (e) { if (!e || e.code !== 'declined') toast('No se pudo guardar el archivo: usa «Copiar progreso»'); }
+    try { await descargas.save({ filename: nombre, data: texto }); toast('Guardado: ' + nombre); }
+    catch (e) { if (!e || e.code !== 'declined') toast(fallo || 'No se pudo guardar el archivo: usa «Copiar progreso»'); }
     return;
   }
   try {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([texto], { type: 'application/json' }));
+    a.href = URL.createObjectURL(texto instanceof Blob ? texto : new Blob([texto], { type: 'application/json' }));
     a.download = nombre; document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   } catch (e) { }
@@ -1207,34 +1625,39 @@ function renderTop() {
   $('#nPasos').textContent = st.hech + '/' + st.tot;
 }
 
+/* ------------------------------------------------------------ figura 3D */
+let modo3d = 'fin', detras3d = false, despiece3d = false, ruth3d = null;
+async function montar3D() {
+  if (!$('#escena') || !window.RUTH3D) return;
+  if (!ruth3d) { ruth3d = await window.RUTH3D.abrir(); if (!ruth3d) { $$('.m3d').forEach(b => b.remove()); return; } }
+  const hueco = $('#escena'); if (!hueco) return;
+  ruth3d.pintar(modo3d === 'yo' ? capasHechas() : 'todo');
+  ruth3d.montar(hueco); hueco.classList.add('lista');
+}
+
 /* ------------------------------------------------------------ vista: inicio */
 function vInicio() {
   const st = stats(), sig = siguiente(), p = presupuesto();
   const capas = capasHechas();
   const vacio = st.hech === 0;
-  let h = '<div class="mat hero"><div class="wrap"><div>';
-  h += '<div class="kicker" style="color:var(--pelo)">Guía de taller v3 · hecho a mano</div>';
-  h += '<h1>Muñequito de bata de Ruth</h1>';
-  h += '<p class="lead">Figurita de 55 mm en arcilla polimérica que se engancha al bolsillo de la bata. Aquí tienes cada paso con sus medidas, la lista de la compra y tu progreso. Marca los pasos y la figura se irá completando.</p>';
-  h += '<div class="stats">';
-  h += '<div class="stat"><b>' + st.pct + ' %</b><span>completado</span></div>';
-  h += '<div class="stat"><b>' + st.hech + ' / ' + st.tot + '</b><span>pasos hechos</span></div>';
-  h += '<div class="stat"><b>' + p.tengo + ' / ' + p.totalEsenc + '</b><span>materiales clave</span></div>';
-  h += '<div class="stat"><b>' + fDur(tiempoInvertido()) + '</b><span>de trabajo (8–10 h)</span></div>';
-  h += '</div>';
+  const c3 = modo3d === 'yo' ? capas : 'todo';
+  let h = '<div class="mat hero"><div class="wrap">';
+  h += '<div class="h-tit"><h1>Muñequito de bata de Ruth</h1></div>';
+  h += '<div class="h-fig"><div class="escena" id="escena">' + F.svg({ capas: c3, fantasma: true, id: 'hero', titulo: modo3d === 'yo' ? 'Tu figura: ' + st.pct + ' %' : 'La figura terminada', clase: 'plano' }) + '</div>';
+  h += '<div class="mandos"><div class="seg2" role="group" aria-label="Qué figura ver"><button data-act="ver-3d" data-v="fin" aria-pressed="' + (modo3d !== 'yo') + '">Terminada</button><button data-act="ver-3d" data-v="yo" aria-pressed="' + (modo3d === 'yo') + '">Como la llevas</button></div>';
+  h += '<button class="m3d" data-act="detras-3d" aria-pressed="' + detras3d + '">Detrás</button><button class="m3d" data-act="despiece-3d" aria-pressed="' + despiece3d + '">Piezas</button></div></div>';
+  h += '<div class="h-sig">';
   if (sig) {
-    h += '<div class="next"><div class="k">Siguiente paso · Fase ' + sig.f.num + ' · ' + esc(sig.f.titulo) + '</div><h3>' + esc(sig.p.t) + '</h3>';
+    h += '<div class="next"><div class="k">' + (vacio ? 'Empieza por aquí' : 'Siguiente paso') + ' · fase ' + sig.f.num + '</div><h3>' + esc(sig.p.t) + '</h3>';
     h += '<div class="row"><a class="btn" href="#fase-' + sig.f.num + '" data-act="ir-paso" data-id="' + sig.p.id + '">Ver el paso</a><button class="btn acc" data-act="taller-abrir">Modo taller</button><button class="btn sec" data-act="marcar" data-id="' + sig.p.id + '">Hecho ✓</button></div></div>';
   } else {
     h += '<div class="next"><div class="k">¡Terminado!</div><h3>Ruth ya está en el bolsillo</h3><p class="small" style="margin:0">Haz una foto junto al dibujo original y guárdala en Progreso.</p></div>';
   }
-  h += '</div>';
-  h += '<div class="stage" style="height:min(420px,76vw)"><div style="height:100%;display:flex;align-items:flex-end;gap:12px;background:rgba(255,255,255,.94);border-radius:18px;padding:16px 18px;box-shadow:0 10px 28px rgba(0,0,0,.22)">';
-  h += '<div style="height:100%;aspect-ratio:9/57">' + regla() + '</div>';
-  h += '<div style="height:100%;aspect-ratio:27.2/57">' + F.svg({ capas: vacio ? {} : capas, fantasma: true, vistaPrevia: true, id: 'hero', titulo: 'Tu figura: ' + st.pct + ' %', clase: 'fig-hero' }) + '</div>';
+  h += '</div><div class="h-info"><p class="lead">Figurita de 55 mm en arcilla polimérica que se engancha al bolsillo de la bata. Cada paso lleva su dibujo y sus medidas; al marcarlo, la pieza aparece en «Como la llevas».</p>';
+  h += '<div class="stats"><div class="stat"><b>' + st.hech + ' / ' + st.tot + '</b><span>pasos hechos</span></div>';
+  h += '<div class="stat"><b>' + p.tengo + ' / ' + p.totalEsenc + '</b><span>materiales clave</span></div>';
+  h += '<div class="stat"><b>' + fDur(tiempoInvertido()) + '</b><span>de unas 8–10 h</span></div></div></div>';
   h += '</div></div>';
-  h += '</div></div>';
-  if (vacio) h += '<div class="wrap"><p class="small muted" style="margin:10px 0 0">La figura aparece en discontinuo: cada pieza se rellena cuando marcas su paso.</p></div>';
 
   // plan por días
   h += '<div class="band"><div class="wrap"><div class="sec-h"><div><h2>Plan de trabajo</h2><p class="muted">8–10 horas activas repartidas en 6 días, con esperas de horno, barniz y epoxi. ' + (S.inicio ? 'Fechas calculadas desde tu Día 1.' : '<a href="#progreso">Pon la fecha de inicio</a> y verás las fechas.') + '</p></div></div><div class="dias">';
@@ -1251,10 +1674,6 @@ function vInicio() {
   });
   h += '</div></div></div>';
 
-  // novedades
-  h += '<div class="band alt"><div class="wrap"><div class="sec-h"><div><h2>Qué mejora esta versión</h2><p class="muted">He medido tu dibujo sobre una cuadrícula milimetrada y revisado cada cifra de la guía anterior. Estos son los cambios que afectan al resultado.</p></div></div><div class="grid3">';
-  D.cambios.forEach(c => { h += '<div class="card"><h3>' + esc(c.t) + '</h3><p class="small" style="margin:0">' + esc(c.d) + '</p></div>'; });
-  h += '</div></div></div>';
   return h;
 }
 
@@ -1320,7 +1739,7 @@ function vPasos() {
   const f = FASE[S.fase] || D.fases[0];
   const sf = statsFase(f);
   let h = '<div class="band"><div class="wrap">';
-  h += '<div class="sec-h"><div><h2>Paso a paso</h2><p class="muted">11 fases con su punto de control. Marca cada paso al terminarlo; los temporizadores avisan con sonido.</p></div><button class="btn acc" data-act="taller-abrir">Modo taller (pantalla grande)</button></div>';
+  h += '<div class="sec-h"><div><h2>Paso a paso</h2><p class="muted">11 fases con su punto de control. Los dibujos están a escala: en los primeros planos, cada cuadrito es 1 mm. Los temporizadores avisan con sonido.</p></div><button class="btn acc" data-act="taller-abrir">Modo taller (pantalla grande)</button></div>';
   h += '<div class="fases-nav" role="tablist" aria-label="Fases">';
   D.fases.forEach(x => {
     const s = statsFase(x);
@@ -1344,12 +1763,13 @@ function vPasos() {
   h += '<ol class="pasos">';
   f.pasos.forEach((p, i) => {
     const hecho = !!S.pasos[p.id];
-    h += '<li class="paso' + (hecho ? ' done' : '') + '" id="p-' + p.id + '"><input type="checkbox" class="check" id="c-' + p.id + '" data-paso="' + p.id + '"' + (hecho ? ' checked' : '') + ' aria-labelledby="t-' + p.id + '"><div>';
+    const dib = DIB.svg(p.id);
+    h += '<li class="paso' + (hecho ? ' done' : '') + (dib ? ' con-dib' : '') + '" id="p-' + p.id + '"><input type="checkbox" class="check" id="c-' + p.id + '" data-paso="' + p.id + '"' + (hecho ? ' checked' : '') + ' aria-labelledby="t-' + p.id + '"><div>';
     h += '<div class="num">Paso ' + f.num + '.' + (i + 1) + (p.opcional ? ' · <span class="tag">opcional</span>' : '') + (hecho ? ' · <span class="tag g">' + fFecha(new Date(S.pasos[p.id])) + ' ' + fHora(new Date(S.pasos[p.id])) + '</span>' : '') + '</div>';
     h += '<h4 id="t-' + p.id + '"><label for="c-' + p.id + '" style="cursor:pointer">' + esc(p.t) + '</label></h4><p>' + p.d + '</p>';
     if (p.med) h += '<div>' + p.med.map(x => '<span class="med">' + esc(x) + '</span>').join('') + '</div>';
     if (p.timer) h += '<div class="acts"><button class="btn sm" data-act="timer" data-min="' + p.timer.min + '" data-label="' + esc(p.timer.label) + '">⏱ ' + (p.timer.min >= 60 ? (p.timer.min / 60) + ' h' : p.timer.min + ' min') + ' · ' + esc(p.timer.label) + '</button></div>';
-    h += '</div></li>';
+    h += '</div>' + (dib ? '<div class="lam">' + dib + '</div>' : '') + '</li>';
   });
   h += '</ol>';
 
@@ -1431,13 +1851,15 @@ function vReferencia() {
   h += '<div class="cal-area" id="calArea" style="margin-top:12px">' + areaCalibre(k) + '</div></div>';
 
   // plantilla
-  h += '<h3 id="r-plantilla" style="margin-top:26px">Plantilla de corte 1:1</h3><div class="card"><p class="small">Imprime al <b>100 %</b> y comprueba la regla de 50 mm. Si tu visor no abre el diálogo de impresión, usa el <b>Anexo A</b> de la guía en PDF.</p><button class="btn" data-act="imprimir">Imprimir plantilla</button><div style="margin-top:14px;overflow:auto;background:#fff;border-radius:12px;padding:10px">' + (F.plantilla ? F.plantilla({ pantalla: true }) : '') + '</div></div>';
+  h += '<h3 id="r-plantilla" style="margin-top:26px">Plantilla de corte 1:1</h3><div class="card"><p class="small">Descarga el PDF, imprímelo al <b>100 %</b> («tamaño real») en A4 y comprueba que la regla mide 50 mm.</p><button class="btn" data-act="plantilla-pdf">Descargar plantilla en PDF</button><div class="hoja">' + F.plantilla({ pantalla: true }) + '</div></div>';
 
   // problemas
   h += '<h3 id="r-problemas" style="margin-top:26px">Problemas frecuentes</h3><input type="search" class="search" id="buscaProb" placeholder="Buscar: grietas, barniz, ojos…" aria-label="Buscar problema"><div class="card scroll" style="margin-top:10px"><table class="stack" id="tablaProb"><thead><tr><th>Problema</th><th>Causa probable</th><th>Solución</th></tr></thead><tbody>' + D.problemas.map(p => '<tr><td><b>' + esc(p[0]) + '</b></td><td>' + esc(p[1]) + '</td><td>' + esc(p[2]) + '</td></tr>').join('') + '</tbody></table></div>';
 
   // seguridad
   h += '<h3 id="r-seguridad" style="margin-top:26px">Seguridad</h3><div class="card"><ul>' + D.seguridad.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul><p class="small muted" style="margin:0">Fuentes de los datos técnicos:</p><ul class="fuentes small">' + D.fuentes.map(f => '<li><a href="' + esc(f.u) + '" target="_blank" rel="noopener">' + esc(f.t) + ' ↗</a></li>').join('') + '</ul></div>';
+
+  h += '<details style="margin-top:26px"><summary>Qué cambió respecto a la guía v2</summary><div class="grid2">' + D.cambios.map(c => '<p class="small" style="margin:0"><b>' + esc(c.t) + '.</b> ' + esc(c.d) + '</p>').join('') + '</div></details>';
 
   // dibujo
   h += '<h3 id="r-dibujo" style="margin-top:26px">Tu dibujo y la figura de la guía</h3><div class="grid2"><div class="card" style="text-align:center"><img class="drawing" src="' + window.DIBUJO_ORIGINAL + '" alt="Dibujo original de Ruth con bata"><div class="tiny muted">Dibujo original</div></div><div class="card" style="text-align:center">' + F.svg({ capas: 'todo', fantasma: false, id: 'cmp', titulo: 'Figura vectorial' }).replace('class="figura"', 'class="figura" style="width:min(200px,50vw)"') + '<div class="tiny muted">Calco vectorial en milímetros usado en la guía</div></div></div>';
@@ -1562,6 +1984,8 @@ function tallerPintar() {
   const hecho = !!S.pasos[p.id];
   let h = '<div class="kicker">Fase ' + f.num + ' · ' + esc(f.titulo) + ' — paso ' + (i + 1) + ' de ' + f.pasos.length + (p.opcional ? ' · opcional' : '') + '</div>';
   h += '<h2>' + esc(p.t) + (hecho ? ' <span class="tag g" style="font-size:14px;vertical-align:middle">hecho</span>' : '') + '</h2>';
+  const dib = DIB.svg(p.id);
+  if (dib) h += '<div class="lam grande">' + dib + '</div>';
   h += '<p>' + p.d + '</p>';
   if (p.med) h += '<div style="margin:8px 0">' + p.med.map(m => '<span class="med" style="font-size:16px">' + esc(m) + '</span>').join('') + '</div>';
   if (p.timer) h += '<p><button class="btn acc" data-act="timer" data-min="' + p.timer.min + '" data-label="' + esc(p.timer.label) + '">⏱ Iniciar ' + (p.timer.min >= 60 ? fDur(p.timer.min * 60000) : p.timer.min + ' min') + ' · ' + esc(p.timer.label) + '</button></p>';
@@ -1569,7 +1993,7 @@ function tallerPintar() {
   if (p.opcional) h += '<p><button class="btn sec sm" data-act="taller-saltar">Saltar este paso opcional</button></p>';
   const ultimo = f.pasos.length - 1 === i;
   if (ultimo) h += '<div class="control" style="margin-top:20px"><h3>Punto de control de la fase ' + f.num + '</h3>' + f.control.map((c, j) => { const k = f.id + '-' + j; return '<label><input type="checkbox" class="check" id="tk-' + k + '" data-control="' + k + '"' + (S.control[k] ? ' checked' : '') + '><span>' + esc(c) + '</span></label>'; }).join('') + '</div>';
-  h += '<div style="max-width:120px;margin:18px auto 0">' + F.svg({ capas: capasHechas(), fantasma: true, vistaPrevia: .12, id: 'tall' }) + '</div>';
+  if (!dib) h += '<div style="max-width:120px;margin:18px auto 0">' + F.svg({ capas: capasHechas(), fantasma: true, vistaPrevia: .12, id: 'tall' }) + '</div>';
   $('#tallerBody').innerHTML = h;
   $('#tallerBody').scrollTop = 0;
   $('[data-act="taller-ant"]').disabled = tallerIdx === 0;
@@ -1605,6 +2029,7 @@ function render(v) {
   const sec = $('#v-' + v);
   sec.innerHTML = VISTAS[v]();
   if (v === 'pasos' || v === 'progreso') pintarFotos();
+  if (v === 'inicio') montar3D();
 }
 function rerender() {
   const a = document.activeElement, id = a && a.id;
@@ -1632,6 +2057,9 @@ document.addEventListener('click', async e => {
   switch (a) {
     case 'marcar': marcarPaso(id, true); rerender(); break;
     case 'ir-paso': { const x = PASOS.find(y => y.p.id === id); if (x) { S.fase = x.f.id; setTimeout(() => { const el = document.getElementById('p-' + id); if (el) el.scrollIntoView({ block: 'center' }); }, 60); } break; }
+    case 'ver-3d': modo3d = t.dataset.v; rerender(); { const b = $('[data-act="ver-3d"][data-v="' + modo3d + '"]'); if (b) b.focus({ preventScroll: true }); } break;
+    case 'detras-3d': detras3d = !detras3d; t.setAttribute('aria-pressed', detras3d); if (ruth3d) ruth3d.mirar(detras3d); break;
+    case 'despiece-3d': despiece3d = !despiece3d; t.setAttribute('aria-pressed', despiece3d); if (despiece3d) { detras3d = false; const b = $('[data-act="detras-3d"]'); if (b) b.setAttribute('aria-pressed', false); } if (ruth3d) ruth3d.despiece(despiece3d); break;
     case 'fase': { S.fase = id; guardar(); const destino = '#fase-' + FASE[id].num; if (location.hash !== destino) location.hash = destino; else ruta(); break; }
     case 'ir-fase': location.hash = 'fase-' + FASE[id].num; break;
     case 'filtro': S.filtro = t.dataset.v; guardar(); rerender(); break;
@@ -1653,7 +2081,7 @@ document.addEventListener('click', async e => {
     case 'descargar': descargar('progreso-ruth-' + hoyISO() + '.json', JSON.stringify(S, null, 1)); break;
     case 'importar': modal('Importar progreso', '<p class="small">Pega aquí el texto exportado o elige el archivo .json.</p><textarea id="impTxt" style="min-height:160px"></textarea><p><input type="file" accept="application/json,.json" id="impFile"></p>', [{ t: 'Cancelar' }, { t: 'Importar', cls: '', fn: importar }]); break;
     case 'reset': modal('¿Empezar de cero?', '<p>Se borran pasos, materiales, notas, tiempos y temporizadores de este navegador' + (nube.ref ? ' y de tu cuenta' : '') + '. Las fotos se conservan. Exporta antes si quieres una copia.</p>', [{ t: 'Cancelar' }, { t: 'Borrar todo', cls: 'acc', fn: () => { S = def(); guardar(); renderTodo(); toast('Progreso reiniciado'); } }]); break;
-    case 'imprimir': imprimir(); break;
+    case 'plantilla-pdf': plantillaPDF(t); break;
     case 'ver-foto': modal('Foto', '<div class="lightbox"><img src="' + esc(t.dataset.u) + '" alt="Foto ampliada"></div>'); break;
     case 'borrar-foto': modal('¿Borrar esta foto?', '', [{ t: 'Cancelar' }, { t: 'Borrar', cls: 'acc', fn: async () => { try { await fotos.borrar(id); } catch (er) { } pintarFotos(); } }]); break;
     case 'ancla': break;
@@ -1698,11 +2126,30 @@ async function importar() {
     S = Object.assign(def(), o); guardar(); renderTodo(); toast('Progreso importado');
   } catch (e) { toast('Ese texto no es un progreso válido'); return false; }
 }
-function imprimir() {
-  const cont = $('#imprimible');
-  cont.innerHTML = F.plantilla ? F.plantilla({ pantalla: false }) : '';
-  try { window.print(); } catch (e) { }
-  setTimeout(() => toast('Si no se abrió la impresión, usa el Anexo A del PDF'), 800);
+/* PDF A4 con la plantilla a tamaño real: el SVG se dibuja a 400 ppp y se
+   incrusta como imagen de 180 × 182 mm exactos. */
+async function plantillaPDF(boton) {
+  boton.disabled = true;
+  try {
+    const W = 180, H = 182, k = 400 / 25.4, url = URL.createObjectURL(new Blob([F.plantilla({ pantalla: false })], { type: 'image/svg+xml' }));
+    const img = new Image(); await new Promise((ok, mal) => { img.onload = ok; img.onerror = mal; img.src = url; });
+    const c = document.createElement('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    const jpg = new Uint8Array(await (await new Promise(r => c.toBlob(r, 'image/jpeg', .93))).arrayBuffer());
+    const pt = mm => (mm * 72 / 25.4).toFixed(4), enc = new TextEncoder(), trozos = [], pos = []; let n = 0;
+    const mete = d => { const b = typeof d === 'string' ? enc.encode(d) : d; trozos.push(b); n += b.length; };
+    const obj = (i, cab, flujo) => { pos[i] = n; mete(i + ' 0 obj\n' + cab); if (flujo) { mete('\nstream\n'); mete(flujo); mete('\nendstream'); } mete('\nendobj\n'); };
+    const dib = enc.encode('q ' + pt(W) + ' 0 0 ' + pt(H) + ' ' + pt(15) + ' ' + pt(297 - 15 - H) + ' cm /P Do Q');
+    mete('%PDF-1.4\n');
+    obj(1, '<</Type/Catalog/Pages 2 0 R/ViewerPreferences<</PrintScaling/None>>>>');
+    obj(2, '<</Type/Pages/Kids[3 0 R]/Count 1>>');
+    obj(3, '<</Type/Page/Parent 2 0 R/MediaBox[0 0 ' + pt(210) + ' ' + pt(297) + ']/Resources<</XObject<</P 4 0 R>>>>/Contents 5 0 R>>');
+    obj(4, '<</Type/XObject/Subtype/Image/Width ' + c.width + '/Height ' + c.height + '/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ' + jpg.length + '>>', jpg);
+    obj(5, '<</Length ' + dib.length + '>>', dib);
+    const xref = n; mete('xref\n0 6\n0000000000 65535 f \n' + [1, 2, 3, 4, 5].map(i => String(pos[i]).padStart(10, '0') + ' 00000 n \n').join('') + 'trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n' + xref + '\n%%EOF\n');
+    await descargar('plantilla-ruth-1a1.pdf', new Blob(trozos, { type: 'application/pdf' }), 'No se pudo guardar: usa el Anexo A de la guía en PDF');
+  } catch (e) { toast('No se pudo crear el PDF: usa el Anexo A de la guía'); }
+  boton.disabled = false;
 }
 
 /* ------------------------------------------------------------ arranque */

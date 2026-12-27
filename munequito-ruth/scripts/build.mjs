@@ -11,6 +11,8 @@ const reemplazos = {
   '/*__CSS__*/': leer('src/app.css'),
   '/*__DATA__*/': scriptSeguro(leer('src/data.js')),
   '/*__FIGURA__*/': scriptSeguro(leer('src/figura.js')),
+  '/*__DIBUJOS__*/': scriptSeguro(leer('src/dibujos.js')),
+  '/*__RUTH3D__*/': scriptSeguro(leer('src/ruth3d.js')),
   '/*__IMG__*/': 'data:image/png;base64,' + img,
   '/*__APP__*/': scriptSeguro(leer('src/app.js'))
 };

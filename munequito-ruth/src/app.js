@@ -1,6 +1,6 @@
 {
 'use strict';
-const D = window.GUIA, F = window.FIGURA;
+const D = window.GUIA, F = window.FIGURA, DIB = window.DIBUJOS;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -161,15 +161,15 @@ let descargas = null;
   for (let i = 0; i < 12 && !(window.claude && typeof window.claude.use === 'function'); i++) await new Promise(r => setTimeout(r, 250));
   try { if (window.claude && typeof window.claude.use === 'function') descargas = await window.claude.use('downloads'); } catch (e) { descargas = null; }
 })();
-async function descargar(nombre, texto) {
+async function descargar(nombre, texto, fallo) {
   if (descargas) {
-    try { await descargas.save({ filename: nombre, data: texto }); toast('Copia guardada: ' + nombre); }
-    catch (e) { if (!e || e.code !== 'declined') toast('No se pudo guardar el archivo: usa «Copiar progreso»'); }
+    try { await descargas.save({ filename: nombre, data: texto }); toast('Guardado: ' + nombre); }
+    catch (e) { if (!e || e.code !== 'declined') toast(fallo || 'No se pudo guardar el archivo: usa «Copiar progreso»'); }
     return;
   }
   try {
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([texto], { type: 'application/json' }));
+    a.href = URL.createObjectURL(texto instanceof Blob ? texto : new Blob([texto], { type: 'application/json' }));
     a.download = nombre; document.body.appendChild(a); a.click();
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   } catch (e) { }
@@ -199,34 +199,39 @@ function renderTop() {
   $('#nPasos').textContent = st.hech + '/' + st.tot;
 }
 
+/* ------------------------------------------------------------ figura 3D */
+let modo3d = 'fin', detras3d = false, despiece3d = false, ruth3d = null;
+async function montar3D() {
+  if (!$('#escena') || !window.RUTH3D) return;
+  if (!ruth3d) { ruth3d = await window.RUTH3D.abrir(); if (!ruth3d) { $$('.m3d').forEach(b => b.remove()); return; } }
+  const hueco = $('#escena'); if (!hueco) return;
+  ruth3d.pintar(modo3d === 'yo' ? capasHechas() : 'todo');
+  ruth3d.montar(hueco); hueco.classList.add('lista');
+}
+
 /* ------------------------------------------------------------ vista: inicio */
 function vInicio() {
   const st = stats(), sig = siguiente(), p = presupuesto();
   const capas = capasHechas();
   const vacio = st.hech === 0;
-  let h = '<div class="mat hero"><div class="wrap"><div>';
-  h += '<div class="kicker" style="color:var(--pelo)">Guía de taller v3 · hecho a mano</div>';
-  h += '<h1>Muñequito de bata de Ruth</h1>';
-  h += '<p class="lead">Figurita de 55 mm en arcilla polimérica que se engancha al bolsillo de la bata. Aquí tienes cada paso con sus medidas, la lista de la compra y tu progreso. Marca los pasos y la figura se irá completando.</p>';
-  h += '<div class="stats">';
-  h += '<div class="stat"><b>' + st.pct + ' %</b><span>completado</span></div>';
-  h += '<div class="stat"><b>' + st.hech + ' / ' + st.tot + '</b><span>pasos hechos</span></div>';
-  h += '<div class="stat"><b>' + p.tengo + ' / ' + p.totalEsenc + '</b><span>materiales clave</span></div>';
-  h += '<div class="stat"><b>' + fDur(tiempoInvertido()) + '</b><span>de trabajo (8–10 h)</span></div>';
-  h += '</div>';
+  const c3 = modo3d === 'yo' ? capas : 'todo';
+  let h = '<div class="mat hero"><div class="wrap">';
+  h += '<div class="h-tit"><h1>Muñequito de bata de Ruth</h1></div>';
+  h += '<div class="h-fig"><div class="escena" id="escena">' + F.svg({ capas: c3, fantasma: true, id: 'hero', titulo: modo3d === 'yo' ? 'Tu figura: ' + st.pct + ' %' : 'La figura terminada', clase: 'plano' }) + '</div>';
+  h += '<div class="mandos"><div class="seg2" role="group" aria-label="Qué figura ver"><button data-act="ver-3d" data-v="fin" aria-pressed="' + (modo3d !== 'yo') + '">Terminada</button><button data-act="ver-3d" data-v="yo" aria-pressed="' + (modo3d === 'yo') + '">Como la llevas</button></div>';
+  h += '<button class="m3d" data-act="detras-3d" aria-pressed="' + detras3d + '">Detrás</button><button class="m3d" data-act="despiece-3d" aria-pressed="' + despiece3d + '">Piezas</button></div></div>';
+  h += '<div class="h-sig">';
   if (sig) {
-    h += '<div class="next"><div class="k">Siguiente paso · Fase ' + sig.f.num + ' · ' + esc(sig.f.titulo) + '</div><h3>' + esc(sig.p.t) + '</h3>';
+    h += '<div class="next"><div class="k">' + (vacio ? 'Empieza por aquí' : 'Siguiente paso') + ' · fase ' + sig.f.num + '</div><h3>' + esc(sig.p.t) + '</h3>';
     h += '<div class="row"><a class="btn" href="#fase-' + sig.f.num + '" data-act="ir-paso" data-id="' + sig.p.id + '">Ver el paso</a><button class="btn acc" data-act="taller-abrir">Modo taller</button><button class="btn sec" data-act="marcar" data-id="' + sig.p.id + '">Hecho ✓</button></div></div>';
   } else {
     h += '<div class="next"><div class="k">¡Terminado!</div><h3>Ruth ya está en el bolsillo</h3><p class="small" style="margin:0">Haz una foto junto al dibujo original y guárdala en Progreso.</p></div>';
   }
-  h += '</div>';
-  h += '<div class="stage" style="height:min(420px,76vw)"><div style="height:100%;display:flex;align-items:flex-end;gap:12px;background:rgba(255,255,255,.94);border-radius:18px;padding:16px 18px;box-shadow:0 10px 28px rgba(0,0,0,.22)">';
-  h += '<div style="height:100%;aspect-ratio:9/57">' + regla() + '</div>';
-  h += '<div style="height:100%;aspect-ratio:27.2/57">' + F.svg({ capas: vacio ? {} : capas, fantasma: true, vistaPrevia: true, id: 'hero', titulo: 'Tu figura: ' + st.pct + ' %', clase: 'fig-hero' }) + '</div>';
+  h += '</div><div class="h-info"><p class="lead">Figurita de 55 mm en arcilla polimérica que se engancha al bolsillo de la bata. Cada paso lleva su dibujo y sus medidas; al marcarlo, la pieza aparece en «Como la llevas».</p>';
+  h += '<div class="stats"><div class="stat"><b>' + st.hech + ' / ' + st.tot + '</b><span>pasos hechos</span></div>';
+  h += '<div class="stat"><b>' + p.tengo + ' / ' + p.totalEsenc + '</b><span>materiales clave</span></div>';
+  h += '<div class="stat"><b>' + fDur(tiempoInvertido()) + '</b><span>de unas 8–10 h</span></div></div></div>';
   h += '</div></div>';
-  h += '</div></div>';
-  if (vacio) h += '<div class="wrap"><p class="small muted" style="margin:10px 0 0">La figura aparece en discontinuo: cada pieza se rellena cuando marcas su paso.</p></div>';
 
   // plan por días
   h += '<div class="band"><div class="wrap"><div class="sec-h"><div><h2>Plan de trabajo</h2><p class="muted">8–10 horas activas repartidas en 6 días, con esperas de horno, barniz y epoxi. ' + (S.inicio ? 'Fechas calculadas desde tu Día 1.' : '<a href="#progreso">Pon la fecha de inicio</a> y verás las fechas.') + '</p></div></div><div class="dias">';
@@ -243,10 +248,6 @@ function vInicio() {
   });
   h += '</div></div></div>';
 
-  // novedades
-  h += '<div class="band alt"><div class="wrap"><div class="sec-h"><div><h2>Qué mejora esta versión</h2><p class="muted">He medido tu dibujo sobre una cuadrícula milimetrada y revisado cada cifra de la guía anterior. Estos son los cambios que afectan al resultado.</p></div></div><div class="grid3">';
-  D.cambios.forEach(c => { h += '<div class="card"><h3>' + esc(c.t) + '</h3><p class="small" style="margin:0">' + esc(c.d) + '</p></div>'; });
-  h += '</div></div></div>';
   return h;
 }
 
@@ -312,7 +313,7 @@ function vPasos() {
   const f = FASE[S.fase] || D.fases[0];
   const sf = statsFase(f);
   let h = '<div class="band"><div class="wrap">';
-  h += '<div class="sec-h"><div><h2>Paso a paso</h2><p class="muted">11 fases con su punto de control. Marca cada paso al terminarlo; los temporizadores avisan con sonido.</p></div><button class="btn acc" data-act="taller-abrir">Modo taller (pantalla grande)</button></div>';
+  h += '<div class="sec-h"><div><h2>Paso a paso</h2><p class="muted">11 fases con su punto de control. Los dibujos están a escala: en los primeros planos, cada cuadrito es 1 mm. Los temporizadores avisan con sonido.</p></div><button class="btn acc" data-act="taller-abrir">Modo taller (pantalla grande)</button></div>';
   h += '<div class="fases-nav" role="tablist" aria-label="Fases">';
   D.fases.forEach(x => {
     const s = statsFase(x);
@@ -336,12 +337,13 @@ function vPasos() {
   h += '<ol class="pasos">';
   f.pasos.forEach((p, i) => {
     const hecho = !!S.pasos[p.id];
-    h += '<li class="paso' + (hecho ? ' done' : '') + '" id="p-' + p.id + '"><input type="checkbox" class="check" id="c-' + p.id + '" data-paso="' + p.id + '"' + (hecho ? ' checked' : '') + ' aria-labelledby="t-' + p.id + '"><div>';
+    const dib = DIB.svg(p.id);
+    h += '<li class="paso' + (hecho ? ' done' : '') + (dib ? ' con-dib' : '') + '" id="p-' + p.id + '"><input type="checkbox" class="check" id="c-' + p.id + '" data-paso="' + p.id + '"' + (hecho ? ' checked' : '') + ' aria-labelledby="t-' + p.id + '"><div>';
     h += '<div class="num">Paso ' + f.num + '.' + (i + 1) + (p.opcional ? ' · <span class="tag">opcional</span>' : '') + (hecho ? ' · <span class="tag g">' + fFecha(new Date(S.pasos[p.id])) + ' ' + fHora(new Date(S.pasos[p.id])) + '</span>' : '') + '</div>';
     h += '<h4 id="t-' + p.id + '"><label for="c-' + p.id + '" style="cursor:pointer">' + esc(p.t) + '</label></h4><p>' + p.d + '</p>';
     if (p.med) h += '<div>' + p.med.map(x => '<span class="med">' + esc(x) + '</span>').join('') + '</div>';
     if (p.timer) h += '<div class="acts"><button class="btn sm" data-act="timer" data-min="' + p.timer.min + '" data-label="' + esc(p.timer.label) + '">⏱ ' + (p.timer.min >= 60 ? (p.timer.min / 60) + ' h' : p.timer.min + ' min') + ' · ' + esc(p.timer.label) + '</button></div>';
-    h += '</div></li>';
+    h += '</div>' + (dib ? '<div class="lam">' + dib + '</div>' : '') + '</li>';
   });
   h += '</ol>';
 
@@ -423,13 +425,15 @@ function vReferencia() {
   h += '<div class="cal-area" id="calArea" style="margin-top:12px">' + areaCalibre(k) + '</div></div>';
 
   // plantilla
-  h += '<h3 id="r-plantilla" style="margin-top:26px">Plantilla de corte 1:1</h3><div class="card"><p class="small">Imprime al <b>100 %</b> y comprueba la regla de 50 mm. Si tu visor no abre el diálogo de impresión, usa el <b>Anexo A</b> de la guía en PDF.</p><button class="btn" data-act="imprimir">Imprimir plantilla</button><div style="margin-top:14px;overflow:auto;background:#fff;border-radius:12px;padding:10px">' + (F.plantilla ? F.plantilla({ pantalla: true }) : '') + '</div></div>';
+  h += '<h3 id="r-plantilla" style="margin-top:26px">Plantilla de corte 1:1</h3><div class="card"><p class="small">Descarga el PDF, imprímelo al <b>100 %</b> («tamaño real») en A4 y comprueba que la regla mide 50 mm.</p><button class="btn" data-act="plantilla-pdf">Descargar plantilla en PDF</button><div class="hoja">' + F.plantilla({ pantalla: true }) + '</div></div>';
 
   // problemas
   h += '<h3 id="r-problemas" style="margin-top:26px">Problemas frecuentes</h3><input type="search" class="search" id="buscaProb" placeholder="Buscar: grietas, barniz, ojos…" aria-label="Buscar problema"><div class="card scroll" style="margin-top:10px"><table class="stack" id="tablaProb"><thead><tr><th>Problema</th><th>Causa probable</th><th>Solución</th></tr></thead><tbody>' + D.problemas.map(p => '<tr><td><b>' + esc(p[0]) + '</b></td><td>' + esc(p[1]) + '</td><td>' + esc(p[2]) + '</td></tr>').join('') + '</tbody></table></div>';
 
   // seguridad
   h += '<h3 id="r-seguridad" style="margin-top:26px">Seguridad</h3><div class="card"><ul>' + D.seguridad.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul><p class="small muted" style="margin:0">Fuentes de los datos técnicos:</p><ul class="fuentes small">' + D.fuentes.map(f => '<li><a href="' + esc(f.u) + '" target="_blank" rel="noopener">' + esc(f.t) + ' ↗</a></li>').join('') + '</ul></div>';
+
+  h += '<details style="margin-top:26px"><summary>Qué cambió respecto a la guía v2</summary><div class="grid2">' + D.cambios.map(c => '<p class="small" style="margin:0"><b>' + esc(c.t) + '.</b> ' + esc(c.d) + '</p>').join('') + '</div></details>';
 
   // dibujo
   h += '<h3 id="r-dibujo" style="margin-top:26px">Tu dibujo y la figura de la guía</h3><div class="grid2"><div class="card" style="text-align:center"><img class="drawing" src="' + window.DIBUJO_ORIGINAL + '" alt="Dibujo original de Ruth con bata"><div class="tiny muted">Dibujo original</div></div><div class="card" style="text-align:center">' + F.svg({ capas: 'todo', fantasma: false, id: 'cmp', titulo: 'Figura vectorial' }).replace('class="figura"', 'class="figura" style="width:min(200px,50vw)"') + '<div class="tiny muted">Calco vectorial en milímetros usado en la guía</div></div></div>';
@@ -554,6 +558,8 @@ function tallerPintar() {
   const hecho = !!S.pasos[p.id];
   let h = '<div class="kicker">Fase ' + f.num + ' · ' + esc(f.titulo) + ' — paso ' + (i + 1) + ' de ' + f.pasos.length + (p.opcional ? ' · opcional' : '') + '</div>';
   h += '<h2>' + esc(p.t) + (hecho ? ' <span class="tag g" style="font-size:14px;vertical-align:middle">hecho</span>' : '') + '</h2>';
+  const dib = DIB.svg(p.id);
+  if (dib) h += '<div class="lam grande">' + dib + '</div>';
   h += '<p>' + p.d + '</p>';
   if (p.med) h += '<div style="margin:8px 0">' + p.med.map(m => '<span class="med" style="font-size:16px">' + esc(m) + '</span>').join('') + '</div>';
   if (p.timer) h += '<p><button class="btn acc" data-act="timer" data-min="' + p.timer.min + '" data-label="' + esc(p.timer.label) + '">⏱ Iniciar ' + (p.timer.min >= 60 ? fDur(p.timer.min * 60000) : p.timer.min + ' min') + ' · ' + esc(p.timer.label) + '</button></p>';
@@ -561,7 +567,7 @@ function tallerPintar() {
   if (p.opcional) h += '<p><button class="btn sec sm" data-act="taller-saltar">Saltar este paso opcional</button></p>';
   const ultimo = f.pasos.length - 1 === i;
   if (ultimo) h += '<div class="control" style="margin-top:20px"><h3>Punto de control de la fase ' + f.num + '</h3>' + f.control.map((c, j) => { const k = f.id + '-' + j; return '<label><input type="checkbox" class="check" id="tk-' + k + '" data-control="' + k + '"' + (S.control[k] ? ' checked' : '') + '><span>' + esc(c) + '</span></label>'; }).join('') + '</div>';
-  h += '<div style="max-width:120px;margin:18px auto 0">' + F.svg({ capas: capasHechas(), fantasma: true, vistaPrevia: .12, id: 'tall' }) + '</div>';
+  if (!dib) h += '<div style="max-width:120px;margin:18px auto 0">' + F.svg({ capas: capasHechas(), fantasma: true, vistaPrevia: .12, id: 'tall' }) + '</div>';
   $('#tallerBody').innerHTML = h;
   $('#tallerBody').scrollTop = 0;
   $('[data-act="taller-ant"]').disabled = tallerIdx === 0;
@@ -597,6 +603,7 @@ function render(v) {
   const sec = $('#v-' + v);
   sec.innerHTML = VISTAS[v]();
   if (v === 'pasos' || v === 'progreso') pintarFotos();
+  if (v === 'inicio') montar3D();
 }
 function rerender() {
   const a = document.activeElement, id = a && a.id;
@@ -624,6 +631,9 @@ document.addEventListener('click', async e => {
   switch (a) {
     case 'marcar': marcarPaso(id, true); rerender(); break;
     case 'ir-paso': { const x = PASOS.find(y => y.p.id === id); if (x) { S.fase = x.f.id; setTimeout(() => { const el = document.getElementById('p-' + id); if (el) el.scrollIntoView({ block: 'center' }); }, 60); } break; }
+    case 'ver-3d': modo3d = t.dataset.v; rerender(); { const b = $('[data-act="ver-3d"][data-v="' + modo3d + '"]'); if (b) b.focus({ preventScroll: true }); } break;
+    case 'detras-3d': detras3d = !detras3d; t.setAttribute('aria-pressed', detras3d); if (ruth3d) ruth3d.mirar(detras3d); break;
+    case 'despiece-3d': despiece3d = !despiece3d; t.setAttribute('aria-pressed', despiece3d); if (despiece3d) { detras3d = false; const b = $('[data-act="detras-3d"]'); if (b) b.setAttribute('aria-pressed', false); } if (ruth3d) ruth3d.despiece(despiece3d); break;
     case 'fase': { S.fase = id; guardar(); const destino = '#fase-' + FASE[id].num; if (location.hash !== destino) location.hash = destino; else ruta(); break; }
     case 'ir-fase': location.hash = 'fase-' + FASE[id].num; break;
     case 'filtro': S.filtro = t.dataset.v; guardar(); rerender(); break;
@@ -645,7 +655,7 @@ document.addEventListener('click', async e => {
     case 'descargar': descargar('progreso-ruth-' + hoyISO() + '.json', JSON.stringify(S, null, 1)); break;
     case 'importar': modal('Importar progreso', '<p class="small">Pega aquí el texto exportado o elige el archivo .json.</p><textarea id="impTxt" style="min-height:160px"></textarea><p><input type="file" accept="application/json,.json" id="impFile"></p>', [{ t: 'Cancelar' }, { t: 'Importar', cls: '', fn: importar }]); break;
     case 'reset': modal('¿Empezar de cero?', '<p>Se borran pasos, materiales, notas, tiempos y temporizadores de este navegador' + (nube.ref ? ' y de tu cuenta' : '') + '. Las fotos se conservan. Exporta antes si quieres una copia.</p>', [{ t: 'Cancelar' }, { t: 'Borrar todo', cls: 'acc', fn: () => { S = def(); guardar(); renderTodo(); toast('Progreso reiniciado'); } }]); break;
-    case 'imprimir': imprimir(); break;
+    case 'plantilla-pdf': plantillaPDF(t); break;
     case 'ver-foto': modal('Foto', '<div class="lightbox"><img src="' + esc(t.dataset.u) + '" alt="Foto ampliada"></div>'); break;
     case 'borrar-foto': modal('¿Borrar esta foto?', '', [{ t: 'Cancelar' }, { t: 'Borrar', cls: 'acc', fn: async () => { try { await fotos.borrar(id); } catch (er) { } pintarFotos(); } }]); break;
     case 'ancla': break;
@@ -690,11 +700,30 @@ async function importar() {
     S = Object.assign(def(), o); guardar(); renderTodo(); toast('Progreso importado');
   } catch (e) { toast('Ese texto no es un progreso válido'); return false; }
 }
-function imprimir() {
-  const cont = $('#imprimible');
-  cont.innerHTML = F.plantilla ? F.plantilla({ pantalla: false }) : '';
-  try { window.print(); } catch (e) { }
-  setTimeout(() => toast('Si no se abrió la impresión, usa el Anexo A del PDF'), 800);
+/* PDF A4 con la plantilla a tamaño real: el SVG se dibuja a 400 ppp y se
+   incrusta como imagen de 180 × 182 mm exactos. */
+async function plantillaPDF(boton) {
+  boton.disabled = true;
+  try {
+    const W = 180, H = 182, k = 400 / 25.4, url = URL.createObjectURL(new Blob([F.plantilla({ pantalla: false })], { type: 'image/svg+xml' }));
+    const img = new Image(); await new Promise((ok, mal) => { img.onload = ok; img.onerror = mal; img.src = url; });
+    const c = document.createElement('canvas'); c.width = Math.round(W * k); c.height = Math.round(H * k);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+    const jpg = new Uint8Array(await (await new Promise(r => c.toBlob(r, 'image/jpeg', .93))).arrayBuffer());
+    const pt = mm => (mm * 72 / 25.4).toFixed(4), enc = new TextEncoder(), trozos = [], pos = []; let n = 0;
+    const mete = d => { const b = typeof d === 'string' ? enc.encode(d) : d; trozos.push(b); n += b.length; };
+    const obj = (i, cab, flujo) => { pos[i] = n; mete(i + ' 0 obj\n' + cab); if (flujo) { mete('\nstream\n'); mete(flujo); mete('\nendstream'); } mete('\nendobj\n'); };
+    const dib = enc.encode('q ' + pt(W) + ' 0 0 ' + pt(H) + ' ' + pt(15) + ' ' + pt(297 - 15 - H) + ' cm /P Do Q');
+    mete('%PDF-1.4\n');
+    obj(1, '<</Type/Catalog/Pages 2 0 R/ViewerPreferences<</PrintScaling/None>>>>');
+    obj(2, '<</Type/Pages/Kids[3 0 R]/Count 1>>');
+    obj(3, '<</Type/Page/Parent 2 0 R/MediaBox[0 0 ' + pt(210) + ' ' + pt(297) + ']/Resources<</XObject<</P 4 0 R>>>>/Contents 5 0 R>>');
+    obj(4, '<</Type/XObject/Subtype/Image/Width ' + c.width + '/Height ' + c.height + '/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ' + jpg.length + '>>', jpg);
+    obj(5, '<</Length ' + dib.length + '>>', dib);
+    const xref = n; mete('xref\n0 6\n0000000000 65535 f \n' + [1, 2, 3, 4, 5].map(i => String(pos[i]).padStart(10, '0') + ' 00000 n \n').join('') + 'trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n' + xref + '\n%%EOF\n');
+    await descargar('plantilla-ruth-1a1.pdf', new Blob(trozos, { type: 'application/pdf' }), 'No se pudo guardar: usa el Anexo A de la guía en PDF');
+  } catch (e) { toast('No se pudo crear el PDF: usa el Anexo A de la guía'); }
+  boton.disabled = false;
 }
 
 /* ------------------------------------------------------------ arranque */

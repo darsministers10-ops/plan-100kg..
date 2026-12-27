@@ -54,7 +54,7 @@
     lazoD: 'M7.2 4.5L8.35 2.6L9.55 4.55Z',
     lazoNudo: [7.2, 4.5],
     // silueta exterior completa (para el canto y la plantilla 1:1)
-    contornoCabeza: 'M2.3 10.7C1.55 8.9 1.6 6.4 2.85 4.15C4.5 1.6 7.4 .25 10.75 .1C12.5 .05 14 .55 15.05 1.3C16.6 1.4 18.6 2 20.1 3.3C21.7 4.8 22.45 7.4 22 10.6C22.25 11.1 22.2 12.6 21.4 13.25C20.95 15.9 18.9 18.5 12.1 18.5C5.3 18.5 3.3 15.9 2.9 13.4C2.1 12.9 1.9 11.2 2.3 10.7Z'
+    contornoCabeza: 'M2.3 10.7C1.55 8.9 1.6 6.4 2.85 4.15C4.5 1.6 7.4 .25 10.75 .1C12.5 .05 14 .55 15.05 1.3C16.6 1.4 18.6 2 20.1 3.3C21.7 4.8 22.45 7.4 22 10.6C22.3 11 22.2 11.5 22.15 11.95C22.05 12.95 21.35 13.45 20.12 13.3C18.97 16.39 16 18.5 12.1 18.5C8.2 18.5 5.23 16.39 4.08 13.3C2.85 13.65 2.05 12.95 2 11.9C1.95 11.4 2.05 11 2.3 10.7Z'
   };
 
   // Capas que se van «construyendo» con los pasos.
@@ -176,7 +176,7 @@
     if (on.canto) {
       ['bata', 'piernas'].forEach(function (k) { if (on[k]) out.push('<path d="' + G[k] + '" fill="none" stroke="' + C.tinta + '" stroke-width=".5" stroke-linejoin="round"/>'); });
       if (on.zapatos) out.push('<path d="' + G.zapatoI + G.zapatoD + '" fill="none" stroke="' + C.tinta + '" stroke-width=".5" stroke-linejoin="round"/>');
-      if (on.cabeza) out.push('<path d="' + G.peloBorde + '" fill="none" stroke="' + C.tinta + '" stroke-width=".5"/><path d="' + G.cara + '" fill="none" stroke="' + C.tinta + '" stroke-width=".45"/>');
+      if (on.cabeza) out.push('<path d="' + G.peloBorde + '" fill="none" stroke="' + C.tinta + '" stroke-width=".5"/><path d="M3.55 10.2C3.5 14.9 7 18.5 12.1 18.5C17.2 18.5 20.7 14.9 20.65 10.2" fill="none" stroke="' + C.tinta + '" stroke-width=".45"/>');
     }
     // brillo del barniz
     if (on.brillo) {
@@ -282,8 +282,8 @@
     o.push(txt(px, py - 3, 'Piezas finas (corta con la cuchilla)', 2.1, '#1d6a46'));
     o.push(pieza(G.camiseta, [8.9, 18.4, 15.32, 26.02], px, py, 'Camiseta 0,6'));
     o.push(pieza(G.cuello, [9.4, 18.1, 14.85, 19.85], px + 10, py, 'Cuello 0,6'));
-    o.push(pieza(G.solapaI, [6.15, 18.5, 12.13, 27.35], px + 20, py, 'Solapa izq.'));
-    o.push(pieza(G.solapaD, [12.11, 18.5, 18.09, 27.35], px + 30, py, 'Solapa dcha.'));
+    o.push(pieza(G.solapaI, [6.15, 18.5, 12.13, 27.35], px + 20, py, 'Solapas 0,6'));
+    o.push(pieza(G.solapaD, [12.11, 18.5, 18.09, 27.35], px + 30, py, ''));
     o.push(pieza(G.cruz, [4.7, 24.6, 8.7, 28.6], px + 42, py, 'Cruz 0,6'));
     o.push(pieza(G.lazoI + G.lazoD, [4.85, 2.6, 9.55, 6.35], px + 52, py, 'Lazo 0,8'));
     o.push(pieza(G.coleta, [16.15, 12.9, 21.35, 27.98], px + 64, py, 'Coleta ≈3'));
